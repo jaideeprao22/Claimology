@@ -1,24 +1,95 @@
 {
-  "schema_version": "0.2.0",
+  "schema_version": "0.3.0",
   "licence": "MIT",
   "author": "Dr. Jaideep Rao M., MBBS, MD Community Medicine",
-  "always_rules": ["repudiation_needs_claims_review_committee", "rejection_reasons_in_writing", "grievance_ack_and_14_days", "ombudsman_no_reply_one_month", "ombudsman_one_year_limit", "ombudsman_award_cap_50_lakh", "ombudsman_free_of_charge"],
+  "always_rules": [
+    "repudiation_needs_claims_review_committee",
+    "rejection_reasons_in_writing",
+    "grievance_ack_and_14_days",
+    "ombudsman_no_reply_one_month",
+    "ombudsman_one_year_limit",
+    "ombudsman_award_cap_50_lakh",
+    "ombudsman_free_of_charge"
+  ],
   "sources": {
-    "WHO-HTN": { "title": "World Health Organization. Hypertension: key facts", "ref": "WHO fact sheet, 25 September 2025", "url": "https://www.who.int/news-room/fact-sheets/detail/hypertension" },
-    "ADA-2026": { "title": "American Diabetes Association Professional Practice Committee for Diabetes. 2. Diagnosis and Classification of Diabetes: Standards of Care in Diabetes-2026", "ref": "Diabetes Care 2026;49(Suppl 1):S27-S49. doi:10.2337/dc26-S002", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12690183" },
-    "HERRETT-2013": { "title": "Herrett E, et al. Type and timing of heralding in ST-elevation and non-ST-elevation myocardial infarction", "ref": "European Heart Journal: Acute Cardiovascular Care 2013;2(3):235. Registry of England and Wales, 8,174 patients", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3821819" }
+    "WHO-HTN": {
+      "title": "World Health Organization. Hypertension: key facts",
+      "ref": "WHO fact sheet, 25 September 2025",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/hypertension"
+    },
+    "ADA-2026": {
+      "title": "American Diabetes Association Professional Practice Committee for Diabetes. 2. Diagnosis and Classification of Diabetes: Standards of Care in Diabetes-2026",
+      "ref": "Diabetes Care 2026;49(Suppl 1):S27-S49. doi:10.2337/dc26-S002",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12690183"
+    },
+    "HERRETT-2013": {
+      "title": "Herrett E, et al. Type and timing of heralding in ST-elevation and non-ST-elevation myocardial infarction",
+      "ref": "European Heart Journal: Acute Cardiovascular Care 2013;2(3):235. Registry of England and Wales, 8,174 patients",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3821819"
+    },
+    "CDC-CKD": {
+      "title": "Centers for Disease Control and Prevention. Chronic Kidney Disease in the United States, 2023",
+      "ref": "CDC kidney disease data and research page. US survey data",
+      "url": "https://www.cdc.gov/kidney-disease/php/data-research/index.html"
+    },
+    "BRINJIKJI-2015": {
+      "title": "Brinjikji W, et al. Systematic literature review of imaging features of spinal degeneration in asymptomatic populations",
+      "ref": "AJNR Am J Neuroradiol 2015;36(4):811-816. doi:10.3174/ajnr.A4173. 33 articles, 3,110 people without symptoms",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4464797"
+    },
+    "NIDDK-GALLSTONES": {
+      "title": "National Institute of Diabetes and Digestive and Kidney Diseases. Symptoms and Causes of Gallstones",
+      "ref": "NIDDK, US National Institutes of Health",
+      "url": "https://www.niddk.nih.gov/health-information/digestive-diseases/gallstones/symptoms-causes"
+    },
+    "OWH-FIBROIDS": {
+      "title": "Office on Women's Health. Uterine fibroids",
+      "ref": "US Department of Health and Human Services",
+      "url": "https://www.womenshealth.gov/a-z-topics/uterine-fibroids"
+    },
+    "LAMPRECHT-2015": {
+      "title": "Lamprecht B, et al. Determinants of underdiagnosis of COPD in national and international surveys",
+      "ref": "Chest 2015;148(4):971-985. doi:10.1378/chest.14-2535. 30,874 adults, 44 sites in 27 countries",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/25950276/"
+    },
+    "NIDDK-CIRRHOSIS": {
+      "title": "National Institute of Diabetes and Digestive and Kidney Diseases. Symptoms and Causes of Cirrhosis",
+      "ref": "NIDDK, US National Institutes of Health",
+      "url": "https://www.niddk.nih.gov/health-information/liver-disease/cirrhosis/symptoms-causes"
+    },
+    "WHO-DENGUE": {
+      "title": "World Health Organization. Dengue and severe dengue",
+      "ref": "WHO fact sheet",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/dengue-and-severe-dengue"
+    }
   },
   "grounds": [
     {
-      "id": "ped", "name": "Pre-existing disease",
+      "id": "ped",
+      "name": "Pre-existing disease",
       "keywords": "pre-existing|pre existing|preexisting|\\bPED\\b|existed prior|prior to (the )?(inception|commencement)|Excl ?01|long[- ]standing",
       "meaning": "The insurer says the illness existed before the policy began and its waiting period has not been served.",
       "arguments": [
-        { "text": "The regulation counts a disease as pre-existing only if a physician diagnosed it, or advised or gave treatment for it, within 36 months before the policy began. Ask the insurer for the document that shows this.", "rule": "ped_definition" },
-        { "text": "Even a disclosed pre-existing disease can be kept waiting for at most 36 months of continuous cover.", "rule": "ped_waiting_max_36m" },
-        { "text": "After 60 months of continuous cover the insurer can contest only on established fraud.", "rule": "moratorium_60m_regulation" }
+        {
+          "text": "The regulation counts a disease as pre-existing only if a physician diagnosed it, or advised or gave treatment for it, within 36 months before the policy began. Ask the insurer for the document that shows this.",
+          "rule": "ped_definition"
+        },
+        {
+          "text": "Even a disclosed pre-existing disease can be kept waiting for at most 36 months of continuous cover.",
+          "rule": "ped_waiting_max_36m"
+        },
+        {
+          "text": "After 60 months of continuous cover the insurer can contest only on established fraud.",
+          "rule": "moratorium_60m_regulation"
+        }
       ],
-      "records": ["Discharge summary and the first admission note", "Reports from this admission that show when the condition was first found", "Any earlier health check-up that was normal", "Proposal form copy and pre-policy medical report, if one was done", "The repudiation letter"],
+      "records": [
+        "Discharge summary and the first admission note",
+        "Reports from this admission that show when the condition was first found",
+        "Any earlier health check-up that was normal",
+        "Proposal form copy and pre-policy medical report, if one was done",
+        "The repudiation letter"
+      ],
       "will_not_help": "Records show diagnosis or treatment of the same condition within the 36 months before the policy, and the waiting period has not been served.",
       "certificate": [
         "The diagnosis of {condition} was first made on {dx_date}, on the basis of {dx_basis}.",
@@ -26,15 +97,31 @@
       ]
     },
     {
-      "id": "non_disclosure", "name": "Non-disclosure",
+      "id": "non_disclosure",
+      "name": "Non-disclosure",
       "keywords": "non[- ]?disclos|not disclosed|suppress|conceal|misrepresent|material fact|proposal form",
       "meaning": "The insurer says a health fact was left out of the proposal form.",
       "arguments": [
-        { "text": "After 60 months of continuous cover, including ported and migrated policies, non-disclosure can be raised only as established fraud.", "rule": "moratorium_60m_regulation" },
-        { "text": "Ported and migrated policy years count towards the 60 months.", "rule": "moratorium_credits_carry_over" },
-        { "text": "Ask for a copy of the proposal form with the exact question and answer the insurer relies on, and the record that proves the fact was known before the policy.", "rule": null }
+        {
+          "text": "After 60 months of continuous cover, including ported and migrated policies, non-disclosure can be raised only as established fraud.",
+          "rule": "moratorium_60m_regulation"
+        },
+        {
+          "text": "Ported and migrated policy years count towards the 60 months.",
+          "rule": "moratorium_credits_carry_over"
+        },
+        {
+          "text": "Ask for a copy of the proposal form with the exact question and answer the insurer relies on, and the record that proves the fact was known before the policy.",
+          "rule": null
+        }
       ],
-      "records": ["Proposal form copy with the health questions", "All policy schedules since the first policy, to show continuous cover", "Discharge summary and first admission note", "The record the insurer relies on, obtained from the insurer", "The repudiation letter"],
+      "records": [
+        "Proposal form copy with the health questions",
+        "All policy schedules since the first policy, to show continuous cover",
+        "Discharge summary and first admission note",
+        "The record the insurer relies on, obtained from the insurer",
+        "The repudiation letter"
+      ],
       "will_not_help": "The policy is under 60 months old and a prescription or record shows the condition was diagnosed before the proposal form was signed.",
       "certificate": [
         "The diagnosis of {condition} was first made on {dx_date}, on the basis of {dx_basis}.",
@@ -42,14 +129,27 @@
       ]
     },
     {
-      "id": "not_necessary", "name": "Admission judged unnecessary",
+      "id": "not_necessary",
+      "name": "Admission judged unnecessary",
       "keywords": "not (medically )?(necessary|warranted|justified|required)|could (have been|be) (treated|managed) (on|as|in) (an? )?(OPD|out[- ]?patient)|\\bOPD\\b|investigation only|evaluation only|diagnostic purpose|no active (line of )?treatment",
       "meaning": "The insurer says the patient could have been treated without admission, or was admitted only for tests.",
       "arguments": [
-        { "text": "The rejection must give full details with reference to the specific policy terms. Ask which clause defines the admission as unnecessary.", "rule": "rejection_reasons_in_writing" },
-        { "text": "The need for admission is judged on the patient's condition at the time of admission, as recorded by the treating doctor: vital signs, findings and the treatment that needed in-patient care.", "rule": null }
+        {
+          "text": "The rejection must give full details with reference to the specific policy terms. Ask which clause defines the admission as unnecessary.",
+          "rule": "rejection_reasons_in_writing"
+        },
+        {
+          "text": "The need for admission is judged on the patient's condition at the time of admission, as recorded by the treating doctor: vital signs, findings and the treatment that needed in-patient care.",
+          "rule": null
+        }
       ],
-      "records": ["First admission note with vital signs and findings", "Doctor's daily notes and nursing charts", "Treatment chart showing injections, drips, oxygen or monitoring", "Any OPD prescription showing treatment tried before admission", "The repudiation letter"],
+      "records": [
+        "First admission note with vital signs and findings",
+        "Doctor's daily notes and nursing charts",
+        "Treatment chart showing injections, drips, oxygen or monitoring",
+        "Any OPD prescription showing treatment tried before admission",
+        "The repudiation letter"
+      ],
       "will_not_help": "The case sheet shows only tests and tablets that are routinely given without admission, with stable vital signs throughout.",
       "certificate": [
         "At admission the patient had {dx_basis}.",
@@ -57,14 +157,27 @@
       ]
     },
     {
-      "id": "waiting_period", "name": "Waiting period for a listed disease",
+      "id": "waiting_period",
+      "name": "Waiting period for a listed disease",
       "keywords": "waiting period|first (two|2|three|3|four|4) years|two[- ]year exclusion|specific(ed)? disease|Excl ?02|30 days? (waiting|exclusion)|Excl ?03",
       "meaning": "The insurer says the illness is on a list that is covered only after a set number of policy years.",
       "arguments": [
-        { "text": "A specific waiting period can run for at most 36 months, and it does not apply when the treatment follows an accident.", "rule": "specific_waiting_max_36m" },
-        { "text": "Waiting-period credit earned in earlier policy years carries over on renewal, migration and portability (Master Circular on Health Insurance Business, 29 May 2024, Chapter I, paras 8, 11 and 12). Count the years from the first policy.", "rule": null }
+        {
+          "text": "A specific waiting period can run for at most 36 months, and it does not apply when the treatment follows an accident.",
+          "rule": "specific_waiting_max_36m"
+        },
+        {
+          "text": "Waiting-period credit earned in earlier policy years carries over on renewal, migration and portability (Master Circular on Health Insurance Business, 29 May 2024, Chapter I, paras 8, 11 and 12). Count the years from the first policy.",
+          "rule": null
+        }
       ],
-      "records": ["All policy schedules since the first policy", "Portability or migration papers, if the insurer changed", "Discharge summary", "For an accident, the casualty record or medico-legal note", "The repudiation letter"],
+      "records": [
+        "All policy schedules since the first policy",
+        "Portability or migration papers, if the insurer changed",
+        "Discharge summary",
+        "For an accident, the casualty record or medico-legal note",
+        "The repudiation letter"
+      ],
       "will_not_help": "The illness is on the policy's waiting list, there was no accident, and the continuous cover is shorter than the waiting period.",
       "certificate": [
         "The present admission was for {diagnosis}.",
@@ -72,14 +185,26 @@
       ]
     },
     {
-      "id": "exclusion", "name": "Policy exclusion",
+      "id": "exclusion",
+      "name": "Policy exclusion",
       "keywords": "exclusion|excluded|not covered|outside the scope|Excl ?(0[4-9]|1[0-8])|cosmetic|congenital|alcohol|intoxicat|self[- ]inflicted|experimental|unproven|obesity|infertility",
       "meaning": "The insurer says the treatment falls under a clause the policy does not cover.",
       "arguments": [
-        { "text": "The insurer must name the specific policy term. Ask for the exclusion clause number and its full wording.", "rule": "rejection_reasons_in_writing" },
-        { "text": "Whether the treatment fits the exclusion is a medical question. The treating doctor's certificate should state the diagnosis and why the treatment was given.", "rule": null }
+        {
+          "text": "The insurer must name the specific policy term. Ask for the exclusion clause number and its full wording.",
+          "rule": "rejection_reasons_in_writing"
+        },
+        {
+          "text": "Whether the treatment fits the exclusion is a medical question. The treating doctor's certificate should state the diagnosis and why the treatment was given.",
+          "rule": null
+        }
       ],
-      "records": ["Policy wording with the exclusion clause", "Discharge summary and operation notes", "Treating doctor's certificate on the diagnosis and the purpose of treatment", "The repudiation letter"],
+      "records": [
+        "Policy wording with the exclusion clause",
+        "Discharge summary and operation notes",
+        "Treating doctor's certificate on the diagnosis and the purpose of treatment",
+        "The repudiation letter"
+      ],
       "will_not_help": "The diagnosis and treatment match the wording of the exclusion clause exactly.",
       "certificate": [
         "The present admission was for {diagnosis}.",
@@ -87,71 +212,134 @@
       ]
     },
     {
-      "id": "non_payable", "name": "Deductions and non-payable items",
+      "id": "non_payable",
+      "name": "Deductions and non-payable items",
       "keywords": "non[- ]?payable|deduct|disallow|reasonable and customary|not payable|consumable|package rate|\\bGIPSA\\b|\\bPPN\\b|excess charged",
       "meaning": "The insurer paid part of the bill and cut the rest as non-payable or above its rates.",
       "arguments": [
-        { "text": "For a partly disallowed claim the insurer must give full details with reference to the specific policy terms. Ask for an item-by-item deduction sheet.", "rule": "rejection_reasons_in_writing" }
+        {
+          "text": "For a partly disallowed claim the insurer must give full details with reference to the specific policy terms. Ask for an item-by-item deduction sheet.",
+          "rule": "rejection_reasons_in_writing"
+        }
       ],
-      "records": ["Final hospital bill with break-up", "The insurer's settlement letter and deduction sheet", "Policy wording with the list of non-payable items", "Receipts for the amounts paid"],
+      "records": [
+        "Final hospital bill with break-up",
+        "The insurer's settlement letter and deduction sheet",
+        "Policy wording with the list of non-payable items",
+        "Receipts for the amounts paid"
+      ],
       "will_not_help": "Each deducted item is on the policy's printed list of non-payable items.",
       "certificate": [
         "The items and services billed during the stay from {admit} to {discharge} were used in the treatment of {diagnosis}."
       ]
     },
     {
-      "id": "room_rent", "name": "Room rent limit",
+      "id": "room_rent",
+      "name": "Room rent limit",
       "keywords": "room rent|proportionate deduction|room category|\\bICU\\b charges|room eligibility",
       "meaning": "The insurer cut the bill because the room cost more than the policy allows.",
       "arguments": [
-        { "text": "Ask for the policy clause on room rent, the clause that permits a proportionate cut on other charges, and the calculation.", "rule": "rejection_reasons_in_writing" }
+        {
+          "text": "Ask for the policy clause on room rent, the clause that permits a proportionate cut on other charges, and the calculation.",
+          "rule": "rejection_reasons_in_writing"
+        }
       ],
-      "records": ["Final hospital bill showing room category and days", "Policy schedule with the room rent limit", "The insurer's settlement letter and deduction sheet", "Hospital tariff card, to show which charges do not vary with the room"],
+      "records": [
+        "Final hospital bill showing room category and days",
+        "Policy schedule with the room rent limit",
+        "The insurer's settlement letter and deduction sheet",
+        "Hospital tariff card, to show which charges do not vary with the room"
+      ],
       "will_not_help": "The policy has a room rent limit and a proportionate deduction clause, and the calculation follows both.",
       "certificate": [
         "The patient stayed in {dx_basis} from {admit} to {discharge}."
       ]
     },
     {
-      "id": "documents", "name": "Documents or late intimation",
+      "id": "documents",
+      "name": "Documents or late intimation",
       "keywords": "document|not submitted|not furnished|delay(ed)? (in )?(intimation|submission)|late (intimation|submission)|time[- ]barred|closed (as|for)|no response",
       "meaning": "The insurer rejected or closed the claim for missing papers or for being told late.",
       "arguments": [
-        { "text": "A claim cannot be rejected or closed for want of documents or for delayed intimation.", "rule": "no_rejection_for_delay_or_documents" },
-        { "text": "After the claim is intimated, the insurer and TPA must collect the documents from the hospital.", "rule": "insurer_collects_documents_from_hospital" },
-        { "text": "The insurer must ask for all documents at one go.", "rule": "documents_asked_in_one_go" }
+        {
+          "text": "A claim cannot be rejected or closed for want of documents or for delayed intimation.",
+          "rule": "no_rejection_for_delay_or_documents"
+        },
+        {
+          "text": "After the claim is intimated, the insurer and TPA must collect the documents from the hospital.",
+          "rule": "insurer_collects_documents_from_hospital"
+        },
+        {
+          "text": "The insurer must ask for all documents at one go.",
+          "rule": "documents_asked_in_one_go"
+        }
       ],
-      "records": ["Proof of claim intimation with date", "Every letter or email in which the insurer asked for documents", "Proof of what was already submitted", "The closure or repudiation letter"],
+      "records": [
+        "Proof of claim intimation with date",
+        "Every letter or email in which the insurer asked for documents",
+        "Proof of what was already submitted",
+        "The closure or repudiation letter"
+      ],
       "will_not_help": "A complaint to the Ombudsman is filed more than one year after the insurer's final reply, unless the Ombudsman condones the delay.",
       "certificate": [
         "The patient was admitted to {hospital} from {admit} to {discharge} for {diagnosis}, and the hospital record of this admission is available for verification."
       ]
     },
     {
-      "id": "lapsed", "name": "Policy lapsed or break in cover",
+      "id": "lapsed",
+      "name": "Policy lapsed or break in cover",
       "keywords": "lapse|break in (policy|cover|insurance)|not renewed|grace period|policy (was )?not in force|premium (was )?not (paid|received)",
       "meaning": "The insurer says the policy was not in force on the date of admission.",
       "arguments": [
-        { "text": "Where the premium is paid in instalments during the policy period, cover continues during the grace period (Master Circular on Health Insurance Business, 29 May 2024, Chapter I, para 9).", "rule": null },
-        { "text": "Renewal cannot be denied because claims were made in earlier years.", "rule": "renewal_no_denial_for_claims" }
+        {
+          "text": "Where the premium is paid in instalments during the policy period, cover continues during the grace period (Master Circular on Health Insurance Business, 29 May 2024, Chapter I, para 9).",
+          "rule": null
+        },
+        {
+          "text": "Renewal cannot be denied because claims were made in earlier years.",
+          "rule": "renewal_no_denial_for_claims"
+        }
       ],
-      "records": ["Premium receipts and bank statement entry", "Policy schedules for this year and the year before", "Renewal notice, if received", "The repudiation letter"],
+      "records": [
+        "Premium receipts and bank statement entry",
+        "Policy schedules for this year and the year before",
+        "Renewal notice, if received",
+        "The repudiation letter"
+      ],
       "will_not_help": "The premium was paid after the grace period ended and the admission fell in the gap.",
       "certificate": [
         "The patient was admitted on {admit} and discharged on {discharge}."
       ]
     },
     {
-      "id": "cashless_denied", "name": "Cashless refused or delayed",
+      "id": "cashless_denied",
+      "name": "Cashless refused or delayed",
       "keywords": "cashless|pre[- ]?auth|authori[sz]ation (denied|rejected|declined)|query raised",
       "meaning": "The insurer refused or delayed cashless approval, so the family paid the hospital.",
       "arguments": [
-        { "text": "A cashless request must be decided within one hour.", "rule": "cashless_auth_1h" },
-        { "text": "Final authorisation at discharge must come within three hours, and the insurer bears any extra hospital charge caused by a longer delay.", "rule": "discharge_auth_3h" },
-        { "text": "A refused cashless request is separate from the claim. File for reimbursement, which must be settled within fifteen days of submission.", "rule": "reimbursement_15_days" },
-        { "text": "A late settlement carries interest at bank rate plus 2 percent.", "rule": "late_interest_bank_rate_plus_2" }
+        {
+          "text": "A cashless request must be decided within one hour.",
+          "rule": "cashless_auth_1h"
+        },
+        {
+          "text": "Final authorisation at discharge must come within three hours, and the insurer bears any extra hospital charge caused by a longer delay.",
+          "rule": "discharge_auth_3h"
+        },
+        {
+          "text": "A refused cashless request is separate from the claim. File for reimbursement, which must be settled within fifteen days of submission.",
+          "rule": "reimbursement_15_days"
+        },
+        {
+          "text": "A late settlement carries interest at bank rate plus 2 percent.",
+          "rule": "late_interest_bank_rate_plus_2"
+        }
       ],
-      "records": ["Cashless request form with date and time", "The denial or query letter with time", "Final bill and payment receipts", "Discharge summary"],
+      "records": [
+        "Cashless request form with date and time",
+        "The denial or query letter with time",
+        "Final bill and payment receipts",
+        "Discharge summary"
+      ],
       "will_not_help": "The hospital is outside the insurer's network and the policy pays only by reimbursement there.",
       "certificate": [
         "The cashless request for this admission was sent on {dx_date}.",
@@ -159,13 +347,21 @@
       ]
     },
     {
-      "id": "other", "name": "Other grounds",
+      "id": "other",
+      "name": "Other grounds",
       "keywords": "",
       "meaning": "Any other reason given by the insurer.",
       "arguments": [
-        { "text": "Ask the insurer for full details with reference to the specific policy terms.", "rule": "rejection_reasons_in_writing" }
+        {
+          "text": "Ask the insurer for full details with reference to the specific policy terms.",
+          "rule": "rejection_reasons_in_writing"
+        }
       ],
-      "records": ["Policy schedule and wording", "Discharge summary and bills", "The repudiation letter"],
+      "records": [
+        "Policy schedule and wording",
+        "Discharge summary and bills",
+        "The repudiation letter"
+      ],
       "will_not_help": "The rejection rests on a clear policy term that the facts match.",
       "certificate": [
         "The patient was admitted to {hospital} from {admit} to {discharge} for {diagnosis}."
@@ -177,27 +373,234 @@
       "status": "draft-awaiting-physician-review",
       "insurer_argument": "Coronary blockages take years to form, so the disease must have existed before the policy began.",
       "points": [
-        { "text": "A first heart attack commonly arrives with no earlier diagnosis. In a registry study of 8,174 patients in England and Wales, the heart attack came without any previously diagnosed atherosclerotic disease in 71% of STEMI and 50% of NSTEMI cases. Indian figures may differ.", "source": "HERRETT-2013" },
-        { "text": "Plaque seen on the angiogram shows how long the disease process has run. It is not a record that a physician diagnosed or treated it before the policy, which is what the definition requires.", "source": null },
-        { "text": "Hypertension and diabetes are risk factors for coronary disease. Having a risk factor is a different thing from having a diagnosis of heart disease.", "source": null }
+        {
+          "text": "A first heart attack commonly arrives with no earlier diagnosis. In a registry study of 8,174 patients in England and Wales, the heart attack came without any previously diagnosed atherosclerotic disease in 71% of STEMI and 50% of NSTEMI cases. Indian figures may differ.",
+          "source": "HERRETT-2013"
+        },
+        {
+          "text": "Plaque seen on the angiogram shows how long the disease process has run. It is not a record that a physician diagnosed or treated it before the policy, which is what the definition requires.",
+          "source": null
+        },
+        {
+          "text": "Hypertension and diabetes are risk factors for coronary disease. Having a risk factor is a different thing from having a diagnosis of heart disease.",
+          "source": null
+        }
       ]
     },
     "ped|hypertension": {
       "status": "draft-awaiting-physician-review",
       "insurer_argument": "The patient has long-standing hypertension, so it existed before the policy began.",
       "points": [
-        { "text": "Hypertension usually gives no symptoms. WHO estimates that 44% of adults with hypertension, about 600 million people, are unaware they have it.", "source": "WHO-HTN" },
-        { "text": "Changes such as a thickened heart muscle on echo suggest the pressure has been high for some time. They do not show that a physician diagnosed or treated it before the policy.", "source": null },
-        { "text": "A duration written in the history column is the account given at admission, often by a relative. Ask the insurer for the prescription or record that supports the duration it relies on.", "source": null }
+        {
+          "text": "Hypertension usually gives no symptoms. WHO estimates that 44% of adults with hypertension, about 600 million people, are unaware they have it.",
+          "source": "WHO-HTN"
+        },
+        {
+          "text": "Changes such as a thickened heart muscle on echo suggest the pressure has been high for some time. They do not show that a physician diagnosed or treated it before the policy.",
+          "source": null
+        },
+        {
+          "text": "A duration written in the history column is the account given at admission, often by a relative. Ask the insurer for the prescription or record that supports the duration it relies on.",
+          "source": null
+        }
       ]
     },
     "ped|diabetes": {
       "status": "draft-awaiting-physician-review",
       "insurer_argument": "The HbA1c is high or a complication is present, so the diabetes must have existed before the policy began.",
       "points": [
-        { "text": "The ADA Standards of Care 2026 state that type 2 diabetes frequently goes undiagnosed for many years, because blood sugar rises gradually and early stages may give no classic symptoms.", "source": "ADA-2026" },
-        { "text": "The same standards note that many people are diagnosed only when complications have already arisen. A complication at first presentation is therefore consistent with diabetes that nobody had diagnosed.", "source": "ADA-2026" },
-        { "text": "A high HbA1c reflects blood sugar over roughly the last three months. It does not show that a physician diagnosed or treated diabetes before the policy.", "source": null }
+        {
+          "text": "The ADA Standards of Care 2026 state that type 2 diabetes frequently goes undiagnosed for many years, because blood sugar rises gradually and early stages may give no classic symptoms.",
+          "source": "ADA-2026"
+        },
+        {
+          "text": "The same standards note that many people are diagnosed only when complications have already arisen. A complication at first presentation is therefore consistent with diabetes that nobody had diagnosed.",
+          "source": "ADA-2026"
+        },
+        {
+          "text": "A high HbA1c reflects blood sugar over roughly the last three months. It does not show that a physician diagnosed or treated diabetes before the policy.",
+          "source": null
+        }
+      ]
+    },
+    "ped|kidney": {
+      "status": "draft-awaiting-physician-review",
+      "insurer_argument": "Kidney disease or stones of this degree take years to develop, so the condition existed before the policy began.",
+      "points": [
+        {
+          "text": "Chronic kidney disease is usually silent. CDC estimates that as many as 9 in 10 adults who have it do not know, and about 1 in 3 adults with severe disease do not know. These are US figures; Indian figures may differ.",
+          "source": "CDC-CKD"
+        },
+        {
+          "text": "A raised creatinine or small kidneys on scan show how long the damage has run. They do not show that a physician diagnosed or treated it before the policy.",
+          "source": null
+        },
+        {
+          "text": "A kidney stone can sit without symptoms and first show itself as sudden colic. The size of a stone on scan does not date a diagnosis.",
+          "source": null
+        }
+      ]
+    },
+    "ped|spine_joints": {
+      "status": "draft-awaiting-physician-review",
+      "insurer_argument": "The MRI shows degenerative changes, which are long-standing, so the condition existed before the policy began.",
+      "points": [
+        {
+          "text": "Degenerative changes on spine imaging are common in people with no pain at all. A systematic review of 3,110 people without symptoms found disc degeneration in 37% of 20-year-olds and disc protrusion in 29%, rising with age.",
+          "source": "BRINJIKJI-2015"
+        },
+        {
+          "text": "The same review concludes that these imaging findings must be read in the context of the patient's clinical condition. A degenerate disc on MRI is therefore not proof of an earlier illness.",
+          "source": "BRINJIKJI-2015"
+        },
+        {
+          "text": "What matters under the definition is whether a physician diagnosed or treated the back or joint problem before the policy. Ask the insurer for that record.",
+          "source": null
+        }
+      ]
+    },
+    "ped|abdominal_surgery": {
+      "status": "draft-awaiting-physician-review",
+      "insurer_argument": "Gallstones, hernia or piles of this size take a long time to form, so the condition existed before the policy began.",
+      "points": [
+        {
+          "text": "Most people with gallstones have no symptoms. NIDDK calls these silent gallstones and notes they need no treatment, so a person can carry them for years without any diagnosis.",
+          "source": "NIDDK-GALLSTONES"
+        },
+        {
+          "text": "The size or number of stones on ultrasound shows how long they have been forming. It does not show that a physician diagnosed or treated them before the policy.",
+          "source": null
+        },
+        {
+          "text": "For hernia, piles and fistula, the date that counts is the first consultation or prescription for the complaint. Ask the insurer for the record it relies on.",
+          "source": null
+        }
+      ]
+    },
+    "ped|gynaec": {
+      "status": "draft-awaiting-physician-review",
+      "insurer_argument": "Fibroids or an ovarian cyst of this size take years to grow, so the condition existed before the policy began.",
+      "points": [
+        {
+          "text": "Most fibroids cause no symptoms, according to the US Office on Women's Health. A woman can have fibroids for years with no complaint and no diagnosis.",
+          "source": "OWH-FIBROIDS"
+        },
+        {
+          "text": "The size of a fibroid or cyst on ultrasound shows growth over time. It does not show that a physician diagnosed or treated it before the policy.",
+          "source": null
+        },
+        {
+          "text": "An earlier ultrasound done for another reason that did not report fibroids supports the patient. Attach it if available.",
+          "source": null
+        }
+      ]
+    },
+    "ped|lung": {
+      "status": "draft-awaiting-physician-review",
+      "insurer_argument": "The lung function or X-ray changes are chronic, so the lung disease existed before the policy began.",
+      "points": [
+        {
+          "text": "COPD is very often present without a diagnosis. In surveys of 30,874 adults across 27 countries, 81.4% of people with COPD on spirometry had never been given the diagnosis.",
+          "source": "LAMPRECHT-2015"
+        },
+        {
+          "text": "Chronic-looking changes on X-ray or spirometry show how long the disease has run. They do not show that a physician diagnosed or treated it before the policy.",
+          "source": null
+        },
+        {
+          "text": "Pneumonia and other acute chest infections are new events. A past chest infection is a separate illness and is not the same disease returning.",
+          "source": null
+        }
+      ]
+    },
+    "ped|liver": {
+      "status": "draft-awaiting-physician-review",
+      "insurer_argument": "Cirrhosis or liver damage of this degree takes years, so the liver disease existed before the policy began.",
+      "points": [
+        {
+          "text": "Cirrhosis may give no symptoms in its early stage, and symptoms may not appear until the liver is badly damaged. NIDDK notes that many people are not aware they have it.",
+          "source": "NIDDK-CIRRHOSIS"
+        },
+        {
+          "text": "An advanced stage at first presentation is therefore consistent with disease that nobody had diagnosed. It does not show a diagnosis or treatment before the policy.",
+          "source": null
+        },
+        {
+          "text": "If the insurer also cites an alcohol exclusion, that is a separate ground. Ask which clause it relies on and what record supports it.",
+          "source": null
+        }
+      ]
+    },
+    "ped|fever": {
+      "status": "draft-awaiting-physician-review",
+      "insurer_argument": "The patient was unwell before the policy or within its first days, so the infection was pre-existing.",
+      "points": [
+        {
+          "text": "Acute infections begin shortly before the fever. For dengue, WHO states that symptoms usually begin 4 to 10 days after infection and last 2 to 7 days.",
+          "source": "WHO-DENGUE"
+        },
+        {
+          "text": "An infection that began days before admission cannot have been diagnosed or treated in the years before the policy, unless the policy itself began within those days.",
+          "source": null
+        },
+        {
+          "text": "If the admission fell in the first 30 days of a new policy, the insurer may be relying on the initial waiting period. That is a different ground with its own card.",
+          "source": null
+        }
+      ]
+    },
+    "non_disclosure|hypertension": {
+      "status": "draft-awaiting-physician-review",
+      "insurer_argument": "The patient had hypertension and did not declare it on the proposal form.",
+      "points": [
+        {
+          "text": "A person cannot disclose what they do not know. WHO estimates that 44% of adults with hypertension, about 600 million people, are unaware they have it.",
+          "source": "WHO-HTN"
+        },
+        {
+          "text": "Non-disclosure needs proof that the patient knew: a prescription, a record or a diagnosis dated before the proposal form. A history line written at admission is not such a record.",
+          "source": null
+        },
+        {
+          "text": "A single raised reading in the past is different from a diagnosis of hypertension with treatment advised.",
+          "source": null
+        }
+      ]
+    },
+    "non_disclosure|heart": {
+      "status": "draft-awaiting-physician-review",
+      "insurer_argument": "The patient had heart disease and did not declare it on the proposal form.",
+      "points": [
+        {
+          "text": "A first heart attack commonly arrives with no earlier diagnosis. In a registry study of 8,174 patients in England and Wales, it came without any previously diagnosed atherosclerotic disease in 71% of STEMI and 50% of NSTEMI cases. Indian figures may differ.",
+          "source": "HERRETT-2013"
+        },
+        {
+          "text": "Non-disclosure needs proof that the patient knew of heart disease before the proposal form: an earlier ECG report, angiogram, prescription or discharge summary.",
+          "source": null
+        },
+        {
+          "text": "Risk factors such as high blood pressure, diabetes or smoking are separate questions on the form. They are not a diagnosis of heart disease.",
+          "source": null
+        }
+      ]
+    },
+    "non_disclosure|diabetes": {
+      "status": "draft-awaiting-physician-review",
+      "insurer_argument": "The patient had diabetes and did not declare it on the proposal form.",
+      "points": [
+        {
+          "text": "A person cannot disclose what they do not know. The ADA Standards of Care 2026 state that type 2 diabetes frequently goes undiagnosed for many years.",
+          "source": "ADA-2026"
+        },
+        {
+          "text": "The same standards note that many people are diagnosed only when complications have already arisen, so a complication at first presentation does not prove earlier knowledge.",
+          "source": "ADA-2026"
+        },
+        {
+          "text": "Non-disclosure needs a prescription, lab report or record dated before the proposal form that shows the patient had been told of diabetes.",
+          "source": null
+        }
       ]
     }
   }

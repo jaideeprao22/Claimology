@@ -29,7 +29,7 @@ Rebuild the awards and rules files with `python3 scripts/build_data.py /path/to/
 
 ## Status of the clinical points
 
-Clinical points are written per ground and condition and are marked "Draft" until reviewed. This release carries three: pre-existing disease for heart disease, hypertension and diabetes. Every other pair already shows its rules, records and past awards.
+Clinical points are written per ground and condition and are marked "Draft" until reviewed. This release carries 13: pre-existing disease for ten condition groups, and non-disclosure for heart disease, hypertension and diabetes. Every other pair already shows its rules, records and past awards.
 
 ## Limits of the awards data
 
