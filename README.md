@@ -37,7 +37,7 @@ The awards date from 2004 to 2014 and pre-date the 2024 regulations. Ground, out
 
 ## Credit
 
-Each clinical card leads with an Indian source where one was found; ten of the 13 have one. Awards and rule quotes come from the open [Bima Nyay](https://github.com/Sarcastic-Soul/bima-nyay) project by Anish Kumar (MIT License; see `THIRD-PARTY-LICENSE-bima-nyay.txt`).
+Each clinical card leads with an Indian source where one was found; all 13 have one. Awards and rule quotes come from the open [Bima Nyay](https://github.com/Sarcastic-Soul/bima-nyay) project by Anish Kumar (MIT License; see `THIRD-PARTY-LICENSE-bima-nyay.txt`).
 
 ## Using it
 
