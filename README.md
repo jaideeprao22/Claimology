@@ -29,7 +29,7 @@ Rebuild the awards and rules files with `python3 scripts/build_data.py /path/to/
 
 ## Status of the clinical points
 
-Clinical points are written per ground and condition and are marked "Draft" until reviewed. This release carries 33: pre-existing disease for ten condition groups, and non-disclosure for heart disease, hypertension and diabetes. Every other pair already shows its rules, records and past awards.
+Clinical points are written per ground and condition and are marked "Draft" until reviewed. This release carries 40: pre-existing disease for ten condition groups, and non-disclosure for heart disease, hypertension and diabetes. Every other pair already shows its rules, records and past awards.
 
 ## Limits of the awards data
 
@@ -37,7 +37,7 @@ The awards date from 2004 to 2014 and pre-date the 2024 regulations. Ground, out
 
 ## Credit
 
-Each clinical card leads with an Indian source where one was found; all 33 have one. Awards and rule quotes come from the open [Bima Nyay](https://github.com/Sarcastic-Soul/bima-nyay) project by Anish Kumar (MIT License; see `THIRD-PARTY-LICENSE-bima-nyay.txt`).
+Each clinical card leads with an Indian source where one was found; all 40 have one. Awards and rule quotes come from the open [Bima Nyay](https://github.com/Sarcastic-Soul/bima-nyay) project by Anish Kumar (MIT License; see `THIRD-PARTY-LICENSE-bima-nyay.txt`).
 
 ## Using it
 

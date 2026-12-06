@@ -1,5 +1,5 @@
 {
-  "schema_version": "0.7.0",
+  "schema_version": "0.8.0",
   "licence": "MIT",
   "author": "Dr. Jaideep Rao M., MBBS, MD Community Medicine",
   "always_rules": [
@@ -216,6 +216,31 @@
       "title": "ICMR Standard Treatment Workflow: Appendicitis",
       "ref": "Indian Council of Medical Research and Department of Health Research, Government of India",
       "url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1726567743_appendicitis.pdf"
+    },
+    "IN-ICMR-STW-ALCOHOL": {
+      "title": "ICMR Standard Treatment Workflow for the Management of Alcohol Use Disorders",
+      "ref": "Indian Council of Medical Research and Department of Health Research, Government of India. Psychiatry workflows",
+      "url": "https://icmr.gov.in/icmrobject/uploads/STWs/1725952331_psychiatry_all.pdf"
+    },
+    "IN-ICMR-STW-DEPRESSION": {
+      "title": "ICMR Standard Treatment Workflow for the Management of Depression",
+      "ref": "Indian Council of Medical Research and Department of Health Research, Government of India",
+      "url": "https://icmr.gov.in/icmrobject/uploads/STWs/1725952332_psychiatry_depression.pdf"
+    },
+    "IN-IPS-SUICIDE-2023": {
+      "title": "Indian Psychiatric Society clinical practice guidance on suicide risk assessment and management: risk stratification table",
+      "ref": "Indian Journal of Psychiatry 2023;65(2):124-130. doi:10.4103/indianjpsychiatry.indianjpsychiatry_497_22",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10096207/"
+    },
+    "IN-ICMR-STW-LIVER-FAILURE": {
+      "title": "ICMR Standard Treatment Workflow: Liver Failure",
+      "ref": "Indian Council of Medical Research and Department of Health Research, Government of India",
+      "url": "https://icmr.gov.in/icmrobject/uploads/STWs/1726567562_liver_failure.pdf"
+    },
+    "IN-ICMR-STW-JAUNDICE": {
+      "title": "ICMR Standard Treatment Workflow: Jaundice",
+      "ref": "Indian Council of Medical Research and Department of Health Research, Government of India",
+      "url": "https://icmr.gov.in/icmrobject/uploads/STWs/1726567564_jaundice.pdf"
     }
   },
   "grounds": [
@@ -1191,6 +1216,122 @@
         {
           "text": "In the Aravind Comprehensive Eye Survey in rural south India, 93.0% of people found to have primary open-angle glaucoma had never been diagnosed before.",
           "source": "IN-ACES-GLAUCOMA",
+          "india": true
+        },
+        {
+          "text": "A person cannot disclose a condition nobody had detected. Non-disclosure needs a report, prescription or record dated before the proposal form that shows the patient had been told of the condition.",
+          "source": null
+        }
+      ]
+    },
+    "not_necessary|mental": {
+      "status": "draft-awaiting-physician-review",
+      "insurer_argument": "Mental illness is treated with counselling and tablets in the outpatient clinic, so admission was unnecessary.",
+      "points": [
+        {
+          "text": "Indian Psychiatric Society guidance on suicide risk states that admission is generally indicated at high risk, where there is persistent ideation with strong intent or a rehearsal.",
+          "source": "IN-IPS-SUICIDE-2023",
+          "india": true
+        },
+        {
+          "text": "ICMR's Standard Treatment Workflow for depression makes assessment of suicide risk part of every evaluation: thoughts, ideas, intent and immediate risk of an attempt.",
+          "source": "IN-ICMR-STW-DEPRESSION",
+          "india": true
+        },
+        {
+          "text": "The certificate should state the risk assessment recorded at admission and the level of observation ordered.",
+          "source": null
+        }
+      ]
+    },
+    "not_necessary|liver": {
+      "status": "draft-awaiting-physician-review",
+      "insurer_argument": "Jaundice or alcohol-related illness can be treated at home, so admission was unnecessary.",
+      "points": [
+        {
+          "text": "ICMR's Standard Treatment Workflow for liver failure begins with intravenous fluids and oxygen, treats organ failure at a higher centre, and secures the airway in grade 3 to 4 encephalopathy.",
+          "source": "IN-ICMR-STW-LIVER-FAILURE",
+          "india": true
+        },
+        {
+          "text": "ICMR's jaundice workflow treats an INR above 1.5, or a rising INR, as a possible early sign of liver failure. The certificate should state the INR and the mental state at admission.",
+          "source": "IN-ICMR-STW-JAUNDICE",
+          "india": true
+        },
+        {
+          "text": "For alcohol withdrawal, ICMR's workflow lists indications for admission, including a history of withdrawal seizures or delirium tremens and significant medical illness alongside.",
+          "source": "IN-ICMR-STW-ALCOHOL",
+          "india": true
+        }
+      ]
+    },
+    "non_disclosure|kidney": {
+      "status": "draft-awaiting-physician-review",
+      "insurer_argument": "The patient had kidney disease and did not declare it on the proposal form.",
+      "points": [
+        {
+          "text": "Kidney disease is often first found on screening. When 6,120 Indian adults were screened at 13 centres in the SEEK study, 17.2% had chronic kidney disease.",
+          "source": "IN-SEEK-CKD",
+          "india": true
+        },
+        {
+          "text": "A person cannot disclose a condition nobody had detected. Non-disclosure needs a report, prescription or record dated before the proposal form that shows the patient had been told of the condition.",
+          "source": null
+        }
+      ]
+    },
+    "non_disclosure|spine_joints": {
+      "status": "draft-awaiting-physician-review",
+      "insurer_argument": "The patient had a spine or joint problem and did not declare it on the proposal form.",
+      "points": [
+        {
+          "text": "An Indian MRI study of young adults with no back symptoms found a high prevalence of lumbar disc degeneration, and concluded that a person can have it on MRI and be free of symptoms.",
+          "source": "IN-CHADHA-SPINE",
+          "india": true
+        },
+        {
+          "text": "A person cannot disclose a condition nobody had detected. Non-disclosure needs a report, prescription or record dated before the proposal form that shows the patient had been told of the condition.",
+          "source": null
+        }
+      ]
+    },
+    "non_disclosure|abdominal_surgery": {
+      "status": "draft-awaiting-physician-review",
+      "insurer_argument": "The patient had gallstones, hernia or piles and did not declare it on the proposal form.",
+      "points": [
+        {
+          "text": "In a Central India hospital study of 72 patients with gallstones on imaging, 41.67% had no symptoms from them.",
+          "source": "IN-PATEL-GALLSTONE",
+          "india": true
+        },
+        {
+          "text": "A person cannot disclose a condition nobody had detected. Non-disclosure needs a report, prescription or record dated before the proposal form that shows the patient had been told of the condition.",
+          "source": null
+        }
+      ]
+    },
+    "non_disclosure|gynaec": {
+      "status": "draft-awaiting-physician-review",
+      "insurer_argument": "The patient had fibroids or another gynaecological condition and did not declare it on the proposal form.",
+      "points": [
+        {
+          "text": "FOGSI's practice points state that fibroids may be asymptomatic and become clinically apparent with significant symptoms in only about 25% of women of reproductive age.",
+          "source": "IN-FOGSI-FIBROIDS",
+          "india": true
+        },
+        {
+          "text": "A person cannot disclose a condition nobody had detected. Non-disclosure needs a report, prescription or record dated before the proposal form that shows the patient had been told of the condition.",
+          "source": null
+        }
+      ]
+    },
+    "non_disclosure|liver": {
+      "status": "draft-awaiting-physician-review",
+      "insurer_argument": "The patient had liver disease and did not declare it on the proposal form.",
+      "points": [
+        {
+          "text": "Among 100 consecutive cirrhosis patients at AIIMS Rajkot, 65% were already in Child-Pugh Class C, the decompensated stage, when first assessed.",
+          "source": "IN-RAJKOT-CIRRHOSIS",
           "india": true
         },
         {
