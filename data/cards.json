@@ -1,5 +1,5 @@
 {
-  "schema_version": "0.4.1",
+  "schema_version": "0.5.0",
   "licence": "MIT",
   "author": "Dr. Jaideep Rao M., MBBS, MD Community Medicine",
   "always_rules": [
@@ -116,6 +116,41 @@
       "title": "Etiological spectrum, epidemiological characteristics in compensated and decompensated cirrhosis at first presentation",
       "ref": "Asian Journal of Pharmaceutical Research and Health Care 2023;15(4). South Kerala, 209 outpatients",
       "url": "https://journals.lww.com/ajpr/fulltext/2023/15040/etiological_spectrum,_epidemiological.4.aspx"
+    },
+    "IN-NCRP-2020": {
+      "title": "Mathur P, et al. Cancer Statistics, 2020: Report From National Cancer Registry Programme, India",
+      "ref": "JCO Global Oncology 2020;6:1063-1075. doi:10.1200/GO.20.00122. ICMR-NCDIR, 58 hospital-based registries, 667,666 patients",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7392737"
+    },
+    "IN-UNNIKRISHNAN-THYROID": {
+      "title": "Unnikrishnan AG, et al. Prevalence of hypothyroidism in adults: an epidemiological study in eight cities of India",
+      "ref": "Indian J Endocrinol Metab 2013;17(4):647-652. doi:10.4103/2230-8210.113755. 5,360 adults",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3743364"
+    },
+    "IN-ACES-GLAUCOMA": {
+      "title": "Ramakrishnan R, et al. Glaucoma in a rural population of southern India: the Aravind Comprehensive Eye Survey",
+      "ref": "Ophthalmology 2003;110(8):1484-1490. doi:10.1016/S0161-6420(03)00564-5",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/12917161/"
+    },
+    "IN-NMHS-DEPRESSION": {
+      "title": "Arvind BA, et al. Prevalence and socioeconomic impact of depressive disorders in India: multisite population-based cross-sectional study (National Mental Health Survey 2015-16)",
+      "ref": "BMJ Open 2019. NIMHANS, 12 states",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/6609075/"
+    },
+    "IN-NCVBDC-DENGUE-2023": {
+      "title": "National Center for Vector Borne Diseases Control. National Guidelines for Clinical Management of Dengue Fever 2023",
+      "ref": "Ministry of Health and Family Welfare, Government of India. Chapter 4 (case groups) and Chapter 12 (criteria for admission)",
+      "url": "https://ncvbdc.mohfw.gov.in/Doc/National%20Guidelines%20for%20Clinical%20Management%20of%20Dengue%20Fever%202023.pdf"
+    },
+    "IN-ICMR-STW-NSTEMI": {
+      "title": "Indian Council of Medical Research. Standard Treatment Workflow: Unstable Angina / NSTEMI",
+      "ref": "Standard Treatment Workflows of India, ICMR and Department of Health Research, Government of India",
+      "url": "https://icmr.gov.in/icmrobject/uploads/STWs/1725951567_cardiology_nstemi.pdf"
+    },
+    "IN-AIIMS-STROKE": {
+      "title": "Prevalence of hypertension in first-ever stroke patients, All India Institute of Medical Sciences, New Delhi, 2012 to 2014",
+      "ref": "Hospital study of consecutive first-ever stroke admissions",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6470354"
     }
   },
   "grounds": [
@@ -724,6 +759,156 @@
         },
         {
           "text": "Non-disclosure needs a prescription, lab report or record dated before the proposal form that shows the patient had been told of diabetes.",
+          "source": null
+        }
+      ]
+    },
+    "ped|cancer": {
+      "status": "draft-awaiting-physician-review",
+      "insurer_argument": "A tumour of this size or stage takes a long time to grow, so the cancer existed before the policy began.",
+      "points": [
+        {
+          "text": "In India most cancers are first diagnosed late. The National Cancer Registry Programme found the majority were locally advanced at diagnosis: breast 57.0%, cervix 60.0%, head and neck 66.6%, stomach 50.8%.",
+          "source": "IN-NCRP-2020",
+          "india": true
+        },
+        {
+          "text": "An advanced stage at first diagnosis is therefore the usual Indian pattern. It shows the cancer was growing unnoticed, and is no evidence that a physician had diagnosed or treated it before the policy.",
+          "source": null
+        },
+        {
+          "text": "The date that counts is the first biopsy, scan report or consultation that named the disease. Ask the insurer for any earlier record it relies on.",
+          "source": null
+        }
+      ]
+    },
+    "ped|thyroid": {
+      "status": "draft-awaiting-physician-review",
+      "insurer_argument": "Thyroid disease develops slowly, so it existed before the policy began.",
+      "points": [
+        {
+          "text": "In a study of 5,360 adults in eight Indian cities, 10.95% had hypothyroidism, and about a third of them (186 of 587) had never been detected before the study.",
+          "source": "IN-UNNIKRISHNAN-THYROID",
+          "india": true
+        },
+        {
+          "text": "A raised TSH or a goitre found at this admission shows the gland has been underactive or enlarged for some time. It does not show a diagnosis or treatment before the policy.",
+          "source": null
+        },
+        {
+          "text": "Thyroid tablets in the admission drug chart that were started during this admission are part of the present treatment and are not proof of earlier disease.",
+          "source": null
+        }
+      ]
+    },
+    "non_disclosure|thyroid": {
+      "status": "draft-awaiting-physician-review",
+      "insurer_argument": "The patient had thyroid disease and did not declare it on the proposal form.",
+      "points": [
+        {
+          "text": "In a study of 5,360 adults in eight Indian cities, 10.95% had hypothyroidism, and about a third of them (186 of 587) had never been detected before the study.",
+          "source": "IN-UNNIKRISHNAN-THYROID",
+          "india": true
+        },
+        {
+          "text": "A person cannot disclose a condition nobody had detected. Non-disclosure needs a thyroid report or prescription dated before the proposal form.",
+          "source": null
+        }
+      ]
+    },
+    "ped|eye": {
+      "status": "draft-awaiting-physician-review",
+      "insurer_argument": "Glaucoma or cataract develops over years, so the eye disease existed before the policy began.",
+      "points": [
+        {
+          "text": "Glaucoma is usually silent until late. In the Aravind Comprehensive Eye Survey in rural south India, 93.0% of people found to have primary open-angle glaucoma had never been diagnosed before.",
+          "source": "IN-ACES-GLAUCOMA",
+          "india": true
+        },
+        {
+          "text": "Optic nerve damage or a dense cataract seen at this visit shows how long the disease has run. It does not show a diagnosis or treatment before the policy.",
+          "source": null
+        },
+        {
+          "text": "If the insurer is relying on the waiting period for cataract and not on pre-existing disease, that is a different ground with its own card.",
+          "source": null
+        }
+      ]
+    },
+    "ped|mental": {
+      "status": "draft-awaiting-physician-review",
+      "insurer_argument": "The patient has a long history of mental illness, so it existed before the policy began.",
+      "points": [
+        {
+          "text": "Most depression in India goes untreated. The National Mental Health Survey 2015-16 found a treatment gap of 79.1% for depressive disorders.",
+          "source": "IN-NMHS-DEPRESSION",
+          "india": true
+        },
+        {
+          "text": "A history of symptoms given at admission is different from a diagnosis made or treatment given by a physician before the policy, which is what the definition requires.",
+          "source": null
+        },
+        {
+          "text": "Ask the insurer for the prescription or hospital record dated before the policy that it relies on.",
+          "source": null
+        }
+      ]
+    },
+    "ped|neuro": {
+      "status": "draft-awaiting-physician-review",
+      "insurer_argument": "The patient had risk factors or earlier symptoms, so the stroke or nerve disease existed before the policy began.",
+      "points": [
+        {
+          "text": "A stroke is a sudden new event. In a study of consecutive first-ever stroke patients at AIIMS, New Delhi, 65% had hypertension, which is a risk factor for stroke and a separate condition.",
+          "source": "IN-AIIMS-STROKE",
+          "india": true
+        },
+        {
+          "text": "Hypertension is itself often undetected: in NFHS-5, 52% of adults aged 15 to 49 found to have hypertension were newly detected by the survey.",
+          "source": "IN-NFHS5-HTN",
+          "india": true
+        },
+        {
+          "text": "Old silent changes on a brain scan show past vessel disease. They are not a record that a physician diagnosed or treated a stroke before the policy.",
+          "source": null
+        }
+      ]
+    },
+    "not_necessary|fever": {
+      "status": "draft-awaiting-physician-review",
+      "insurer_argument": "Fever can be treated at home or in the outpatient clinic, so admission was unnecessary.",
+      "points": [
+        {
+          "text": "India's national dengue guidelines place dengue with warning signs or risk factors in a separate group (moderate dengue, Group B) from mild dengue, and carry a dedicated chapter on criteria for admitting a dengue patient to hospital.",
+          "source": "IN-NCVBDC-DENGUE-2023",
+          "india": true
+        },
+        {
+          "text": "The treating doctor's certificate should name the warning sign or risk factor recorded at admission, with the platelet count, haematocrit, blood pressure and fluid intake from the case sheet.",
+          "source": null
+        },
+        {
+          "text": "For fever from other causes, the same test applies: what the vital signs and findings were at admission, and what treatment needed in-patient care.",
+          "source": null
+        }
+      ]
+    },
+    "not_necessary|heart": {
+      "status": "draft-awaiting-physician-review",
+      "insurer_argument": "The tests were normal or the patient was stable, so the cardiac admission was for evaluation only and was unnecessary.",
+      "points": [
+        {
+          "text": "ICMR's Standard Treatment Workflow for unstable angina and NSTEMI directs admission to an ICU with ECG monitoring and a defibrillator, with troponin and serial ECGs. Ruling out a heart attack is done in hospital by that workflow.",
+          "source": "IN-ICMR-STW-NSTEMI",
+          "india": true
+        },
+        {
+          "text": "The workflow lists angina at rest or lasting more than 20 minutes among the presentations of acute coronary syndrome. If the admission note records such chest pain, the admission followed national guidance even when later tests were normal.",
+          "source": "IN-ICMR-STW-NSTEMI",
+          "india": true
+        },
+        {
+          "text": "Attach the admission note with the description and duration of chest pain, every ECG with its time, and the troponin reports.",
           "source": null
         }
       ]
