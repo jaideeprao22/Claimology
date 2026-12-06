@@ -8,7 +8,7 @@
 <style>
   :root { --navy:#12305a; --ink:#1c2430; --mute:#5b6676; --line:#d9dee6; --bg:#f6f7f9; --gold:#a8791c; --card:#fff; --ok:#1d6b3a; --bad:#9a2b2b; }
   * { box-sizing:border-box; }
-  body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Telugu",sans-serif; color:var(--ink); background:var(--bg); line-height:1.5; }
+  body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; color:var(--ink); background:var(--bg); line-height:1.5; }
   header { background:var(--navy); color:#fff; padding:20px 16px 0; }
   .wrap { max-width:980px; margin:0 auto; padding:0 16px; }
   header .top { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; }
@@ -16,7 +16,6 @@
   .tag { margin:0; font-size:.95rem; opacity:.92; }
   .badge { display:inline-block; margin-top:8px; padding:2px 10px; border:1px solid #fff; border-radius:999px; font-size:.78rem; }
   button { font:inherit; cursor:pointer; border-radius:8px; }
-  #lang { background:transparent; color:#fff; border:1px solid #fff; padding:6px 12px; white-space:nowrap; }
   nav { display:flex; gap:4px; margin-top:16px; overflow-x:auto; }
   nav button { background:transparent; color:#fff; border:0; border-radius:8px 8px 0 0; padding:10px 14px; white-space:nowrap; opacity:.8; }
   nav button.on { background:var(--bg); color:var(--navy); opacity:1; font-weight:600; }
@@ -61,7 +60,6 @@
       <p class="tag" data-t="tagline"></p>
       <span class="badge">MIT License</span>
     </div>
-    <button id="lang" type="button"></button>
   </div>
   <nav id="nav"></nav>
 </div></header>
@@ -188,34 +186,6 @@ const T = {
     aboutTitle: "About Claimology",
     out: { allowed:"Allowed", partly_allowed:"Partly allowed", settled:"Settled", dismissed:"Dismissed", other:"Other" },
     f: { holder:"Policyholder's name", address:"Policyholder's address", patient:"Patient's name", age_sex:"Patient's age and sex", insurer:"Insurer", policy_no:"Policy number", claim_no:"Claim number", amount:"Claim amount (₹)", rej_date:"Date of rejection letter", rep_date:"Date grievance was sent to insurer", centre:"Ombudsman centre", hospital:"Hospital", ip_no:"IP number", admit:"Date of admission", discharge:"Date of discharge", diagnosis:"Final diagnosis", dx_date:"Date (first diagnosis or event)", dx_basis:"Basis or findings", doctor:"Doctor's name", qualification:"Doctor's qualification", reg_no:"Medical council registration number" },
-    toggle: "తెలుగు"
-  },
-  te: {
-    tagline: "ఆరోగ్య బీమా క్లెయిమ్ వివాదాల కోసం భారతదేశపు మొదటి ఓపెన్-సోర్స్ క్లినికల్ ఆధారాల సంపుటి",
-    tabs: { reader:"నా లేఖ చదవండి", cards:"ఆధారాల కార్డులు", pack:"అప్పీల్ ప్యాక్", awards:"తీర్పుల అన్వేషణ", rules:"నిబంధనల పుస్తకం", about:"గురించి" },
-    howTitle: "ఎలా ఉపయోగించాలి",
-    how: ["బీమా సంస్థ పంపిన తిరస్కరణ లేఖను కింద పేస్ట్ చేయండి. తిరస్కరణ కారణాన్ని, వ్యాధిని Claimology గుర్తిస్తుంది.",
-          "ఆధారాల కార్డు తెరవండి: వైద్య అంశాలు, అమలులో ఉన్న నిబంధనలు, జత చేయవలసిన రికార్డులు, గత వివాదాల ఫలితాలు.",
-          "అప్పీల్ ప్యాక్ నింపి ఒకే వర్డ్ ఫైల్ డౌన్‌లోడ్ చేయండి: ఫిర్యాదు లేఖ, అంబుడ్స్‌మన్ ఫిర్యాదు, వైద్యుని ధ్రువపత్రం, చెక్‌లిస్ట్.",
-          "ముందుగా బీమా సంస్థ ఫిర్యాదుల అధికారికి పంపండి. ఒక నెలలో సమాధానం రాకపోతే లేదా సమాధానం సంతృప్తికరంగా లేకపోతే బీమా అంబుడ్స్‌మన్‌ను సంప్రదించండి."],
-    readerTitle: "నా తిరస్కరణ లేఖ చదవండి", readerNote: "ఈ వచనం మీ బ్రౌజర్‌లోనే ఉంటుంది. ఎక్కడికీ అప్‌లోడ్ కాదు.",
-    readBtn: "కారణం కనుగొనండి", openCard: "ఆధారాల కార్డు తెరవండి", noGround: "కారణం గుర్తించబడలేదు. ఆధారాల కార్డుల ట్యాబ్‌లో ఎంచుకోండి.",
-    found: "తిరస్కరణ కారణం", foundCond: "వ్యాధి",
-    ground: "తిరస్కరణ కారణం", condition: "వ్యాధి", any: "ఏదైనా", allConds: "అన్ని వ్యాధులు",
-    meaning: "బీమా సంస్థ చెబుతున్నది", clinical: "వైద్య అంశాలు", insurerArg: "బీమా సంస్థ వైద్య వాదన",
-    args: "ఈ కారణానికి నిబంధనలు", always: "ప్రతి తిరస్కరణకు వర్తించే నిబంధనలు", records: "జత చేయవలసిన రికార్డులు",
-    wont: "ఈ కార్డు ఎప్పుడు ఉపయోగపడదు", omb: "గత వివాదాల ఫలితాలు", wonEx: "పాలసీదారు గెలిచిన వివాదాలు", lostEx: "పాలసీదారు ఓడిన వివాదాలు",
-    ombLine: (n, p) => `సరిపోలే అంబుడ్స్‌మన్ తీర్పులు ${n}. వీటిలో ${p}% లో పాలసీదారు పూర్తిగా లేదా పాక్షికంగా గెలిచారు.`, ombNone: "ఈ జతకు గత తీర్పులు లేవు.",
-    sources: "మూలాలు", reasoning: "వైద్య తర్కం", official: "అధికారిక పాఠం", draft: "ముసాయిదా", toPack: "అప్పీల్ ప్యాక్ తయారు చేయండి",
-    packTitle: "అప్పీల్ ప్యాక్", packNote: "నాలుగు భాగాలతో ఒకే వర్డ్ ఫైల్. రికార్డులు సమర్థించే వాక్యాలను మాత్రమే ఉంచండి. ధ్రువపత్రాన్ని చికిత్స చేసిన వైద్యుడు నింపి సంతకం చేయాలి. పత్రాలు ఇంగ్లీషులో ఉంటాయి.",
-    packFor: (g, c) => `ప్యాక్: ${g}${c ? " · " + c : ""}`, download: "వర్డ్ ఫైల్ డౌన్‌లోడ్ చేయండి",
-    awardsTitle: "తీర్పుల అన్వేషణ", insurer: "బీమా సంస్థ", year: "సంవత్సరం", outcome: "ఫలితం", search: "సారాంశాల్లో వెతకండి", byInsurer: "ప్రస్తుత ఫిల్టర్‌కు బీమా సంస్థల వారీగా",
-    cols: ["సంవత్సరం", "కేంద్రం", "బీమా సంస్థ", "కారణం", "ఫలితం", "సారాంశం"], insCols: ["బీమా సంస్థ", "తీర్పులు", "పాలసీదారు గెలుపు"],
-    rulesTitle: "నిబంధనల పుస్తకం", rulesNote: "అమలులో ఉన్న నలభై నిబంధనలు, ప్రతిదానికి అసలు పదాలు, అధికారిక మూలం.",
-    aboutTitle: "Claimology గురించి",
-    out: { allowed:"అనుమతించబడింది", partly_allowed:"పాక్షికంగా అనుమతి", settled:"పరిష్కారం", dismissed:"కొట్టివేయబడింది", other:"ఇతర" },
-    f: { holder:"పాలసీదారు పేరు", address:"పాలసీదారు చిరునామా", patient:"రోగి పేరు", age_sex:"రోగి వయస్సు, లింగం", insurer:"బీమా సంస్థ", policy_no:"పాలసీ నంబర్", claim_no:"క్లెయిమ్ నంబర్", amount:"క్లెయిమ్ మొత్తం (₹)", rej_date:"తిరస్కరణ లేఖ తేదీ", rep_date:"బీమా సంస్థకు ఫిర్యాదు పంపిన తేదీ", centre:"అంబుడ్స్‌మన్ కేంద్రం", hospital:"ఆసుపత్రి", ip_no:"ఐపీ నంబర్", admit:"చేరిన తేదీ", discharge:"డిశ్చార్జ్ తేదీ", diagnosis:"తుది నిర్ధారణ", dx_date:"తేదీ (మొదటి నిర్ధారణ లేదా సంఘటన)", dx_basis:"ఆధారం లేదా పరిశీలనలు", doctor:"వైద్యుని పేరు", qualification:"వైద్యుని అర్హత", reg_no:"మెడికల్ కౌన్సిల్ రిజిస్ట్రేషన్ నంబర్" },
-    toggle: "English"
   }
 };
 
@@ -233,7 +203,6 @@ function paintStatic() {
   const t = T[lang];
   document.documentElement.lang = lang;
   document.querySelectorAll("[data-t]").forEach(el => { el.textContent = t[el.dataset.t]; });
-  $("lang").textContent = t.toggle;
   $("nav").innerHTML = Object.keys(t.tabs).map(k => `<button type="button" data-tab="${k}" class="${k === tab ? "on" : ""}">${esc(t.tabs[k])}</button>`).join("");
   $("how").innerHTML = t.how.map(s => `<li>${esc(s)}</li>`).join("");
   $("fields").innerHTML = FIELD_KEYS.map(k => `<div><label for="f_${k}">${esc(t.f[k])}</label><input id="f_${k}" value="${esc(($("f_" + k) || {}).value || "")}"></div>`).join("");
@@ -396,7 +365,6 @@ async function downloadPack() {
 }
 
 $("nav").addEventListener("click", e => { const k = e.target.dataset.tab; if (k) go(k); });
-$("lang").addEventListener("click", () => { lang = lang === "en" ? "te" : "en"; fillSelects(); go(tab); });
 $("ground").addEventListener("change", paintCard); $("condition").addEventListener("change", paintCard);
 $("readBtn").addEventListener("click", readLetter); $("dl").addEventListener("click", downloadPack);
 ["fGround", "fCond", "fIns", "fYear", "fOut"].forEach(id => $(id).addEventListener("change", () => { page = 0; paintAwards(); }));
