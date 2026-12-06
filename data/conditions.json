@@ -1,0 +1,22 @@
+[
+ {"id":"heart","name":"Heart disease","pattern":"heart|cardiac|coronary|angioplast|bypass|\\bCABG\\b|\\bIHD\\b|\\bCAD\\b|myocardial|angina|\\bstent"},
+ {"id":"hypertension","name":"Hypertension","pattern":"hypertens|\\bHTN\\b|blood pressure|\\bB\\.?P\\.?\\b"},
+ {"id":"diabetes","name":"Diabetes","pattern":"diabet|\\bDM\\b|\\bNIDDM\\b|\\bIDDM\\b|blood sugar"},
+ {"id":"spine_joints","name":"Spine, back and joints","pattern":"spine|spondyl|back ?pain|backache|\\bdiscs?\\b|knee|arthrit|\\bjoints?\\b|sciatica|slip disc"},
+ {"id":"kidney","name":"Kidney and stones","pattern":"kidney|renal|calcul|\\bstones?\\b|dialysis|nephr|ureter|prostat"},
+ {"id":"abdominal_surgery","name":"Hernia, piles and gallbladder","pattern":"hernia|\\bpiles\\b|haemorrhoid|hemorrhoid|fistula|fissure|gall ?bladder|cholecyst|appendi"},
+ {"id":"gynaec","name":"Gynaecological","pattern":"uter|hysterectom|fibroid|ovar|menorrhag|gynaec|gynec|endometri"},
+ {"id":"cancer","name":"Cancer","pattern":"cancer|carcinoma|malignan|tumou?r|chemotherap|oncolog|lymphoma|leuk"},
+ {"id":"lung","name":"Asthma and lung","pattern":"asthma|\\bCOPD\\b|bronch|pneumon|\\blungs?\\b|respirat|tubercul"},
+ {"id":"gastro","name":"Stomach and intestine","pattern":"gastr|colitis|ulcer|pancrea|diarrh|vomit|abdominal pain|dysentery|\\bGERD\\b"},
+ {"id":"neuro","name":"Stroke and nerves","pattern":"stroke|paraly|hemipleg|epilep|seizure|convuls|neuro|\\bCVA\\b|parkinson|migraine|vertigo"},
+ {"id":"liver","name":"Liver and alcohol","pattern":"liver|hepat|cirrhos|alcohol|jaundice"},
+ {"id":"fever","name":"Fever and infections","pattern":"fever|malaria|dengue|typhoid|\\binfection|viral|chikungunya|sepsis"},
+ {"id":"eye","name":"Eye","pattern":"cataract|\\beyes?\\b|retina|glaucoma|\\blens\\b|ophthal|lasik"},
+ {"id":"ent_dental","name":"Ear, nose, throat and dental","pattern":"sinus|tonsil|\\bear\\b|septum|\\bnasal\\b|dental|tooth|teeth|\\bENT\\b"},
+ {"id":"injury","name":"Accident and fracture","pattern":"fractur|accident|\\binjur|\\bfall\\b|ligament"},
+ {"id":"maternity","name":"Pregnancy and childbirth","pattern":"pregnan|maternity|deliver(y|ed)|caesar|cesar|\\bLSCS\\b|abortion|miscarr|infertil"},
+ {"id":"mental","name":"Mental health","pattern":"psychiat|depress|schizo|anxiety|bipolar|mental"},
+ {"id":"congenital","name":"Congenital and genetic","pattern":"congenital|genetic|birth defect|since birth"},
+ {"id":"thyroid","name":"Thyroid and hormones","pattern":"thyroid|goit(re|er)|hormon"}
+]

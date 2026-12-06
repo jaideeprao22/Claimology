@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claimology</title>
+<meta name="description" content="India's first open-source clinical evidence base for health-insurance claim disputes. MIT License.">
+<style>
+  :root { --navy:#12305a; --ink:#1c2430; --mute:#5b6676; --line:#d9dee6; --bg:#f6f7f9; --gold:#a8791c; --card:#fff; --ok:#1d6b3a; --bad:#9a2b2b; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Telugu",sans-serif; color:var(--ink); background:var(--bg); line-height:1.5; }
+  header { background:var(--navy); color:#fff; padding:20px 16px 0; }
+  .wrap { max-width:980px; margin:0 auto; padding:0 16px; }
+  header .top { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; }
+  h1 { margin:0 0 4px; font-size:1.7rem; letter-spacing:.3px; }
+  .tag { margin:0; font-size:.95rem; opacity:.92; }
+  .badge { display:inline-block; margin-top:8px; padding:2px 10px; border:1px solid #fff; border-radius:999px; font-size:.78rem; }
+  button { font:inherit; cursor:pointer; border-radius:8px; }
+  #lang { background:transparent; color:#fff; border:1px solid #fff; padding:6px 12px; white-space:nowrap; }
+  nav { display:flex; gap:4px; margin-top:16px; overflow-x:auto; }
+  nav button { background:transparent; color:#fff; border:0; border-radius:8px 8px 0 0; padding:10px 14px; white-space:nowrap; opacity:.8; }
+  nav button.on { background:var(--bg); color:var(--navy); opacity:1; font-weight:600; }
+  main { padding:18px 0 40px; }
+  section.box { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px; margin-bottom:14px; }
+  h2 { margin:0 0 10px; font-size:1.1rem; color:var(--navy); }
+  h3 { margin:16px 0 6px; font-size:.95rem; color:var(--navy); }
+  .row { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .row3 { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+  label { display:block; font-size:.82rem; color:var(--mute); margin-bottom:4px; }
+  select, input, textarea { width:100%; padding:9px 10px; border:1px solid var(--line); border-radius:8px; font:inherit; background:#fff; }
+  textarea { min-height:120px; }
+  ul, ol { margin:6px 0; padding-left:20px; } li { margin-bottom:6px; }
+  .src { font-size:.78rem; color:var(--gold); }
+  .note { font-size:.85rem; color:var(--mute); }
+  .warn { border-left:4px solid var(--gold); background:#fbf6ea; padding:10px 12px; border-radius:6px; }
+  .primary { background:var(--navy); color:#fff; border:0; padding:11px 18px; margin-top:12px; }
+  .ghost { background:#fff; color:var(--navy); border:1px solid var(--navy); padding:8px 14px; margin-top:10px; }
+  .tiles { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; }
+  .tile { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:12px; }
+  .tile b { display:block; font-size:1.5rem; color:var(--navy); }
+  .tile span { font-size:.82rem; color:var(--mute); }
+  table { width:100%; border-collapse:collapse; font-size:.86rem; }
+  th, td { text-align:left; padding:7px 8px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { color:var(--mute); font-weight:600; font-size:.78rem; }
+  .won { color:var(--ok); font-weight:600; } .lost { color:var(--bad); font-weight:600; }
+  .draft { display:inline-block; background:#fbf6ea; color:var(--gold); border:1px solid var(--gold); border-radius:999px; padding:1px 10px; font-size:.75rem; margin-left:6px; }
+  blockquote { margin:6px 0; padding:8px 12px; border-left:3px solid var(--line); color:var(--mute); font-size:.86rem; }
+  .pager { display:flex; gap:10px; align-items:center; margin-top:10px; font-size:.85rem; }
+  .scroll { overflow-x:auto; }
+  footer { text-align:center; font-size:.82rem; color:var(--mute); padding:0 16px 30px; }
+  a { color:var(--navy); }
+  .tab { display:none; } .tab.on { display:block; }
+  @media (max-width:700px){ .row,.row3 { grid-template-columns:1fr; } .tiles { grid-template-columns:1fr 1fr; } }
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="top">
+    <div>
+      <h1>Claimology</h1>
+      <p class="tag" data-t="tagline"></p>
+      <span class="badge">MIT License</span>
+    </div>
+    <button id="lang" type="button"></button>
+  </div>
+  <nav id="nav"></nav>
+</div></header>
+
+<main class="wrap">
+  <div id="loading" class="box note">Loading data…</div>
+
+  <!-- READER -->
+  <div class="tab" id="tab-reader">
+    <div class="tiles" id="tiles"></div>
+    <section class="box" style="margin-top:14px">
+      <h2 data-t="howTitle"></h2><ol id="how"></ol>
+    </section>
+    <section class="box">
+      <h2 data-t="readerTitle"></h2>
+      <p class="note" data-t="readerNote"></p>
+      <textarea id="letter"></textarea>
+      <button class="primary" id="readBtn" type="button" data-t="readBtn"></button>
+      <div id="readOut"></div>
+    </section>
+  </div>
+
+  <!-- CARDS -->
+  <div class="tab" id="tab-cards">
+    <section class="box">
+      <div class="row">
+        <div><label for="ground" data-t="ground"></label><select id="ground"></select></div>
+        <div><label for="condition" data-t="condition"></label><select id="condition"></select></div>
+      </div>
+    </section>
+    <div id="card"></div>
+  </div>
+
+  <!-- PACK -->
+  <div class="tab" id="tab-pack">
+    <section class="box">
+      <h2 data-t="packTitle"></h2>
+      <p class="note warn" data-t="packNote"></p>
+      <p class="note" id="packFor"></p>
+      <div class="row" id="fields"></div>
+      <button class="primary" id="dl" type="button" data-t="download"></button>
+    </section>
+  </div>
+
+  <!-- AWARDS -->
+  <div class="tab" id="tab-awards">
+    <section class="box">
+      <h2 data-t="awardsTitle"></h2>
+      <div class="row3">
+        <div><label data-t="ground"></label><select id="fGround"></select></div>
+        <div><label data-t="condition"></label><select id="fCond"></select></div>
+        <div><label data-t="insurer"></label><select id="fIns"></select></div>
+        <div><label data-t="year"></label><select id="fYear"></select></div>
+        <div><label data-t="outcome"></label><select id="fOut"></select></div>
+        <div><label data-t="search"></label><input id="fText"></div>
+      </div>
+      <p class="stat" id="aStat" style="margin-top:12px"></p>
+      <div class="scroll"><table id="aTable"></table></div>
+      <div class="pager"><button class="ghost" id="prev" type="button">←</button><span id="pageNo"></span><button class="ghost" id="next" type="button">→</button></div>
+      <p class="note" id="aNote"></p>
+    </section>
+    <section class="box"><h2 data-t="byInsurer"></h2><div class="scroll"><table id="insTable"></table></div></section>
+  </div>
+
+  <!-- RULES -->
+  <div class="tab" id="tab-rules">
+    <section class="box">
+      <h2 data-t="rulesTitle"></h2>
+      <p class="note" data-t="rulesNote"></p>
+      <input id="rText" placeholder="moratorium, cashless, ombudsman…">
+      <div id="rList"></div>
+    </section>
+  </div>
+
+  <!-- ABOUT -->
+  <div class="tab" id="tab-about">
+    <section class="box">
+      <h2 data-t="aboutTitle"></h2>
+      <p>Claimology is an open-source clinical evidence base for people whose health-insurance claim was rejected in India, and for the doctors who treat them. It joins three things: the regulator's rules in force, the medical points that answer a rejection, and how 4,543 past disputes ended before the Insurance Ombudsman.</p>
+      <h3>Data files</h3>
+      <ul>
+        <li><a href="data/cards.json">data/cards.json</a>: rejection grounds, arguments, records, certificate text and clinical points</li>
+        <li><a href="data/awards.json">data/awards.json</a>: the Ombudsman awards, without complainant names</li>
+        <li><a href="data/rules.json">data/rules.json</a>: 40 rules in force, each with the exact quote and the official link</li>
+        <li><a href="data/conditions.json">data/conditions.json</a>: the condition groups and their match patterns</li>
+      </ul>
+      <h3>Limits of the awards data</h3>
+      <p class="note" id="aboutNote"></p>
+      <h3>Credit</h3>
+      <p class="note">Awards and rule quotes come from the open Bima Nyay project by Anish Kumar (MIT License). Clinical points, ground cards, condition tags and this site are by Dr. Jaideep Rao M., MBBS, MD Community Medicine.</p>
+      <h3>Use</h3>
+      <p class="note">This is clinical and regulatory information. The doctor's certificate must state only what the hospital record supports, and the treating doctor signs it. For advice on a specific dispute, consult a lawyer or the Insurance Ombudsman's office.</p>
+    </section>
+  </div>
+</main>
+
+<footer>Claimology · MIT License · © 2026 Dr. Jaideep Rao M. · <a href="https://github.com/jaideeprao22/Claimology">GitHub</a></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/docx@8.5.0/build/index.umd.js"></script>
+<script>
+const T = {
+  en: {
+    tagline: "India's first open-source clinical evidence base for health-insurance claim disputes",
+    tabs: { reader:"Read my letter", cards:"Evidence cards", pack:"Appeal pack", awards:"Awards explorer", rules:"Rulebook", about:"About" },
+    howTitle: "How to use",
+    how: ["Paste the insurer's rejection letter below. Claimology finds the rejection ground and the condition.",
+          "Open the evidence card: clinical points, rules in force, records to attach and how past disputes ended.",
+          "Fill the appeal pack and download one Word file: grievance letter, Ombudsman complaint, doctor's certificate and checklist.",
+          "Send it to the insurer's Grievance Redressal Officer first. Go to the Insurance Ombudsman if there is no reply in one month or the reply is unsatisfactory."],
+    readerTitle: "Read my rejection letter", readerNote: "The text stays in your browser. Nothing is uploaded.",
+    readBtn: "Find the ground", openCard: "Open the evidence card", noGround: "No ground was recognised. Pick one on the Evidence cards tab.",
+    found: "Rejection ground", foundCond: "Condition",
+    ground: "Rejection ground", condition: "Condition", any: "Any", allConds: "All conditions",
+    meaning: "What the insurer is saying", clinical: "Clinical points", insurerArg: "The insurer's medical argument",
+    args: "Rule points for this ground", always: "Rules that apply to every rejection", records: "Records to attach",
+    wont: "When this card will not help", omb: "How past disputes ended", wonEx: "Disputes the policyholder won", lostEx: "Disputes the policyholder lost",
+    ombLine: (n, p) => `${n} Ombudsman awards match. The policyholder won fully or partly in ${p}%.`, ombNone: "No past awards match this pair.",
+    sources: "Sources", reasoning: "clinical reasoning", official: "official text", draft: "Draft", toPack: "Build the appeal pack",
+    packTitle: "Appeal pack", packNote: "One Word file with four parts. Keep only the statements the records support and delete the rest in Word. The treating doctor fills and signs the certificate.",
+    packFor: (g, c) => `Pack for: ${g}${c ? " · " + c : ""}`, download: "Download Word file",
+    awardsTitle: "Awards explorer", insurer: "Insurer", year: "Year", outcome: "Outcome", search: "Search summaries", byInsurer: "By insurer, for the current filter",
+    cols: ["Year", "Centre", "Insurer", "Ground", "Outcome", "Summary"], insCols: ["Insurer", "Awards", "Policyholder won"],
+    rulesTitle: "Rulebook", rulesNote: "Forty rules in force, each with the exact words and the official source.",
+    aboutTitle: "About Claimology",
+    out: { allowed:"Allowed", partly_allowed:"Partly allowed", settled:"Settled", dismissed:"Dismissed", other:"Other" },
+    f: { holder:"Policyholder's name", address:"Policyholder's address", patient:"Patient's name", age_sex:"Patient's age and sex", insurer:"Insurer", policy_no:"Policy number", claim_no:"Claim number", amount:"Claim amount (₹)", rej_date:"Date of rejection letter", rep_date:"Date grievance was sent to insurer", centre:"Ombudsman centre", hospital:"Hospital", ip_no:"IP number", admit:"Date of admission", discharge:"Date of discharge", diagnosis:"Final diagnosis", dx_date:"Date (first diagnosis or event)", dx_basis:"Basis or findings", doctor:"Doctor's name", qualification:"Doctor's qualification", reg_no:"Medical council registration number" },
+    toggle: "తెలుగు"
+  },
+  te: {
+    tagline: "ఆరోగ్య బీమా క్లెయిమ్ వివాదాల కోసం భారతదేశపు మొదటి ఓపెన్-సోర్స్ క్లినికల్ ఆధారాల సంపుటి",
+    tabs: { reader:"నా లేఖ చదవండి", cards:"ఆధారాల కార్డులు", pack:"అప్పీల్ ప్యాక్", awards:"తీర్పుల అన్వేషణ", rules:"నిబంధనల పుస్తకం", about:"గురించి" },
+    howTitle: "ఎలా ఉపయోగించాలి",
+    how: ["బీమా సంస్థ పంపిన తిరస్కరణ లేఖను కింద పేస్ట్ చేయండి. తిరస్కరణ కారణాన్ని, వ్యాధిని Claimology గుర్తిస్తుంది.",
+          "ఆధారాల కార్డు తెరవండి: వైద్య అంశాలు, అమలులో ఉన్న నిబంధనలు, జత చేయవలసిన రికార్డులు, గత వివాదాల ఫలితాలు.",
+          "అప్పీల్ ప్యాక్ నింపి ఒకే వర్డ్ ఫైల్ డౌన్‌లోడ్ చేయండి: ఫిర్యాదు లేఖ, అంబుడ్స్‌మన్ ఫిర్యాదు, వైద్యుని ధ్రువపత్రం, చెక్‌లిస్ట్.",
+          "ముందుగా బీమా సంస్థ ఫిర్యాదుల అధికారికి పంపండి. ఒక నెలలో సమాధానం రాకపోతే లేదా సమాధానం సంతృప్తికరంగా లేకపోతే బీమా అంబుడ్స్‌మన్‌ను సంప్రదించండి."],
+    readerTitle: "నా తిరస్కరణ లేఖ చదవండి", readerNote: "ఈ వచనం మీ బ్రౌజర్‌లోనే ఉంటుంది. ఎక్కడికీ అప్‌లోడ్ కాదు.",
+    readBtn: "కారణం కనుగొనండి", openCard: "ఆధారాల కార్డు తెరవండి", noGround: "కారణం గుర్తించబడలేదు. ఆధారాల కార్డుల ట్యాబ్‌లో ఎంచుకోండి.",
+    found: "తిరస్కరణ కారణం", foundCond: "వ్యాధి",
+    ground: "తిరస్కరణ కారణం", condition: "వ్యాధి", any: "ఏదైనా", allConds: "అన్ని వ్యాధులు",
+    meaning: "బీమా సంస్థ చెబుతున్నది", clinical: "వైద్య అంశాలు", insurerArg: "బీమా సంస్థ వైద్య వాదన",
+    args: "ఈ కారణానికి నిబంధనలు", always: "ప్రతి తిరస్కరణకు వర్తించే నిబంధనలు", records: "జత చేయవలసిన రికార్డులు",
+    wont: "ఈ కార్డు ఎప్పుడు ఉపయోగపడదు", omb: "గత వివాదాల ఫలితాలు", wonEx: "పాలసీదారు గెలిచిన వివాదాలు", lostEx: "పాలసీదారు ఓడిన వివాదాలు",
+    ombLine: (n, p) => `సరిపోలే అంబుడ్స్‌మన్ తీర్పులు ${n}. వీటిలో ${p}% లో పాలసీదారు పూర్తిగా లేదా పాక్షికంగా గెలిచారు.`, ombNone: "ఈ జతకు గత తీర్పులు లేవు.",
+    sources: "మూలాలు", reasoning: "వైద్య తర్కం", official: "అధికారిక పాఠం", draft: "ముసాయిదా", toPack: "అప్పీల్ ప్యాక్ తయారు చేయండి",
+    packTitle: "అప్పీల్ ప్యాక్", packNote: "నాలుగు భాగాలతో ఒకే వర్డ్ ఫైల్. రికార్డులు సమర్థించే వాక్యాలను మాత్రమే ఉంచండి. ధ్రువపత్రాన్ని చికిత్స చేసిన వైద్యుడు నింపి సంతకం చేయాలి. పత్రాలు ఇంగ్లీషులో ఉంటాయి.",
+    packFor: (g, c) => `ప్యాక్: ${g}${c ? " · " + c : ""}`, download: "వర్డ్ ఫైల్ డౌన్‌లోడ్ చేయండి",
+    awardsTitle: "తీర్పుల అన్వేషణ", insurer: "బీమా సంస్థ", year: "సంవత్సరం", outcome: "ఫలితం", search: "సారాంశాల్లో వెతకండి", byInsurer: "ప్రస్తుత ఫిల్టర్‌కు బీమా సంస్థల వారీగా",
+    cols: ["సంవత్సరం", "కేంద్రం", "బీమా సంస్థ", "కారణం", "ఫలితం", "సారాంశం"], insCols: ["బీమా సంస్థ", "తీర్పులు", "పాలసీదారు గెలుపు"],
+    rulesTitle: "నిబంధనల పుస్తకం", rulesNote: "అమలులో ఉన్న నలభై నిబంధనలు, ప్రతిదానికి అసలు పదాలు, అధికారిక మూలం.",
+    aboutTitle: "Claimology గురించి",
+    out: { allowed:"అనుమతించబడింది", partly_allowed:"పాక్షికంగా అనుమతి", settled:"పరిష్కారం", dismissed:"కొట్టివేయబడింది", other:"ఇతర" },
+    f: { holder:"పాలసీదారు పేరు", address:"పాలసీదారు చిరునామా", patient:"రోగి పేరు", age_sex:"రోగి వయస్సు, లింగం", insurer:"బీమా సంస్థ", policy_no:"పాలసీ నంబర్", claim_no:"క్లెయిమ్ నంబర్", amount:"క్లెయిమ్ మొత్తం (₹)", rej_date:"తిరస్కరణ లేఖ తేదీ", rep_date:"బీమా సంస్థకు ఫిర్యాదు పంపిన తేదీ", centre:"అంబుడ్స్‌మన్ కేంద్రం", hospital:"ఆసుపత్రి", ip_no:"ఐపీ నంబర్", admit:"చేరిన తేదీ", discharge:"డిశ్చార్జ్ తేదీ", diagnosis:"తుది నిర్ధారణ", dx_date:"తేదీ (మొదటి నిర్ధారణ లేదా సంఘటన)", dx_basis:"ఆధారం లేదా పరిశీలనలు", doctor:"వైద్యుని పేరు", qualification:"వైద్యుని అర్హత", reg_no:"మెడికల్ కౌన్సిల్ రిజిస్ట్రేషన్ నంబర్" },
+    toggle: "English"
+  }
+};
+
+let lang = "en", tab = "reader", page = 0;
+let CARDS, AW, RULES = {}, CONDS, RULE_LIST;
+const WON = new Set(["allowed", "partly_allowed", "settled"]);
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[c]));
+const FIELD_KEYS = Object.keys(T.en.f);
+const gById = id => CARDS.grounds.find(g => g.id === id);
+const cName = id => (CONDS.find(c => c.id === id) || {}).name || "";
+const pct = (w, n) => n ? (100 * w / n).toFixed(1) : "0";
+
+function paintStatic() {
+  const t = T[lang];
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-t]").forEach(el => { el.textContent = t[el.dataset.t]; });
+  $("lang").textContent = t.toggle;
+  $("nav").innerHTML = Object.keys(t.tabs).map(k => `<button type="button" data-tab="${k}" class="${k === tab ? "on" : ""}">${esc(t.tabs[k])}</button>`).join("");
+  $("how").innerHTML = t.how.map(s => `<li>${esc(s)}</li>`).join("");
+  $("fields").innerHTML = FIELD_KEYS.map(k => `<div><label for="f_${k}">${esc(t.f[k])}</label><input id="f_${k}" value="${esc(($("f_" + k) || {}).value || "")}"></div>`).join("");
+  document.querySelectorAll(".tab").forEach(el => el.classList.toggle("on", el.id === "tab-" + tab));
+}
+function go(k) { tab = k; paintStatic(); if (k === "cards") paintCard(); if (k === "pack") paintPack(); if (k === "awards") paintAwards(); if (k === "rules") paintRules(); window.scrollTo(0, 0); }
+
+function ruleLi(text, id) {
+  const r = id && RULES[id];
+  if (!r) return `<li>${esc(text)}</li>`;
+  return `<li>${esc(text)} <span class="src">[<a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(T[lang].official)}</a>]</span><blockquote>"${esc(r.quote)}"<br>${esc(r.location || "")}</blockquote></li>`;
+}
+function matching(gid, cid) { return AW.rows.filter(r => r[4] === gid && (!cid || r[7].includes(cid))); }
+
+function paintCard() {
+  const t = T[lang], g = gById($("ground").value), cid = $("condition").value;
+  if (!g) return;
+  const clin = CARDS.clinical[g.id + "|" + cid];
+  const rows = matching(g.id, cid), won = rows.filter(r => WON.has(r[5]));
+  const used = new Set();
+  let h = `<section class="box"><h2>${esc(g.name)}${cid ? " · " + esc(cName(cid)) : ""}${clin && clin.status.startsWith("draft") ? `<span class="draft">${esc(t.draft)}</span>` : ""}</h2>
+    <h3>${esc(t.meaning)}</h3><p>${esc(g.meaning)}</p>`;
+  if (clin) {
+    h += `<h3>${esc(t.insurerArg)}</h3><p>${esc(clin.insurer_argument)}</p><h3>${esc(t.clinical)}</h3><ul>` +
+      clin.points.map(p => { if (p.source) used.add(p.source); return `<li>${esc(p.text)} <span class="src">[${esc(p.source || t.reasoning)}]</span></li>`; }).join("") + `</ul>`;
+  }
+  h += `<h3>${esc(t.args)}</h3><ul>${g.arguments.map(a => ruleLi(a.text, a.rule)).join("")}</ul>
+    <h3>${esc(t.always)}</h3><ul>${CARDS.always_rules.map(id => ruleLi(RULES[id].summary, id)).join("")}</ul>
+    <h3>${esc(t.records)}</h3><ul>${g.records.map(r => `<li>${esc(r)}</li>`).join("")}</ul>
+    <h3>${esc(t.wont)}</h3><p class="warn">${esc(g.will_not_help)}</p>
+    <h3>${esc(t.omb)}</h3><p>${rows.length ? esc(t.ombLine(rows.length, pct(won.length, rows.length))) : esc(t.ombNone)}</p>`;
+  const ex = (list, n) => `<ul class="note">${list.slice(0, n).map(r => `<li>${esc(r[6])} <span class="src">[${esc(r[3])}${r[1] ? ", " + r[1] : ""}]</span></li>`).join("")}</ul>`;
+  if (won.length) h += `<h3>${esc(t.wonEx)}</h3>${ex(won.filter(r => r[5] === "allowed"), 6)}`;
+  const lost = rows.filter(r => r[5] === "dismissed");
+  if (lost.length) h += `<h3>${esc(t.lostEx)}</h3>${ex(lost, 4)}`;
+  h += `<p class="note">${esc(AW.note)}</p>`;
+  if (used.size) h += `<h3>${esc(t.sources)}</h3><ul class="note">${[...used].map(id => { const s = CARDS.sources[id]; return `<li><b>${esc(id)}</b> ${esc(s.title)}. ${esc(s.ref)}. <a href="${esc(s.url)}" target="_blank" rel="noopener">link</a></li>`; }).join("")}</ul>`;
+  h += `<button class="primary" type="button" id="toPack">${esc(t.toPack)}</button></section>`;
+  $("card").innerHTML = h;
+  $("toPack").onclick = () => go("pack");
+}
+
+function fillSelects() {
+  const t = T[lang];
+  const gOpts = CARDS.grounds.map(g => `<option value="${g.id}">${esc(g.name)}</option>`).join("");
+  const cOpts = CONDS.map(c => `<option value="${c.id}">${esc(c.name)}</option>`).join("");
+  const keep = id => $(id).value;
+  const set = (id, html, v) => { $(id).innerHTML = html; if (v) $(id).value = v; };
+  const gv = keep("ground"), cv = keep("condition");
+  set("ground", gOpts, gv); set("condition", `<option value="">${esc(t.allConds)}</option>` + cOpts, cv);
+  const any = `<option value="">${esc(t.any)}</option>`;
+  const a = ["fGround", "fCond", "fIns", "fYear", "fOut"].map(keep);
+  set("fGround", any + gOpts, a[0]); set("fCond", any + cOpts, a[1]);
+  const ins = {}; AW.rows.forEach(r => ins[r[3]] = (ins[r[3]] || 0) + 1);
+  set("fIns", any + Object.keys(ins).sort((x, y) => ins[y] - ins[x]).filter(k => ins[k] >= 5).map(k => `<option>${esc(k)}</option>`).join(""), a[2]);
+  set("fYear", any + [...new Set(AW.rows.map(r => r[1]).filter(Boolean))].sort().map(y => `<option>${y}</option>`).join(""), a[3]);
+  set("fOut", any + Object.keys(t.out).map(k => `<option value="${k}">${esc(t.out[k])}</option>`).join(""), a[4]);
+}
+
+function readLetter() {
+  const t = T[lang], text = $("letter").value;
+  const score = (pattern) => pattern ? (text.match(new RegExp(pattern, "gi")) || []).length : 0;
+  const gs = CARDS.grounds.map(g => [g, score(g.keywords)]).filter(x => x[1]).sort((a, b) => b[1] - a[1]);
+  const cs = CONDS.map(c => [c, score(c.pattern)]).filter(x => x[1]).sort((a, b) => b[1] - a[1]);
+  if (!gs.length) { $("readOut").innerHTML = `<p class="warn" style="margin-top:12px">${esc(t.noGround)}</p>`; return; }
+  const g = gs[0][0], c = cs.length ? cs[0][0] : null;
+  $("ground").value = g.id; $("condition").value = c ? c.id : "";
+  $("readOut").innerHTML = `<div class="warn" style="margin-top:12px"><b>${esc(t.found)}:</b> ${esc(g.name)}${gs[1] ? ` <span class="note">(${esc(gs[1][0].name)})</span>` : ""}<br>
+    <b>${esc(t.foundCond)}:</b> ${c ? esc(c.name) : "-"}<br><button class="primary" type="button" id="openCard">${esc(t.openCard)}</button></div>`;
+  $("openCard").onclick = () => go("cards");
+}
+
+function filtered() {
+  const [g, c, i, y, o] = ["fGround", "fCond", "fIns", "fYear", "fOut"].map(id => $(id).value), q = $("fText").value.trim().toLowerCase();
+  return AW.rows.filter(r => (!g || r[4] === g) && (!c || r[7].includes(c)) && (!i || r[3] === i) && (!y || String(r[1]) === y) && (!o || r[5] === o) && (!q || r[6].toLowerCase().includes(q)));
+}
+function paintAwards() {
+  const t = T[lang], rows = filtered(), won = rows.filter(r => WON.has(r[5])).length, per = 20, pages = Math.max(1, Math.ceil(rows.length / per));
+  page = Math.min(page, pages - 1);
+  $("aStat").textContent = t.ombLine(rows.length.toLocaleString("en-IN"), pct(won, rows.length));
+  $("aTable").innerHTML = `<tr>${t.cols.map(c => `<th>${esc(c)}</th>`).join("")}</tr>` + rows.slice(page * per, page * per + per).map(r =>
+    `<tr><td>${r[1] || ""}</td><td>${esc(r[2])}</td><td>${esc(r[3])}</td><td>${esc((gById(r[4]) || {}).name || r[4])}</td><td class="${WON.has(r[5]) ? "won" : r[5] === "dismissed" ? "lost" : ""}">${esc(t.out[r[5]] || r[5])}</td><td>${esc(r[6])}</td></tr>`).join("");
+  $("pageNo").textContent = `${page + 1} / ${pages}`;
+  $("aNote").textContent = AW.note;
+  const ins = {}; rows.forEach(r => { const x = ins[r[3]] || (ins[r[3]] = [0, 0]); x[0]++; if (WON.has(r[5])) x[1]++; });
+  $("insTable").innerHTML = `<tr>${t.insCols.map(c => `<th>${esc(c)}</th>`).join("")}</tr>` + Object.entries(ins).filter(e => e[1][0] >= 10).sort((a, b) => b[1][0] - a[1][0]).slice(0, 12)
+    .map(([k, v]) => `<tr><td>${esc(k)}</td><td>${v[0]}</td><td>${pct(v[1], v[0])}%</td></tr>`).join("");
+}
+function paintRules() {
+  const q = $("rText").value.trim().toLowerCase();
+  $("rList").innerHTML = RULE_LIST.filter(r => !q || (r.summary + " " + r.quote + " " + r.id).toLowerCase().includes(q)).map(r =>
+    `<h3>${esc(r.summary)}</h3><blockquote>"${esc(r.quote)}"<br>${esc(r.location || "")} · <a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(T[lang].official)}</a></blockquote>`).join("");
+}
+function paintPack() { const g = gById($("ground").value); $("packFor").textContent = T[lang].packFor(g.name, cName($("condition").value)); }
+
+async function downloadPack() {
+  const { Document, Packer, Paragraph, TextRun, AlignmentType, PageBreak } = docx;
+  const g = gById($("ground").value), cid = $("condition").value, clin = CARDS.clinical[g.id + "|" + cid];
+  const v = {}; FIELD_KEYS.forEach(k => { v[k] = $("f_" + k).value.trim() || "______________"; });
+  v.condition = (cName(cid) || v.diagnosis).toLowerCase();
+  const fill = s => s.replace(/\{(\w+)\}/g, (_, k) => v[k] ?? "");
+  const run = (text, o = {}) => new TextRun({ text, font: "Arial", size: 22, ...o });
+  const P = (text, o = {}) => new Paragraph({ spacing: { after: o.after ?? 180 }, alignment: o.align, children: [run(text, o)] });
+  const H = text => new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 280 }, children: [run(text, { bold: true, size: 28 })] });
+  const J = text => P(text, { align: AlignmentType.JUSTIFIED });
+  const brk = () => new Paragraph({ children: [new PageBreak()] });
+  const cite = a => { const r = a.rule && RULES[a.rule], x = a.text.replace(/\s*Ask [^.]*\./g, "").replace(/\s*Count [^.]*\./g, "").trim(); return x && x + (r && r.location ? ` (${r.location})` : ""); };
+  const ref = `Policy No. ${v.policy_no}, Claim No. ${v.claim_no}`;
+  const points = [...g.arguments.map(cite).filter(Boolean), ...(clin ? clin.points.map(p => p.text + (p.source ? ` (${CARDS.sources[p.source].title}. ${CARDS.sources[p.source].ref})` : "")) : [])];
+  const signHolder = ["", "", "Signature:", `Name: ${v.holder}`, `Address: ${v.address}`, "Date: ______________"].map(s => P(s, { after: 80 }));
+
+  const grievance = [H("GRIEVANCE AGAINST REJECTION OF CLAIM"),
+    P("To"), P("The Grievance Redressal Officer"), P(v.insurer),
+    P(`Subject: Request to review the rejection of my claim. ${ref}.`, { bold: true }),
+    J(`I am the policyholder. ${v.patient}, ${v.age_sex}, was admitted to ${v.hospital} from ${v.admit} to ${v.discharge} for ${v.diagnosis}. My claim of Rs. ${v.amount} was rejected by your letter dated ${v.rej_date} on the ground: ${g.name}.`),
+    J("I request a review of this decision for the following reasons:"),
+    ...points.map((p, i) => J(`${i + 1}. ${p}`)),
+    J("I also request the following in writing:"),
+    J("(a) Confirmation that the rejection was approved by the Product Management Committee or its Claims Review Committee, as required by Chapter I, para 17(a) of the IRDAI Master Circular on Health Insurance Business dated 29 May 2024."),
+    J("(b) The specific terms and conditions of the policy on which the rejection rests, as required by para 17(b) of the same circular."),
+    J("(c) Copies of every document and medical opinion relied on to reject the claim."),
+    J("The treating doctor's certificate and the supporting records are enclosed. Please resolve this grievance within 14 days. If I receive no reply within one month, or the reply is unsatisfactory, I will approach the Insurance Ombudsman under Rule 14 of the Insurance Ombudsman Rules, 2017."),
+    ...signHolder];
+
+  const ombudsman = [H("COMPLAINT TO THE INSURANCE OMBUDSMAN"),
+    P("To"), P("The Insurance Ombudsman"), P(v.centre),
+    P(`Subject: Complaint under Rule 14 of the Insurance Ombudsman Rules, 2017 against ${v.insurer}. ${ref}.`, { bold: true }),
+    J(`1. Complainant: ${v.holder}, ${v.address}.`),
+    J(`2. Insurer: ${v.insurer}. ${ref}.`),
+    J(`3. Facts: ${v.patient}, ${v.age_sex}, was admitted to ${v.hospital} from ${v.admit} to ${v.discharge} for ${v.diagnosis}. The claim of Rs. ${v.amount} was rejected by letter dated ${v.rej_date} on the ground: ${g.name}.`),
+    J(`4. Representation to the insurer: sent on ${v.rep_date}. The insurer rejected it, or gave no reply within one month, or gave a reply that does not satisfy me. (Keep the one that applies.)`),
+    J("5. Grounds of complaint:"),
+    ...points.map((p, i) => J(`   ${i + 1}. ${p}`)),
+    J(`6. Relief sought: payment of the claim of Rs. ${v.amount} with interest as provided in the regulations.`),
+    J("7. Declaration: No proceedings on the same subject matter are pending before, or have been disposed of by, any court, consumer forum or arbitrator. This complaint is made within one year of the insurer's decision."),
+    J("Enclosures: rejection letter, my representation to the insurer and its reply (if any), policy schedule, discharge summary, bills, treating doctor's certificate and the records listed in the checklist."),
+    J("Note: attach this to the Ombudsman's complaint form or the online complaint, as that office requires."),
+    ...signHolder];
+
+  const cert = [`I, Dr. ${v.doctor} (${v.qualification}; Registration No. ${v.reg_no}), am the treating doctor of ${v.patient}, ${v.age_sex}, who was admitted to ${v.hospital} under IP No. ${v.ip_no} from ${v.admit} to ${v.discharge} with a diagnosis of ${v.diagnosis}.`,
+    ...g.certificate.map(fill),
+    `This certificate states facts from the hospital record and my clinical findings. It is issued at the patient's request for submission to the insurer and the Insurance Ombudsman in connection with ${ref}.`];
+  const certificate = [H("TREATING DOCTOR'S CERTIFICATE"), ...cert.map((p, i) => J(`${i + 1}. ${p}`)),
+    ...["", "", "Signature and seal:", `Name: Dr. ${v.doctor}`, `Qualification: ${v.qualification}`, `Registration No.: ${v.reg_no}`, "Date: ______________", "Place: ______________"].map(s => P(s, { after: 80 }))];
+
+  const checklist = [H("RECORDS CHECKLIST"), P(`${g.name}${cid ? " · " + cName(cid) : ""}`, { bold: true }),
+    ...g.records.map(r => P("☐  " + r)), P("☐  Treating doctor's certificate, signed and sealed"), P("☐  Copy of the grievance letter with proof of sending"),
+    P(""), P("Steps and time limits", { bold: true }),
+    ...["Send the grievance letter to the insurer's Grievance Redressal Officer. The insurer should resolve it within 14 days.",
+        "If the insurer rejects it, gives no reply within one month, or the reply is unsatisfactory, complain to the Insurance Ombudsman.",
+        "The complaint to the Ombudsman must be made within one year of the insurer's decision.",
+        "The Ombudsman hears claims up to Rs. 50 lakh, free of charge.",
+        "A complaint can also be registered on IRDAI's Bima Bharosa portal: https://bimabharosa.irdai.gov.in/"].map((s, i) => J(`${i + 1}. ${s}`))];
+
+  const doc = new Document({ sections: [{ children: [...grievance, brk(), ...ombudsman, brk(), ...certificate, brk(), ...checklist] }] });
+  const blob = await Packer.toBlob(doc);
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = `Claimology-appeal-pack-${g.id}${cid ? "-" + cid : ""}.docx`; a.click();
+  URL.revokeObjectURL(a.href);
+}
+
+$("nav").addEventListener("click", e => { const k = e.target.dataset.tab; if (k) go(k); });
+$("lang").addEventListener("click", () => { lang = lang === "en" ? "te" : "en"; fillSelects(); go(tab); });
+$("ground").addEventListener("change", paintCard); $("condition").addEventListener("change", paintCard);
+$("readBtn").addEventListener("click", readLetter); $("dl").addEventListener("click", downloadPack);
+["fGround", "fCond", "fIns", "fYear", "fOut"].forEach(id => $(id).addEventListener("change", () => { page = 0; paintAwards(); }));
+$("fText").addEventListener("input", () => { page = 0; paintAwards(); });
+$("prev").addEventListener("click", () => { if (page > 0) { page--; paintAwards(); } });
+$("next").addEventListener("click", () => { page++; paintAwards(); });
+$("rText").addEventListener("input", paintRules);
+
+paintStatic();
+Promise.all(["cards", "awards", "rules", "conditions"].map(f => fetch(`data/${f}.json`).then(r => r.json()))).then(([c, a, r, k]) => {
+  CARDS = c; AW = a; RULE_LIST = r; CONDS = k; r.forEach(x => RULES[x.id] = x);
+  const won = a.rows.filter(x => WON.has(x[5])).length;
+  $("tiles").innerHTML = [[a.rows.length.toLocaleString("en-IN"), "Ombudsman awards"], [pct(won, a.rows.length) + "%", "won by policyholders"], [c.grounds.length * k.length, "ground and condition pairs"], [r.length, "rules in force"]]
+    .map(([b, s]) => `<div class="tile"><b>${b}</b><span>${s}</span></div>`).join("");
+  $("aboutNote").textContent = a.note + " The awards pre-date the 2024 regulations, so treat win rates as indicative.";
+  $("loading").remove(); fillSelects(); go("reader");
+}).catch(e => { $("loading").textContent = "Could not load the data files."; console.error(e); });
+</script>
+</body>
+</html>
