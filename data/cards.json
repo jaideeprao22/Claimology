@@ -1,5 +1,5 @@
 {
-  "schema_version": "0.3.0",
+  "schema_version": "0.4.0",
   "licence": "MIT",
   "author": "Dr. Jaideep Rao M., MBBS, MD Community Medicine",
   "always_rules": [
@@ -61,6 +61,46 @@
       "title": "World Health Organization. Dengue and severe dengue",
       "ref": "WHO fact sheet",
       "url": "https://www.who.int/news-room/fact-sheets/detail/dengue-and-severe-dengue"
+    },
+    "IN-NFHS5-HTN": {
+      "title": "Basu S, et al. Hypertension control cascade and regional performance in India: a repeated cross-sectional analysis (2015-2021)",
+      "ref": "Cureus 2023. doi:10.7759/cureus.35449. NFHS-5, India, ages 15 to 49",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10042544/"
+    },
+    "IN-GBD-DM": {
+      "title": "Global Burden of Disease analysis of the diabetes care cascade, 2000 to 2023",
+      "ref": "The Lancet Diabetes and Endocrinology, 2025, as reported by Deccan Herald. India figure taken from the press report",
+      "url": "https://www.deccanherald.com/health/44-diabetics-undiagnosed-in-2023-underdiagnosis-a-challenge-in-poor-countries-study-3718966"
+    },
+    "IN-SEEK-CKD": {
+      "title": "Singh AK, et al. Epidemiology and risk factors of chronic kidney disease in India: results from the SEEK study",
+      "ref": "BMC Nephrology 2013;14:114. doi:10.1186/1471-2369-14-114. 6,120 adults screened at 13 Indian centres",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/23714169/"
+    },
+    "IN-CHADHA-SPINE": {
+      "title": "Chadha M, Srivastava A, Kumar V, Tandon A. Disc degeneration in lumbar spine of asymptomatic young adults: a descriptive cross-sectional study",
+      "ref": "Indian study. PMID 35669019",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9123103"
+    },
+    "IN-PATEL-GALLSTONE": {
+      "title": "Patel AM, Yeola M, Mahakalkar C. Demographic and risk factor profile in patients of gallstone disease in Central India",
+      "ref": "Cureus 2022. doi:10.7759/cureus.24993. 72 patients, single centre",
+      "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9190443/"
+    },
+    "IN-FOGSI-FIBROIDS": {
+      "title": "Federation of Obstetric and Gynaecological Societies of India. Key Practice Points on Fibroids",
+      "ref": "FOGSI",
+      "url": "https://fogsi.org/wp-content/uploads/tog/KPP_Key_Practice_Points_on_Fibroids_Final.pdf"
+    },
+    "IN-VELLORE-COPD": {
+      "title": "Population-based study of spirometry-defined airflow obstruction in rural Vellore, Tamil Nadu",
+      "ref": "COPD: Journal of Chronic Obstructive Pulmonary Disease 2020. doi:10.1080/15412555.2020.1723074",
+      "url": "https://informahealthcare.com/doi/abs/10.1080/15412555.2020.1723074"
+    },
+    "IN-NVBDCP-DENGUE": {
+      "title": "National Vector Borne Disease Control Programme, Government of India. Do's and Don'ts for managing dengue fever and dengue haemorrhagic fever cases",
+      "ref": "NVBDCP, now NCVBDC, Ministry of Health and Family Welfare",
+      "url": "https://ncvbdc.mohfw.gov.in/WriteReadData/l892s/guidelines%20for%20treatment%20of%20Dengue.pdf"
     }
   },
   "grounds": [
@@ -385,12 +425,18 @@
           "text": "Hypertension and diabetes are risk factors for coronary disease. Having a risk factor is a different thing from having a diagnosis of heart disease.",
           "source": null
         }
-      ]
+      ],
+      "india_source": "none found yet"
     },
     "ped|hypertension": {
       "status": "draft-awaiting-physician-review",
       "insurer_argument": "The patient has long-standing hypertension, so it existed before the policy began.",
       "points": [
+        {
+          "text": "In India's NFHS-5 survey of adults aged 15 to 49, 52% of those found to have hypertension were newly detected by the survey itself. They had never been told before.",
+          "source": "IN-NFHS5-HTN",
+          "india": true
+        },
         {
           "text": "Hypertension usually gives no symptoms. WHO estimates that 44% of adults with hypertension, about 600 million people, are unaware they have it.",
           "source": "WHO-HTN"
@@ -410,6 +456,11 @@
       "insurer_argument": "The HbA1c is high or a complication is present, so the diabetes must have existed before the policy began.",
       "points": [
         {
+          "text": "In India, an estimated 43.6% of people with diabetes had been diagnosed in 2023, so more than half were living with it undiagnosed. This figure is from a press report of a Lancet Diabetes and Endocrinology analysis.",
+          "source": "IN-GBD-DM",
+          "india": true
+        },
+        {
           "text": "The ADA Standards of Care 2026 state that type 2 diabetes frequently goes undiagnosed for many years, because blood sugar rises gradually and early stages may give no classic symptoms.",
           "source": "ADA-2026"
         },
@@ -427,6 +478,11 @@
       "status": "draft-awaiting-physician-review",
       "insurer_argument": "Kidney disease or stones of this degree take years to develop, so the condition existed before the policy began.",
       "points": [
+        {
+          "text": "Kidney disease is often first found on screening. When 6,120 Indian adults were screened at 13 centres in the SEEK study, 17.2% had chronic kidney disease.",
+          "source": "IN-SEEK-CKD",
+          "india": true
+        },
         {
           "text": "Chronic kidney disease is usually silent. CDC estimates that as many as 9 in 10 adults who have it do not know, and about 1 in 3 adults with severe disease do not know. These are US figures; Indian figures may differ.",
           "source": "CDC-CKD"
@@ -446,6 +502,11 @@
       "insurer_argument": "The MRI shows degenerative changes, which are long-standing, so the condition existed before the policy began.",
       "points": [
         {
+          "text": "An Indian MRI study of young adults with no back symptoms found a high prevalence of lumbar disc degeneration, and concluded that a person can have it on MRI and be free of symptoms.",
+          "source": "IN-CHADHA-SPINE",
+          "india": true
+        },
+        {
           "text": "Degenerative changes on spine imaging are common in people with no pain at all. A systematic review of 3,110 people without symptoms found disc degeneration in 37% of 20-year-olds and disc protrusion in 29%, rising with age.",
           "source": "BRINJIKJI-2015"
         },
@@ -463,6 +524,11 @@
       "status": "draft-awaiting-physician-review",
       "insurer_argument": "Gallstones, hernia or piles of this size take a long time to form, so the condition existed before the policy began.",
       "points": [
+        {
+          "text": "In a Central India hospital study of 72 patients with gallstones on imaging, 41.67% had no symptoms from them.",
+          "source": "IN-PATEL-GALLSTONE",
+          "india": true
+        },
         {
           "text": "Most people with gallstones have no symptoms. NIDDK calls these silent gallstones and notes they need no treatment, so a person can carry them for years without any diagnosis.",
           "source": "NIDDK-GALLSTONES"
@@ -482,6 +548,11 @@
       "insurer_argument": "Fibroids or an ovarian cyst of this size take years to grow, so the condition existed before the policy began.",
       "points": [
         {
+          "text": "FOGSI's practice points state that fibroids may be asymptomatic and become clinically apparent with significant symptoms in only about 25% of women of reproductive age.",
+          "source": "IN-FOGSI-FIBROIDS",
+          "india": true
+        },
+        {
           "text": "Most fibroids cause no symptoms, according to the US Office on Women's Health. A woman can have fibroids for years with no complaint and no diagnosis.",
           "source": "OWH-FIBROIDS"
         },
@@ -499,6 +570,11 @@
       "status": "draft-awaiting-physician-review",
       "insurer_argument": "The lung function or X-ray changes are chronic, so the lung disease existed before the policy began.",
       "points": [
+        {
+          "text": "A population study in rural Vellore, Tamil Nadu found that most people with airflow obstruction on spirometry had never been diagnosed, and half reported no symptoms.",
+          "source": "IN-VELLORE-COPD",
+          "india": true
+        },
         {
           "text": "COPD is very often present without a diagnosis. In surveys of 30,874 adults across 27 countries, 81.4% of people with COPD on spirometry had never been given the diagnosis.",
           "source": "LAMPRECHT-2015"
@@ -529,12 +605,18 @@
           "text": "If the insurer also cites an alcohol exclusion, that is a separate ground. Ask which clause it relies on and what record supports it.",
           "source": null
         }
-      ]
+      ],
+      "india_source": "none found yet"
     },
     "ped|fever": {
       "status": "draft-awaiting-physician-review",
       "insurer_argument": "The patient was unwell before the policy or within its first days, so the infection was pre-existing.",
       "points": [
+        {
+          "text": "India's national dengue guidance describes dengue fever as an acute febrile illness of 2 to 7 days' duration.",
+          "source": "IN-NVBDCP-DENGUE",
+          "india": true
+        },
         {
           "text": "Acute infections begin shortly before the fever. For dengue, WHO states that symptoms usually begin 4 to 10 days after infection and last 2 to 7 days.",
           "source": "WHO-DENGUE"
@@ -553,6 +635,11 @@
       "status": "draft-awaiting-physician-review",
       "insurer_argument": "The patient had hypertension and did not declare it on the proposal form.",
       "points": [
+        {
+          "text": "In India's NFHS-5 survey of adults aged 15 to 49, 52% of those found to have hypertension were newly detected by the survey itself. They had never been told before.",
+          "source": "IN-NFHS5-HTN",
+          "india": true
+        },
         {
           "text": "A person cannot disclose what they do not know. WHO estimates that 44% of adults with hypertension, about 600 million people, are unaware they have it.",
           "source": "WHO-HTN"
@@ -583,12 +670,18 @@
           "text": "Risk factors such as high blood pressure, diabetes or smoking are separate questions on the form. They are not a diagnosis of heart disease.",
           "source": null
         }
-      ]
+      ],
+      "india_source": "none found yet"
     },
     "non_disclosure|diabetes": {
       "status": "draft-awaiting-physician-review",
       "insurer_argument": "The patient had diabetes and did not declare it on the proposal form.",
       "points": [
+        {
+          "text": "In India, an estimated 43.6% of people with diabetes had been diagnosed in 2023, so more than half were living with it undiagnosed. This figure is from a press report of a Lancet Diabetes and Endocrinology analysis.",
+          "source": "IN-GBD-DM",
+          "india": true
+        },
         {
           "text": "A person cannot disclose what they do not know. The ADA Standards of Care 2026 state that type 2 diabetes frequently goes undiagnosed for many years.",
           "source": "ADA-2026"
