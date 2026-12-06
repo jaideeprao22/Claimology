@@ -1,5 +1,5 @@
 {
-  "schema_version": "0.4.0",
+  "schema_version": "0.4.1",
   "licence": "MIT",
   "author": "Dr. Jaideep Rao M., MBBS, MD Community Medicine",
   "always_rules": [
@@ -67,11 +67,6 @@
       "ref": "Cureus 2023. doi:10.7759/cureus.35449. NFHS-5, India, ages 15 to 49",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10042544/"
     },
-    "IN-GBD-DM": {
-      "title": "Global Burden of Disease analysis of the diabetes care cascade, 2000 to 2023",
-      "ref": "The Lancet Diabetes and Endocrinology, 2025, as reported by Deccan Herald. India figure taken from the press report",
-      "url": "https://www.deccanherald.com/health/44-diabetics-undiagnosed-in-2023-underdiagnosis-a-challenge-in-poor-countries-study-3718966"
-    },
     "IN-SEEK-CKD": {
       "title": "Singh AK, et al. Epidemiology and risk factors of chronic kidney disease in India: results from the SEEK study",
       "ref": "BMC Nephrology 2013;14:114. doi:10.1186/1471-2369-14-114. 6,120 adults screened at 13 Indian centres",
@@ -101,6 +96,26 @@
       "title": "National Vector Borne Disease Control Programme, Government of India. Do's and Don'ts for managing dengue fever and dengue haemorrhagic fever cases",
       "ref": "NVBDCP, now NCVBDC, Ministry of Health and Family Welfare",
       "url": "https://ncvbdc.mohfw.gov.in/WriteReadData/l892s/guidelines%20for%20treatment%20of%20Dengue.pdf"
+    },
+    "IN-GBD-DM": {
+      "title": "Stafford LK, et al. Global, regional, and national cascades of diabetes care, 2000-23: a systematic review and modelling analysis using findings from the Global Burden of Disease Study",
+      "ref": "The Lancet Diabetes and Endocrinology 2025;13(11):924-934. doi:10.1016/S2213-8587(25)00217-7. India row of Table 1",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13537427/"
+    },
+    "IN-MMC-STEMI": {
+      "title": "Paul GJ, Sankaran S, et al. Outcomes of ST segment elevation myocardial infarction without standard modifiable cardiovascular risk factors: newer insights from a prospective registry in India",
+      "ref": "Global Heart 2023. doi:10.5334/gh.1189. Madras Medical College STEMI Registry",
+      "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10022543/"
+    },
+    "IN-RAJKOT-CIRRHOSIS": {
+      "title": "Clinical spectrum, etiology, and complications of liver cirrhosis at a tertiary care center in Western India: an observational clinic-based cohort study",
+      "ref": "Cureus 2025. doi:10.7759/cureus.97022. AIIMS Rajkot, 100 consecutive patients",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12712443/"
+    },
+    "IN-KERALA-CIRRHOSIS": {
+      "title": "Etiological spectrum, epidemiological characteristics in compensated and decompensated cirrhosis at first presentation",
+      "ref": "Asian Journal of Pharmaceutical Research and Health Care 2023;15(4). South Kerala, 209 outpatients",
+      "url": "https://journals.lww.com/ajpr/fulltext/2023/15040/etiological_spectrum,_epidemiological.4.aspx"
     }
   },
   "grounds": [
@@ -414,6 +429,11 @@
       "insurer_argument": "Coronary blockages take years to form, so the disease must have existed before the policy began.",
       "points": [
         {
+          "text": "In the Madras Medical College STEMI Registry of patients with no prior coronary artery disease, 25% of first heart attacks came in people with none of the standard risk factors: no hypertension, diabetes, high cholesterol or smoking.",
+          "source": "IN-MMC-STEMI",
+          "india": true
+        },
+        {
           "text": "A first heart attack commonly arrives with no earlier diagnosis. In a registry study of 8,174 patients in England and Wales, the heart attack came without any previously diagnosed atherosclerotic disease in 71% of STEMI and 50% of NSTEMI cases. Indian figures may differ.",
           "source": "HERRETT-2013"
         },
@@ -425,8 +445,7 @@
           "text": "Hypertension and diabetes are risk factors for coronary disease. Having a risk factor is a different thing from having a diagnosis of heart disease.",
           "source": null
         }
-      ],
-      "india_source": "none found yet"
+      ]
     },
     "ped|hypertension": {
       "status": "draft-awaiting-physician-review",
@@ -456,7 +475,7 @@
       "insurer_argument": "The HbA1c is high or a complication is present, so the diabetes must have existed before the policy began.",
       "points": [
         {
-          "text": "In India, an estimated 43.6% of people with diabetes had been diagnosed in 2023, so more than half were living with it undiagnosed. This figure is from a press report of a Lancet Diabetes and Endocrinology analysis.",
+          "text": "In India, an estimated 43.6% of people with diabetes aged 15 and over had been diagnosed in 2023 (95% uncertainty interval 36.1 to 51.7), so more than half were living with it undiagnosed.",
           "source": "IN-GBD-DM",
           "india": true
         },
@@ -594,6 +613,16 @@
       "insurer_argument": "Cirrhosis or liver damage of this degree takes years, so the liver disease existed before the policy began.",
       "points": [
         {
+          "text": "Among 100 consecutive cirrhosis patients at AIIMS Rajkot, 65% were already in Child-Pugh Class C, the decompensated stage, when first assessed.",
+          "source": "IN-RAJKOT-CIRRHOSIS",
+          "india": true
+        },
+        {
+          "text": "The share varies by setting: a South Kerala outpatient study of 209 patients found 11.5% decompensated at first presentation.",
+          "source": "IN-KERALA-CIRRHOSIS",
+          "india": true
+        },
+        {
           "text": "Cirrhosis may give no symptoms in its early stage, and symptoms may not appear until the liver is badly damaged. NIDDK notes that many people are not aware they have it.",
           "source": "NIDDK-CIRRHOSIS"
         },
@@ -605,8 +634,7 @@
           "text": "If the insurer also cites an alcohol exclusion, that is a separate ground. Ask which clause it relies on and what record supports it.",
           "source": null
         }
-      ],
-      "india_source": "none found yet"
+      ]
     },
     "ped|fever": {
       "status": "draft-awaiting-physician-review",
@@ -659,6 +687,11 @@
       "insurer_argument": "The patient had heart disease and did not declare it on the proposal form.",
       "points": [
         {
+          "text": "In the Madras Medical College STEMI Registry of patients with no prior coronary artery disease, 25% of first heart attacks came in people with none of the standard risk factors: no hypertension, diabetes, high cholesterol or smoking.",
+          "source": "IN-MMC-STEMI",
+          "india": true
+        },
+        {
           "text": "A first heart attack commonly arrives with no earlier diagnosis. In a registry study of 8,174 patients in England and Wales, it came without any previously diagnosed atherosclerotic disease in 71% of STEMI and 50% of NSTEMI cases. Indian figures may differ.",
           "source": "HERRETT-2013"
         },
@@ -670,15 +703,14 @@
           "text": "Risk factors such as high blood pressure, diabetes or smoking are separate questions on the form. They are not a diagnosis of heart disease.",
           "source": null
         }
-      ],
-      "india_source": "none found yet"
+      ]
     },
     "non_disclosure|diabetes": {
       "status": "draft-awaiting-physician-review",
       "insurer_argument": "The patient had diabetes and did not declare it on the proposal form.",
       "points": [
         {
-          "text": "In India, an estimated 43.6% of people with diabetes had been diagnosed in 2023, so more than half were living with it undiagnosed. This figure is from a press report of a Lancet Diabetes and Endocrinology analysis.",
+          "text": "In India, an estimated 43.6% of people with diabetes aged 15 and over had been diagnosed in 2023 (95% uncertainty interval 36.1 to 51.7), so more than half were living with it undiagnosed.",
           "source": "IN-GBD-DM",
           "india": true
         },
