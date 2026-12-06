@@ -1,5 +1,5 @@
 {
-  "schema_version": "0.5.0",
+  "schema_version": "0.6.0",
   "licence": "MIT",
   "author": "Dr. Jaideep Rao M., MBBS, MD Community Medicine",
   "always_rules": [
@@ -151,6 +151,46 @@
       "title": "Prevalence of hypertension in first-ever stroke patients, All India Institute of Medical Sciences, New Delhi, 2012 to 2014",
       "ref": "Hospital study of consecutive first-ever stroke admissions",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6470354"
+    },
+    "IN-ICS-NCCP-CAP": {
+      "title": "Gupta D, et al. Guidelines for diagnosis and management of community- and hospital-acquired pneumonia in adults: Joint ICS/NCCP(I) recommendations",
+      "ref": "Lung India 2012;29(Suppl 2):S27-S62. doi:10.4103/0970-2113.99248",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3458782"
+    },
+    "IN-ICMR-STW-LBP": {
+      "title": "ICMR Standard Treatment Workflow: Lower Back Pain",
+      "ref": "Indian Council of Medical Research and Department of Health Research, Government of India",
+      "url": "https://icmr.gov.in/icmrobject/uploads/STWs/1726645314_7_low_back_pain.pdf"
+    },
+    "IN-ICMR-STW-STROKE": {
+      "title": "ICMR Standard Treatment Workflow for the Management of Stroke",
+      "ref": "Indian Council of Medical Research and Department of Health Research, Government of India",
+      "url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1725952342_neurology_stroke.pdf"
+    },
+    "IN-ICMR-STW-STROKE-IMG": {
+      "title": "ICMR Standard Treatment Workflow: Image Guided Management of Stroke",
+      "ref": "Indian Council of Medical Research and Department of Health Research, Government of India",
+      "url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1726644021_5_image_guided_management_of_stroke.pdf"
+    },
+    "IN-ICMR-STW-OPEN-FRACTURE": {
+      "title": "ICMR Standard Treatment Workflow: Open Fracture",
+      "ref": "Indian Council of Medical Research and Department of Health Research, Government of India",
+      "url": "https://icmr.gov.in/icmrobject/uploads/STWs/1726645314_9_open_fracture.pdf"
+    },
+    "IN-ICMR-STW-HEAD-INJURY": {
+      "title": "ICMR Standard Treatment Workflow: Head Injury",
+      "ref": "Indian Council of Medical Research and Department of Health Research, Government of India. Neurosurgery workflows",
+      "url": "https://icmr.gov.in/icmrobject/uploads/STWs/1726645068_4_neurosurgery_all.pdf"
+    },
+    "IN-ICMR-STW-GI-BLEED": {
+      "title": "ICMR Standard Treatment Workflow: Acute Gastrointestinal Bleed in Adults, Part B",
+      "ref": "Indian Council of Medical Research and Department of Health Research, Government of India",
+      "url": "https://icmr.gov.in/icmrobject/uploads/STWs/1726567564_gastrointestinal_bleed_part_b.pdf"
+    },
+    "IN-ICMR-STW-DIARRHEA": {
+      "title": "ICMR Standard Treatment Workflow for the Management of Acute Diarrhea",
+      "ref": "Indian Council of Medical Research and Department of Health Research, Government of India. Paediatric workflow",
+      "url": "https://icmr.gov.in/icmrobject/uploads/STWs/1725952338_paediatrics_diarrhea.pdf"
     }
   },
   "grounds": [
@@ -909,6 +949,104 @@
         },
         {
           "text": "Attach the admission note with the description and duration of chest pain, every ECG with its time, and the troponin reports.",
+          "source": null
+        }
+      ]
+    },
+    "not_necessary|lung": {
+      "status": "draft-awaiting-physician-review",
+      "insurer_argument": "Chest infection or breathlessness can be treated with tablets at home, so admission was unnecessary.",
+      "points": [
+        {
+          "text": "India's joint ICS/NCCP pneumonia guidelines say every patient with community-acquired pneumonia should be risk stratified, first for the need for hospital admission and then for ward or ICU care.",
+          "source": "IN-ICS-NCCP-CAP",
+          "india": true
+        },
+        {
+          "text": "The treating doctor's certificate should state the risk assessment made at admission: confusion, respiratory rate, blood pressure, age and oxygen saturation as recorded in the case sheet.",
+          "source": null
+        },
+        {
+          "text": "Attach the chest X-ray report, the oxygen saturation chart, and the record of oxygen, nebulisation or intravenous antibiotics given.",
+          "source": null
+        }
+      ]
+    },
+    "not_necessary|spine_joints": {
+      "status": "draft-awaiting-physician-review",
+      "insurer_argument": "Back or joint pain is treated with rest and tablets, so admission was unnecessary.",
+      "points": [
+        {
+          "text": "ICMR's Standard Treatment Workflow for lower back pain requires assessment for red flags, and reassessment for them if the patient is not returning to normal function.",
+          "source": "IN-ICMR-STW-LBP",
+          "india": true
+        },
+        {
+          "text": "If a red flag was recorded at admission, such as leg weakness, loss of bladder or bowel control, fever or suspected fracture, the certificate should name it with the examination findings.",
+          "source": null
+        },
+        {
+          "text": "Attach the neurological examination notes, the MRI report, and the record of any injection, traction, or procedure that needed in-patient care.",
+          "source": null
+        }
+      ]
+    },
+    "not_necessary|neuro": {
+      "status": "draft-awaiting-physician-review",
+      "insurer_argument": "The scan was normal or the weakness recovered, so admission for a suspected stroke was unnecessary.",
+      "points": [
+        {
+          "text": "ICMR's Standard Treatment Workflow for stroke starts with a CT scan of the head and continues with stroke unit management: blood pressure and sugar control, swallow assessment and clot prevention.",
+          "source": "IN-ICMR-STW-STROKE",
+          "india": true
+        },
+        {
+          "text": "The workflow gives clot-dissolving treatment only within 4.5 hours of onset, so a suspected stroke has to be assessed in hospital at once.",
+          "source": "IN-ICMR-STW-STROKE-IMG",
+          "india": true
+        },
+        {
+          "text": "A transient ischaemic attack recovers fully by definition. Recovery does not show the admission was unnecessary; attach the admission note with the time of onset and the deficit seen.",
+          "source": null
+        }
+      ]
+    },
+    "not_necessary|injury": {
+      "status": "draft-awaiting-physician-review",
+      "insurer_argument": "The injury was minor or could have been treated in the casualty room, so admission was unnecessary.",
+      "points": [
+        {
+          "text": "ICMR's Standard Treatment Workflow for open fracture sets preserving life, limb and function and preventing infection as the goals, with management at a tertiary centre by a combined orthopaedic and plastic surgery team.",
+          "source": "IN-ICMR-STW-OPEN-FRACTURE",
+          "india": true
+        },
+        {
+          "text": "ICMR's head injury workflow directs admission for observation in defined presentations even when the CT scan is normal. The certificate should name the presentation recorded, such as confusion, amnesia or a seizure.",
+          "source": "IN-ICMR-STW-HEAD-INJURY",
+          "india": true
+        },
+        {
+          "text": "Attach the casualty record, the medico-legal note if one was made, X-ray and CT reports, and the operation or plaster notes.",
+          "source": null
+        }
+      ]
+    },
+    "not_necessary|gastro": {
+      "status": "draft-awaiting-physician-review",
+      "insurer_argument": "Vomiting, loose stools or stomach pain can be treated in the outpatient clinic, so admission was unnecessary.",
+      "points": [
+        {
+          "text": "For bleeding from the gut, ICMR's Standard Treatment Workflow sets discharge criteria: stable circulation, heart rate under 90 per minute, and no bleeding for at least the past 72 hours. Until then the patient stays admitted.",
+          "source": "IN-ICMR-STW-GI-BLEED",
+          "india": true
+        },
+        {
+          "text": "For diarrhoea, ICMR's workflow lists severe dehydration among the reasons to refer to hospital. This workflow is written for children; the same sign matters in adults.",
+          "source": "IN-ICMR-STW-DIARRHEA",
+          "india": true
+        },
+        {
+          "text": "The certificate should state the signs of dehydration or bleeding at admission, with pulse, blood pressure, urine output and the intravenous fluids given.",
           "source": null
         }
       ]
