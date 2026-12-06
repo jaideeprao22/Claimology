@@ -1,5 +1,5 @@
 {
-  "schema_version": "0.6.0",
+  "schema_version": "0.7.0",
   "licence": "MIT",
   "author": "Dr. Jaideep Rao M., MBBS, MD Community Medicine",
   "always_rules": [
@@ -191,6 +191,31 @@
       "title": "ICMR Standard Treatment Workflow for the Management of Acute Diarrhea",
       "ref": "Indian Council of Medical Research and Department of Health Research, Government of India. Paediatric workflow",
       "url": "https://icmr.gov.in/icmrobject/uploads/STWs/1725952338_paediatrics_diarrhea.pdf"
+    },
+    "IN-ICMR-STW-DKA": {
+      "title": "ICMR Standard Treatment Workflow: Diabetic Ketoacidosis",
+      "ref": "Indian Council of Medical Research and Department of Health Research, Government of India",
+      "url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1726567244_diabetic_ketoacidosis.pdf"
+    },
+    "IN-ICMR-STW-HTN": {
+      "title": "ICMR Standard Treatment Workflow: Hypertension in Adults",
+      "ref": "Indian Council of Medical Research and Department of Health Research, Government of India",
+      "url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1778941063_hypertensioninadults_final.pdf"
+    },
+    "IN-ICMR-STW-UTI": {
+      "title": "ICMR Standard Treatment Workflow: Urinary Tract Infections",
+      "ref": "Indian Council of Medical Research and Department of Health Research, Government of India",
+      "url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1784807340_uti.pdf"
+    },
+    "IN-ICMR-STW-GALLSTONE": {
+      "title": "ICMR Standard Treatment Workflow: Gall Stone Disease",
+      "ref": "Indian Council of Medical Research and Department of Health Research, Government of India",
+      "url": "https://icmr.gov.in/icmrobject/uploads/STWs/1726567742_gall_stone_disease.pdf"
+    },
+    "IN-ICMR-STW-APPENDICITIS": {
+      "title": "ICMR Standard Treatment Workflow: Appendicitis",
+      "ref": "Indian Council of Medical Research and Department of Health Research, Government of India",
+      "url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1726567743_appendicitis.pdf"
     }
   },
   "grounds": [
@@ -1047,6 +1072,129 @@
         },
         {
           "text": "The certificate should state the signs of dehydration or bleeding at admission, with pulse, blood pressure, urine output and the intravenous fluids given.",
+          "source": null
+        }
+      ]
+    },
+    "not_necessary|diabetes": {
+      "status": "draft-awaiting-physician-review",
+      "insurer_argument": "High blood sugar can be corrected with tablets or insulin at home, so admission was unnecessary.",
+      "points": [
+        {
+          "text": "ICMR's Standard Treatment Workflow for diabetic ketoacidosis treats it with intravenous saline and a continuous intravenous insulin infusion, with ICU admission for severe cases. That treatment cannot be given at home.",
+          "source": "IN-ICMR-STW-DKA",
+          "india": true
+        },
+        {
+          "text": "The certificate should state the blood sugar, ketones, pH and bicarbonate at admission, and the level of consciousness.",
+          "source": null
+        },
+        {
+          "text": "Attach the blood gas report, the insulin infusion chart and the hourly sugar chart.",
+          "source": null
+        }
+      ]
+    },
+    "not_necessary|hypertension": {
+      "status": "draft-awaiting-physician-review",
+      "insurer_argument": "High blood pressure is treated with tablets in the outpatient clinic, so admission was unnecessary.",
+      "points": [
+        {
+          "text": "ICMR's Standard Treatment Workflow for hypertension sends a patient with blood pressure of 180 systolic or 120 diastolic and above, together with symptoms of target organ damage, to emergency care at a higher centre.",
+          "source": "IN-ICMR-STW-HTN",
+          "india": true
+        },
+        {
+          "text": "The workflow names those symptoms: visual disturbance, confusion, headache, chest pain, breathlessness, sudden weakness or speech difficulty. The certificate should state which were present at admission.",
+          "source": "IN-ICMR-STW-HTN",
+          "india": true
+        },
+        {
+          "text": "Attach the blood pressure chart with times, the ECG, and the record of intravenous medicines given.",
+          "source": null
+        }
+      ]
+    },
+    "not_necessary|kidney": {
+      "status": "draft-awaiting-physician-review",
+      "insurer_argument": "A urine infection or kidney stone can be treated with tablets, so admission was unnecessary.",
+      "points": [
+        {
+          "text": "ICMR's Standard Treatment Workflow for urinary tract infection marks a high-risk group for complicated infection: stones, urinary obstruction, chronic kidney disease, pregnancy and weakened immunity.",
+          "source": "IN-ICMR-STW-UTI",
+          "india": true
+        },
+        {
+          "text": "If the patient was in that group, or had fever with vomiting and could not take oral medicines, the certificate should say so and state the intravenous antibiotics given.",
+          "source": null
+        },
+        {
+          "text": "Attach the urine culture, kidney function tests, the scan showing any stone or obstruction, and the temperature chart.",
+          "source": null
+        }
+      ]
+    },
+    "not_necessary|abdominal_surgery": {
+      "status": "draft-awaiting-physician-review",
+      "insurer_argument": "The gallbladder or appendix problem could have been managed without admission, or surgery could have waited.",
+      "points": [
+        {
+          "text": "ICMR's Standard Treatment Workflow for gall stone disease manages acute cholecystitis with resuscitation, intravenous antibiotics, pain relief and bowel rest, all of which need in-patient care.",
+          "source": "IN-ICMR-STW-GALLSTONE",
+          "india": true
+        },
+        {
+          "text": "ICMR's workflow for appendicitis states that the treatment of diagnosed acute appendicitis is appendicectomy.",
+          "source": "IN-ICMR-STW-APPENDICITIS",
+          "india": true
+        },
+        {
+          "text": "Attach the ultrasound report, blood counts, the operation notes and the histopathology report.",
+          "source": null
+        }
+      ]
+    },
+    "non_disclosure|cancer": {
+      "status": "draft-awaiting-physician-review",
+      "insurer_argument": "The patient had cancer and did not declare it on the proposal form.",
+      "points": [
+        {
+          "text": "In India most cancers are first diagnosed late. The National Cancer Registry Programme found the majority were locally advanced at diagnosis: breast 57.0%, cervix 60.0%, head and neck 66.6%, stomach 50.8%.",
+          "source": "IN-NCRP-2020",
+          "india": true
+        },
+        {
+          "text": "An advanced stage therefore does not show the patient knew of the cancer earlier. Non-disclosure needs a report, prescription or record dated before the proposal form that shows the patient had been told of the condition.",
+          "source": null
+        }
+      ]
+    },
+    "non_disclosure|lung": {
+      "status": "draft-awaiting-physician-review",
+      "insurer_argument": "The patient had chronic lung disease and did not declare it on the proposal form.",
+      "points": [
+        {
+          "text": "A population study in rural Vellore, Tamil Nadu found that most people with airflow obstruction on spirometry had never been diagnosed, and half reported no symptoms.",
+          "source": "IN-VELLORE-COPD",
+          "india": true
+        },
+        {
+          "text": "A person cannot disclose a condition nobody had detected. Non-disclosure needs a report, prescription or record dated before the proposal form that shows the patient had been told of the condition.",
+          "source": null
+        }
+      ]
+    },
+    "non_disclosure|eye": {
+      "status": "draft-awaiting-physician-review",
+      "insurer_argument": "The patient had glaucoma or another eye disease and did not declare it on the proposal form.",
+      "points": [
+        {
+          "text": "In the Aravind Comprehensive Eye Survey in rural south India, 93.0% of people found to have primary open-angle glaucoma had never been diagnosed before.",
+          "source": "IN-ACES-GLAUCOMA",
+          "india": true
+        },
+        {
+          "text": "A person cannot disclose a condition nobody had detected. Non-disclosure needs a report, prescription or record dated before the proposal form that shows the patient had been told of the condition.",
           "source": null
         }
       ]
