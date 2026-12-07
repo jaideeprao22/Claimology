@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use Claimology, please cite it as below."
+title: "Claimology: India's first open-source clinical evidence base for health-insurance claim disputes"
+type: software
+authors:
+  - given-names: "Jaideep Rao"
+    family-names: "M."
+    orcid: "https://orcid.org/0009-0003-7421-8280"
+    affiliation: "Clinoble Innovations Private Limited"
+license: MIT
+repository-code: "https://github.com/jaideeprao22/Claimology"
+url: "https://claimology-three.vercel.app"
+keywords:
+  - health insurance
+  - claim rejection
+  - Insurance Ombudsman
+  - India
