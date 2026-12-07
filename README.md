@@ -1,5 +1,7 @@
 # Claimology
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24946359.svg)](https://doi.org/10.5281/zenodo.24946359)
+
 **India's first open-source clinical evidence base for health-insurance claim disputes. MIT License.**
 
 Author: Dr. Jaideep Rao M., MBBS, MD Community Medicine
@@ -53,3 +55,7 @@ This is clinical and regulatory information. The doctor's certificate must state
 ## Licence
 
 MIT License. Copyright (c) 2026 Dr. Jaideep Rao M.
+
+## Cite
+
+Jaideep Rao M. *Claimology: India's first open-source clinical evidence base for health-insurance claim disputes.* Zenodo; 2026. https://doi.org/10.5281/zenodo.24946359 (all versions). Version 1.0.0: https://doi.org/10.5281/zenodo.24946360
