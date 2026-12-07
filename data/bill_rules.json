@@ -1,0 +1,153 @@
+[
+ {
+  "id": "bill_itemised_right",
+  "status": "in_force",
+  "source_type": "official",
+  "summary": "A patient has the right to a detailed, itemised bill and to copies of case papers, records and reports.",
+  "quote": "To access a copy of the case papers, patient records, investigation reports and detailed bill (itemized).",
+  "location": "Charter of Patients' Rights and Responsibilities, as approved by the National Council for Clinical Establishments, right (iii)",
+  "url": "https://clinicalestablishments.mohfw.gov.in/sites/default/files/2023-06/3181.pdf",
+  "note": "The Charter is enforced through each State's clinical establishment law or health department."
+ },
+ {
+  "id": "bill_rates_display",
+  "status": "in_force",
+  "source_type": "official",
+  "summary": "A clinical establishment must display the rates for each service at a conspicuous place, in the local language and in English.",
+  "quote": "every clinical Establishment shall display the rates charged for each type of service provided and facilities available, for the benefit of the patients at a conspicuous place in the local as well as in english language",
+  "location": "Clinical Establishments (Central Government) Rules, 2012, rule 9(i), as reproduced in the Supreme Court order of 3 November 2022",
+  "url": "https://api.sci.gov.in/supremecourt/2020/13006/13006_2020_3_9_39438_Order_03-Nov-2022.pdf",
+  "note": "Applies in the States and Union Territories that have adopted the Clinical Establishments Act, 2010. Other States have their own law."
+ },
+ {
+  "id": "bill_rates_range",
+  "status": "in_force",
+  "source_type": "official",
+  "summary": "A clinical establishment must charge within the range of rates determined by the Central Government in consultation with the States.",
+  "quote": "the clinical establishments shall charge the rates for each type of procedures and services within the range of rates determined and issued by the Central Government from time to time, in consultation with the State Governments.",
+  "location": "Clinical Establishments (Central Government) Rules, 2012, rule 9(ii), as reproduced in the Supreme Court order of 3 November 2022",
+  "url": "https://api.sci.gov.in/supremecourt/2020/13006/13006_2020_3_9_39438_Order_03-Nov-2022.pdf",
+  "note": "The validity of rule 9(ii) is before the Supreme Court. Check whether a range of rates has been issued for your State before relying on this rule for a rupee figure."
+ },
+ {
+  "id": "bill_care_at_prescribed_rates",
+  "status": "in_force",
+  "source_type": "official",
+  "summary": "Where a rate is prescribed by law, the patient has the right to be charged that rate.",
+  "quote": "Right to care according to prescribed rates wherever relevant",
+  "location": "Charter of Patients' Rights and Responsibilities, right (xiv)",
+  "url": "https://clinicalestablishments.mohfw.gov.in/sites/default/files/2023-06/3181.pdf"
+ },
+ {
+  "id": "bill_choose_pharmacy",
+  "status": "in_force",
+  "source_type": "official",
+  "summary": "A patient may buy medicines or get tests from outside the hospital; the hospital should accept this.",
+  "quote": "Right to choose source for obtaining medicines or tests",
+  "location": "Charter of Patients' Rights and Responsibilities, right (xv)",
+  "url": "https://clinicalestablishments.mohfw.gov.in/sites/default/files/2023-06/3181.pdf"
+ },
+ {
+  "id": "bill_sc_pharmacy_2025",
+  "status": "in_force",
+  "source_type": "official",
+  "summary": "Before the Supreme Court the Union of India stated that patients are under no compulsion to buy from the hospital's own pharmacy. The Court left pricing policy for hospital pharmacies to the States.",
+  "quote": "there is no compulsion for the patients or their attendants to buy medicines from the hospital's own pharmacy.",
+  "location": "Siddharth Dalmia v. Union of India, 2025 INSC 351, judgment dated 4 March 2025 (recording the Union's stand)",
+  "url": "https://api.sci.gov.in/supremecourt/2018/12699/12699_2018_3_5_59719_Judgement_04-Mar-2025.pdf"
+ },
+ {
+  "id": "bill_mrp",
+  "status": "in_force",
+  "source_type": "official",
+  "summary": "A packaged commodity, which includes packed medicines, consumables and devices, cannot be sold above its printed MRP.",
+  "quote": "Under Rule 18(2) of the said rules provisions are made to prevent the sale of any pre-packaged commodities at a price higher than MRP.",
+  "location": "Legal Metrology (Packaged Commodities) Rules, 2011, rule 18(2), as stated in the reply to Rajya Sabha Unstarred Question 2953 of 13 December 2019",
+  "url": "https://rsdebate.nic.in/bitstream/123456789/705595/2/PQ_250_13122019_U2953_p268_p269.pdf"
+ },
+ {
+  "id": "bill_stent_cap",
+  "status": "in_force",
+  "source_type": "news report of an official order",
+  "valid_to": "2027-03-31",
+  "summary": "Coronary stents have a ceiling price from 1 April 2026: Rs 10,762.15 for a bare metal stent and Rs 39,186.03 for a drug eluting stent (including bioresorbable scaffolds), exclusive of GST.",
+  "quote": "",
+  "location": "National Pharmaceutical Pricing Authority order S.O. 1587(E), under the Drugs (Prices Control) Order, 2013. The ceiling is revised every April.",
+  "url": "https://medicaldialogues.in/amp/news/industry/medical-devices/nppa-revises-coronary-stent-prices-des-at-rs-39186-and-bms-at-rs-10762-from-april-2026-168192",
+  "note": "Check nppa.gov.in for the order in force on the date of the procedure."
+ },
+ {
+  "id": "bill_knee_cap",
+  "status": "in_force",
+  "source_type": "news report of an official order",
+  "valid_to": "2027-01-15",
+  "summary": "Each component of an orthopaedic knee implant has a ceiling price fixed by NPPA, in force until 15 January 2027 unless amended.",
+  "quote": "",
+  "location": "NPPA notification S.O. 2668(E) of 16 August 2017, last extended by S.O. 6222(E) of 13 November 2026",
+  "url": "https://medicaldialogues.in/news/industry/pharma/nppa-extends-knee-implant-price-caps-until-january-2027-183347",
+  "note": "Hospitals publish different rupee figures for the same component, so Claimology does not print one. Ask the hospital for the NPPA ceiling price of each component billed."
+ },
+ {
+  "id": "bill_gst_room",
+  "status": "in_force",
+  "source_type": "official",
+  "summary": "GST of 5% applies only to a non-ICU room charged above Rs 5,000 a day. ICU, CCU, ICCU and NICU charges, and rooms up to Rs 5,000 a day, carry no GST.",
+  "quote": "GST will however not be applicable on charges for Intensive Care Unit (ICU)/Critical Care Unit (CCU) etc., irrespective of the amount. Further, hospital rooms, having charges upto Rs 5000 per day for a person, continue to remain exempt from GST",
+  "location": "Reply to Rajya Sabha Unstarred Question 1038 of 26 July 2022, on the change in force from 18 July 2022",
+  "url": "https://rsdebate.nic.in/bitstream/123456789/730645/1/PQ_257_26072022_U1038_p262_p262.pdf"
+ },
+ {
+  "id": "bill_format_is19493",
+  "status": "voluntary",
+  "source_type": "news report of an official standard",
+  "summary": "The Bureau of Indian Standards format for hospital bills asks for itemised charges with quantity, unit price and total for each item. The standard is voluntary.",
+  "quote": "",
+  "location": "IS 19493:2025, Bureau of Indian Standards",
+  "url": "https://www.outlookmoney.com/news/hospital-bills-still-lack-itemised-charges-83-per-cent-want-standard-made-mandatory"
+ },
+ {
+  "id": "bill_no_other_deductions",
+  "status": "in_force",
+  "source_type": "official",
+  "summary": "An insurer can deduct from a claim only under an exclusion written in the policy document.",
+  "quote": "Insurers shall mandatorily include in the policy document all the applicable exclusions for a particular product. No further deductions shall be made from the claim amount in the name of any other exclusions.",
+  "location": "Master Circular on Protection of Policyholders' Interests 2024, general principles for policies, para 16.3",
+  "url": "https://irdai.gov.in/documents/37343/0/%E0%A4%AA%E0%A4%BE%E0%A4%B2%E0%A4%BF%E0%A4%B8%E0%A5%80%E0%A4%A7%E0%A4%BE%E0%A4%B0%E0%A4%95%E0%A5%8B%E0%A4%82+%E0%A4%95%E0%A5%87+%E0%A4%B9%E0%A4%BF%E0%A4%A4%E0%A5%8B%E0%A4%82+%E0%A4%95%E0%A5%87+%E0%A4%B8%E0%A4%82%E0%A4%B0%E0%A4%95%E0%A5%8D%E0%A4%B7%E0%A4%A3+%E0%A4%B8%E0%A4%82%E0%A4%AC%E0%A4%82%E0%A4%A7%E0%A5%80+%E0%A4%AE%E0%A4%BE%E0%A4%B8%E0%A5%8D%E0%A4%9F%E0%A4%B0+%E0%A4%AA%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A4%A4%E0%A5%8D%E0%A4%B0%2C+2024-%E0%A4%85%E0%A4%82%E0%A4%97%E0%A5%8D%E0%A4%B0%E0%A5%87%E0%A4%9C%E0%A5%80+_+Master+Circular+on+Protection+of+Policyholders%27+interests+2024-+English.pdf/12da35c0-254f-8ae1-2d55-44ba7ac351f6?version=1.0&t=1737118573306&download=true"
+ },
+ {
+  "id": "bill_schedule_states_limits",
+  "status": "in_force",
+  "source_type": "official",
+  "summary": "A health policy must state its sub-limits, proportionate deductions and package rates, with the policy section they come from.",
+  "quote": "The sub-limits, Proportionate Deductions and the existence of Package rates if any, with cross reference to the concerned policy section",
+  "location": "Master Circular on Protection of Policyholders' Interests 2024, matters to be stated in a health insurance policy, para 3.1(ix)",
+  "url": "https://irdai.gov.in/documents/37343/0/%E0%A4%AA%E0%A4%BE%E0%A4%B2%E0%A4%BF%E0%A4%B8%E0%A5%80%E0%A4%A7%E0%A4%BE%E0%A4%B0%E0%A4%95%E0%A5%8B%E0%A4%82+%E0%A4%95%E0%A5%87+%E0%A4%B9%E0%A4%BF%E0%A4%A4%E0%A5%8B%E0%A4%82+%E0%A4%95%E0%A5%87+%E0%A4%B8%E0%A4%82%E0%A4%B0%E0%A4%95%E0%A5%8D%E0%A4%B7%E0%A4%A3+%E0%A4%B8%E0%A4%82%E0%A4%AC%E0%A4%82%E0%A4%A7%E0%A5%80+%E0%A4%AE%E0%A4%BE%E0%A4%B8%E0%A5%8D%E0%A4%9F%E0%A4%B0+%E0%A4%AA%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A4%A4%E0%A5%8D%E0%A4%B0%2C+2024-%E0%A4%85%E0%A4%82%E0%A4%97%E0%A5%8D%E0%A4%B0%E0%A5%87%E0%A4%9C%E0%A5%80+_+Master+Circular+on+Protection+of+Policyholders%27+interests+2024-+English.pdf/12da35c0-254f-8ae1-2d55-44ba7ac351f6?version=1.0&t=1737118573306&download=true"
+ },
+ {
+  "id": "bill_irdai_lists_2020",
+  "status": "superseded",
+  "source_type": "official",
+  "summary": "HISTORY: the 2020 standardisation circular said items that are part of room, procedure or treatment charges shall not be billed separately to policyholders. The circular was repealed in 2024; the lists apply where the policy document carries them.",
+  "quote": "Insurers shall put in place measures to ensure that items which are part of room / surgical procedure / treatment (including diagnostics) as referred in the lists herein shall not be billed to the policyholders by the hospitals",
+  "location": "Master Circular on Standardization of Health Insurance Products, 22 July 2020, Annexure I, para 2",
+  "url": "https://irdai.gov.in/documents/37343/366029/Master+Circular+on+Standardization+of+Health+Insurance+Products.pdf/40548736-71a8-1b76-e28d-0df899407e1e?version=1.2&t=1665033878433&download=true"
+ },
+ {
+  "id": "bill_consumer_fee",
+  "status": "in_force",
+  "source_type": "official",
+  "summary": "A consumer complaint carries no fee where the amount paid for the goods or service is up to Rs 5 lakh.",
+  "quote": "Upto Rupees Five Lakh Nil",
+  "location": "Consumer Protection (Consumer Disputes Redressal Commissions) Rules, 2020, rule 7(2), Table as substituted in 2023",
+  "url": "https://egazette.gov.in/WriteReadData/2023/248158.pdf"
+ },
+ {
+  "id": "bill_consumer_jurisdiction",
+  "status": "in_force",
+  "source_type": "official",
+  "summary": "The District Consumer Commission hears complaints where the amount paid is up to Rs 50 lakh.",
+  "quote": "",
+  "location": "Consumer Protection (Jurisdiction of the District Commission, the State Commission and the National Commission) Rules, 2021",
+  "url": "https://pib.gov.in/PressReleasePage.aspx?PRID=1786342"
+ }
+]

@@ -49,6 +49,20 @@
   footer { text-align:center; font-size:.82rem; color:var(--mute); padding:0 16px 30px; }
   a { color:var(--navy); }
   .tab { display:none; } .tab.on { display:block; }
+  .howto { background:#eef3fa; border:1px solid #b9c9e0; border-radius:10px; padding:12px 14px; font-size:.9rem; margin-bottom:12px; }
+  .howto h3 { margin:0 0 6px; }
+  .howto .tip { display:inline-block; background:var(--navy); color:#fff; border-radius:6px; padding:1px 7px; font-size:.72rem; font-weight:700; margin-right:6px; }
+  .btns { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+  .btns .primary, .btns .ghost { margin-top:10px; }
+  .find { border-left:5px solid var(--line); background:#fff; border-radius:8px; padding:10px 12px; margin:10px 0; border-top:1px solid var(--line); border-right:1px solid var(--line); border-bottom:1px solid var(--line); }
+  .find.refund { border-left-color:var(--bad); } .find.ask { border-left-color:var(--gold); } .find.insurer { border-left-color:var(--navy); } .find.format, .find.info { border-left-color:#8a94a3; }
+  .find b.t { display:block; } .find .amt { float:right; font-weight:700; color:var(--navy); margin-left:10px; }
+  .pill { display:inline-block; border-radius:999px; padding:1px 9px; font-size:.72rem; font-weight:700; margin-right:6px; color:#fff; background:#8a94a3; }
+  .pill.refund { background:var(--bad); } .pill.ask { background:var(--gold); } .pill.insurer { background:var(--navy); }
+  .lines input, .lines select { padding:5px 6px; font-size:.84rem; min-width:64px; } .lines td { padding:3px 4px; border-bottom:0; }
+  .lines input.d { min-width:210px; } .lines button { border:1px solid var(--line); background:#fff; color:var(--bad); padding:3px 9px; }
+  .check { display:flex; gap:8px; align-items:flex-start; margin-top:10px; font-size:.9rem; } .check input { width:auto; margin-top:4px; }
+  .st { display:inline-block; border:1px solid var(--mute); color:var(--mute); border-radius:999px; padding:0 8px; font-size:.72rem; margin-left:6px; }
   @media (max-width:700px){ .row,.row3 { grid-template-columns:1fr; } .tiles { grid-template-columns:1fr 1fr; } }
 </style>
 </head>
@@ -79,6 +93,67 @@
       <textarea id="letter"></textarea>
       <button class="primary" id="readBtn" type="button" data-t="readBtn"></button>
       <div id="readOut"></div>
+    </section>
+  </div>
+
+  <!-- BILL -->
+  <div class="tab" id="tab-bill">
+    <section class="box">
+      <h2>Check my hospital bill</h2>
+      <div class="howto">
+        <h3>How to get a clean reading</h3>
+        Ask the billing desk for the <b>detailed, itemised bill</b> (every line with quantity, rate and amount), not the one-page summary. Paste its text below, or open the PDF or a photo of each page.
+        For a photo: lay the page flat, in daylight, fill the frame with one page, and keep the phone straight above it.
+        <div style="margin-top:7px"><span class="tip">TIP</span>If a line is read wrongly, correct it in the table. Check that the total read matches the bill before you trust the findings.</div>
+      </div>
+      <p class="note">The bill is read inside your browser. Nothing is uploaded.</p>
+      <textarea id="billText" placeholder="Paste the bill here, one line per charge"></textarea>
+      <div class="btns">
+        <button class="primary" id="billRead" type="button">Check the bill</button>
+        <button class="ghost" id="billFileBtn" type="button">Open a PDF or photo</button>
+        <button class="ghost" id="billSample" type="button">Try a sample bill</button>
+        <input type="file" id="billFile" accept="application/pdf,image/*" multiple style="display:none">
+      </div>
+      <p class="note" id="billStatus"></p>
+    </section>
+    <section class="box">
+      <h2>Stay and policy</h2>
+      <div class="row3">
+        <div><label for="bAdmit">Date of admission</label><input type="date" id="bAdmit"></div>
+        <div><label for="bDischarge">Date of discharge</label><input type="date" id="bDischarge"></div>
+        <div><label for="bTotal">Bill total (Rs)</label><input type="number" id="bTotal" min="0" step="0.01"></div>
+        <div><label for="bRoomLimit">Policy room rent limit per day (Rs), if any</label><input type="number" id="bRoomLimit" min="0"></div>
+      </div>
+      <label class="check"><input type="checkbox" id="bDelay"><span>Discharge was held up for more than three hours waiting for the insurer's approval</span></label>
+      <label class="check"><input type="checkbox" id="bForced"><span>I was told to buy medicines or implants only from the hospital's pharmacy</span></label>
+    </section>
+    <section class="box" id="billLinesBox" style="display:none">
+      <h2>Lines read from the bill</h2>
+      <p class="note">Correct any line that was read wrongly. The findings update as you edit.</p>
+      <div class="scroll"><table class="lines" id="billLines"></table></div>
+      <button class="ghost" id="billAdd" type="button">Add a line</button>
+    </section>
+    <div id="billOut"></div>
+    <section class="box">
+      <h2>Check the insurer's deductions</h2>
+      <p class="note">Enter each deduction from the settlement or cashless approval letter, with the reason as the insurer worded it.</p>
+      <div class="scroll"><table class="lines" id="dedLines"></table></div>
+      <button class="ghost" id="dedAdd" type="button">Add a deduction</button>
+      <div class="row3" style="margin-top:12px">
+        <div><label for="dClaimed">Amount claimed (Rs)</label><input type="number" id="dClaimed" min="0"></div>
+        <div><label for="dPaid">Amount the insurer paid (Rs)</label><input type="number" id="dPaid" min="0"></div>
+        <div><label for="dIntimated">Date the claim was intimated</label><input type="date" id="dIntimated"></div>
+        <div><label for="dSubmitted">Date the claim papers were submitted</label><input type="date" id="dSubmitted"></div>
+        <div><label for="dPaidOn">Date the insurer paid</label><input type="date" id="dPaidOn"></div>
+        <div><label for="dBank">RBI Bank Rate on 1 April of that financial year (%)</label><input type="number" id="dBank" min="0" step="0.05"></div>
+      </div>
+      <div id="dedOut"></div>
+    </section>
+    <section class="box">
+      <h2>Bill pack</h2>
+      <p class="note warn">One Word file: the audit, a letter to the hospital, a letter to the insurer if you entered deductions, and where to take it next. Read every line and delete what the records do not support before you send it.</p>
+      <div class="row" id="bFields"></div>
+      <button class="primary" id="billDl" type="button">Download Word file</button>
     </section>
   </div>
 
@@ -139,13 +214,18 @@
     <section class="box">
       <h2 data-t="aboutTitle"></h2>
       <p>Claimology is an open-source clinical evidence base for people whose health-insurance claim was rejected in India, and for the doctors who treat them. It joins three things: the regulator's rules in force, the medical points that answer a rejection, and how 4,543 past disputes ended before the Insurance Ombudsman.</p>
+      <p>The bill check reads a hospital bill in the browser and tests each line: arithmetic, repeated lines, bed days against the stay, items that policies treat as part of the room or procedure charge, coronary stent ceiling prices, GST, and the insurer's deductions.</p>
       <h3>Data files</h3>
       <ul>
         <li><a href="data/cards.json">data/cards.json</a>: rejection grounds, arguments, records, certificate text and clinical points</li>
         <li><a href="data/awards.json">data/awards.json</a>: the Ombudsman awards, without complainant names</li>
         <li><a href="data/rules.json">data/rules.json</a>: 40 rules in force, each with the exact quote and the official link</li>
         <li><a href="data/conditions.json">data/conditions.json</a>: the condition groups and their match patterns</li>
+        <li><a href="data/bill_rules.json">data/bill_rules.json</a>: rules on hospital bills and claim deductions, with sources</li>
+        <li><a href="data/bill_items.json">data/bill_items.json</a>: the four item lists health policies use, with match patterns</li>
       </ul>
+      <h3>Limits of the bill check</h3>
+      <p class="note">The bill check works on rules and patterns. It can misread a line, and a finding is a question to put to the hospital or insurer, with the rule behind it. It does not judge whether a treatment was needed. The item lists come from a 2020 IRDAI circular that was repealed in 2024; they apply where your policy document carries them. Ceiling prices change; check the order in force on the date of the procedure.</p>
       <h3>Limits of the awards data</h3>
       <p class="note" id="aboutNote"></p>
       <h3>Credit</h3>
@@ -159,16 +239,18 @@
 <footer>Claimology · MIT License · © 2026 Dr. Jaideep Rao M. · <a href="https://github.com/jaideeprao22/Claimology">GitHub</a></footer>
 
 <script src="https://cdn.jsdelivr.net/npm/docx@8.5.0/build/index.umd.js"></script>
+<script src="bill.js"></script>
 <script>
 const T = {
   en: {
     tagline: "India's first open-source clinical evidence base for health-insurance claim disputes",
-    tabs: { reader:"Read my letter", cards:"Evidence cards", pack:"Appeal pack", awards:"Awards explorer", rules:"Rulebook", about:"About" },
+    tabs: { reader:"Read my letter", bill:"Check my bill", cards:"Evidence cards", pack:"Appeal pack", awards:"Awards explorer", rules:"Rulebook", about:"About" },
     howTitle: "How to use",
     how: ["Paste the insurer's rejection letter below. Claimology finds the rejection ground and the condition.",
           "Open the evidence card: clinical points, rules in force, records to attach and how past disputes ended.",
           "Fill the appeal pack and download one Word file: grievance letter, Ombudsman complaint, doctor's certificate and checklist.",
-          "Send it to the insurer's Grievance Redressal Officer first. Go to the Insurance Ombudsman if there is no reply in one month or the reply is unsatisfactory."],
+          "Send it to the insurer's Grievance Redressal Officer first. Go to the Insurance Ombudsman if there is no reply in one month or the reply is unsatisfactory.",
+          "Paying the hospital, or was the claim paid short? Open Check my bill to test the bill line by line and to check the insurer's deductions."],
     readerTitle: "Read my rejection letter", readerNote: "The text stays in your browser. Nothing is uploaded.",
     readBtn: "Find the ground", openCard: "Open the evidence card", noGround: "No ground was recognised. Pick one on the Evidence cards tab.",
     found: "Rejection ground", foundCond: "Condition",
@@ -182,7 +264,7 @@ const T = {
     packFor: (g, c) => `Pack for: ${g}${c ? " · " + c : ""}`, download: "Download Word file",
     awardsTitle: "Awards explorer", insurer: "Insurer", year: "Year", outcome: "Outcome", search: "Search summaries", byInsurer: "By insurer, for the current filter",
     cols: ["Year", "Centre", "Insurer", "Ground", "Outcome", "Summary"], insCols: ["Insurer", "Awards", "Policyholder won"],
-    rulesTitle: "Rulebook", rulesNote: "Forty rules in force, each with the exact words and the official source.",
+    rulesTitle: "Rulebook", rulesNote: "Rules on claims and hospital bills, each with its source and, where the official text was read, the exact words.",
     aboutTitle: "About Claimology",
     out: { allowed:"Allowed", partly_allowed:"Partly allowed", settled:"Settled", dismissed:"Dismissed", other:"Other" },
     f: { holder:"Policyholder's name", address:"Policyholder's address", patient:"Patient's name", age_sex:"Patient's age and sex", insurer:"Insurer", policy_no:"Policy number", claim_no:"Claim number", amount:"Claim amount (₹)", rej_date:"Date of rejection letter", rep_date:"Date grievance was sent to insurer", centre:"Ombudsman centre", hospital:"Hospital", ip_no:"IP number", admit:"Date of admission", discharge:"Date of discharge", diagnosis:"Final diagnosis", dx_date:"Date (first diagnosis or event)", dx_basis:"Basis or findings", doctor:"Doctor's name", qualification:"Doctor's qualification", reg_no:"Medical council registration number" },
@@ -208,13 +290,16 @@ function paintStatic() {
   $("fields").innerHTML = FIELD_KEYS.map(k => `<div><label for="f_${k}">${esc(t.f[k])}</label><input id="f_${k}" value="${esc(($("f_" + k) || {}).value || "")}"></div>`).join("");
   document.querySelectorAll(".tab").forEach(el => el.classList.toggle("on", el.id === "tab-" + tab));
 }
-function go(k) { tab = k; paintStatic(); if (k === "cards") paintCard(); if (k === "pack") paintPack(); if (k === "awards") paintAwards(); if (k === "rules") paintRules(); window.scrollTo(0, 0); }
+function go(k) { tab = k; paintStatic(); if (k === "pack") syncFields(); if (k === "cards") paintCard(); if (k === "pack") paintPack(); if (k === "awards") paintAwards(); if (k === "rules") paintRules(); window.scrollTo(0, 0); }
 
 function ruleLi(text, id) {
   const r = id && RULES[id];
   if (!r) return `<li>${esc(text)}</li>`;
-  return `<li>${esc(text)} <span class="src">[<a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(T[lang].official)}</a>]</span><blockquote>"${esc(r.quote)}"<br>${esc(r.location || "")}</blockquote></li>`;
+  return `<li>${esc(text)} ${ruleSrc(r)}${ruleQuote(r)}</li>`;
 }
+const ST = { superseded: "repealed", voluntary: "voluntary" };
+const ruleSrc = r => `<span class="src">[<a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.source_type && r.source_type !== "official" ? r.source_type : T[lang].official)}</a>]</span>${ST[r.status] ? `<span class="st">${ST[r.status]}</span>` : ""}`;
+const ruleQuote = r => `<blockquote>${r.quote ? `"${esc(r.quote)}"<br>` : ""}${esc(r.location || "")}${r.note ? `<br>${esc(r.note)}` : ""}</blockquote>`;
 function matching(gid, cid) { return AW.rows.filter(r => r[4] === gid && (!cid || r[7].includes(cid))); }
 
 function paintCard() {
@@ -294,7 +379,7 @@ function paintAwards() {
 function paintRules() {
   const q = $("rText").value.trim().toLowerCase();
   $("rList").innerHTML = RULE_LIST.filter(r => !q || (r.summary + " " + r.quote + " " + r.id).toLowerCase().includes(q)).map(r =>
-    `<h3>${esc(r.summary)}</h3><blockquote>"${esc(r.quote)}"<br>${esc(r.location || "")} · <a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(T[lang].official)}</a></blockquote>`).join("");
+    `<h3>${esc(r.summary)} ${ruleSrc(r)}</h3>${ruleQuote(r)}`).join("");
 }
 function paintPack() { const g = gById($("ground").value); $("packFor").textContent = T[lang].packFor(g.name, cName($("condition").value)); }
 
@@ -364,6 +449,203 @@ async function downloadPack() {
   URL.revokeObjectURL(a.href);
 }
 
+
+/* ---------------- Bill check ---------------- */
+let ITEMS, BROWS = [], DEDS = [{ reason: "", amount: "" }], LAST = null, LASTD = null;
+const SEV = { refund: "Ask for a refund", ask: "Question the hospital", insurer: "Insurer may not pay", format: "Bill format", info: "Note" };
+const BF = { holder: "Your name", address: "Your address", patient: "Patient's name", hospital: "Hospital", ip_no: "IP number", bill_no: "Bill number", bill_date: "Bill date", insurer: "Insurer", policy_no: "Policy number", claim_no: "Claim number" };
+const SHARED = ["holder", "address", "patient", "hospital", "ip_no", "insurer", "policy_no", "claim_no"];
+const val = id => $(id).value.trim(), num = id => parseFloat($(id).value) || 0;
+const loadScript = src => new Promise((ok, no) => { const e = document.createElement("script"); e.src = src; e.onload = ok; e.onerror = () => no(new Error("Could not load " + src)); document.head.appendChild(e); });
+
+function syncFields() {
+  SHARED.forEach(k => { const b = $("b_" + k), f = $("f_" + k); if (b && f && !f.value && b.value) f.value = b.value; });
+  const dmy = v => v ? v.split("-").reverse().join("-") : "";
+  if ($("f_admit") && !$("f_admit").value) $("f_admit").value = dmy($("bAdmit").value);
+  if ($("f_discharge") && !$("f_discharge").value) $("f_discharge").value = dmy($("bDischarge").value);
+}
+function initBill() {
+  $("bFields").innerHTML = Object.keys(BF).map(k => `<div><label for="b_${k}">${esc(BF[k])}</label><input id="b_${k}"></div>`).join("");
+  paintDeds();
+  $("billRead").onclick = () => readBill($("billText").value);
+  $("billSample").onclick = () => fetch("samples/sample-bill.txt").then(r => r.text()).then(t => { $("billText").value = t; $("bRoomLimit").value = 5000; readBill(t); });
+  $("billFileBtn").onclick = () => $("billFile").click();
+  $("billFile").onchange = e => readFiles([...e.target.files]).finally(() => { e.target.value = ""; });
+  $("billAdd").onclick = () => { BROWS.push({ desc: "", qty: null, rate: null, amount: 0, cat: "other", manual: true }); $("billLinesBox").style.display = ""; paintLines(); };
+  $("dedAdd").onclick = () => { DEDS.push({ reason: "", amount: "" }); paintDeds(); };
+  ["bAdmit", "bDischarge", "bTotal", "bRoomLimit", "bDelay", "bForced"].forEach(id => $(id).addEventListener("change", runAudit));
+  ["dClaimed", "dPaid", "dIntimated", "dSubmitted", "dPaidOn", "dBank"].forEach(id => $(id).addEventListener("change", runDeds));
+  $("billLines").addEventListener("change", onLineEdit); $("billLines").addEventListener("click", onLineClick);
+  $("dedLines").addEventListener("change", onDedEdit); $("dedLines").addEventListener("click", onDedClick);
+  $("billDl").onclick = downloadBillPack;
+}
+function readBill(text) {
+  const p = Bill.parseBill(text);
+  if (!p.rows.length) { $("billStatus").textContent = "No charge lines were found. Paste the detailed bill, with an amount at the end of each line."; return; }
+  BROWS = p.rows;
+  if (p.admit) $("bAdmit").value = p.admit; if (p.discharge) $("bDischarge").value = p.discharge;
+  if (p.statedTotal != null) $("bTotal").value = p.statedTotal;
+  $("billStatus").textContent = `${p.rows.length} lines read.${p.statedTotal != null ? " Bill total read: " + Bill.inr(p.statedTotal) + "." : " No total line was found; type the bill total below."}`;
+  $("billLinesBox").style.display = ""; paintLines(); runAudit();
+  $("billLinesBox").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+function paintLines() {
+  const opt = c => Object.keys(Bill.CAT_NAME).map(k => `<option value="${k}"${k === c ? " selected" : ""}>${esc(Bill.CAT_NAME[k])}</option>`).join("");
+  $("billLines").innerHTML = `<tr><th>Charge</th><th>Date</th><th>Qty</th><th>Rate</th><th>Amount</th><th>Type</th><th></th></tr>` + BROWS.map((r, i) =>
+    `<tr data-i="${i}"><td><input class="d" data-k="desc" value="${esc(r.desc)}" aria-label="Charge"></td><td><input type="date" data-k="date" value="${esc(r.date || "")}" aria-label="Date"></td>
+     <td><input type="number" data-k="qty" value="${r.qty ?? ""}" step="any" aria-label="Quantity"></td><td><input type="number" data-k="rate" value="${r.rate ?? ""}" step="any" aria-label="Rate"></td>
+     <td><input type="number" data-k="amount" value="${r.amount ?? ""}" step="any" aria-label="Amount"></td><td><select data-k="cat" aria-label="Type">${opt(r.cat)}</select></td>
+     <td><button type="button" data-del="1" aria-label="Remove line">×</button></td></tr>`).join("");
+}
+function onLineEdit(e) {
+  const tr = e.target.closest("tr[data-i]"), k = e.target.dataset.k; if (!tr || !k) return;
+  const r = BROWS[+tr.dataset.i], v = e.target.value;
+  if (k === "desc") { r.desc = v; if (r.cat === "other") { r.cat = Bill.categorise(v); tr.querySelector("select").value = r.cat; } }
+  else if (k === "cat") r.cat = v; else if (k === "date") r.date = v || null;
+  else r[k] = v === "" ? null : parseFloat(v);
+  if (k !== "cat" && k !== "date") { r.manual = true; delete r.nums; delete r.misfit; }
+  runAudit();
+}
+function onLineClick(e) { if (!e.target.dataset.del) return; BROWS.splice(+e.target.closest("tr").dataset.i, 1); paintLines(); runAudit(); }
+function ruleBlock(ids) {
+  const rs = ids.map(id => RULES[id]).filter(Boolean); if (!rs.length) return "";
+  return `<details style="margin-top:8px"><summary class="note" style="cursor:pointer">Rule behind this (${rs.length})</summary><ul class="note">${rs.map(r => `<li>${esc(r.summary)} ${ruleSrc(r)}${ruleQuote(r)}</li>`).join("")}</ul></details>`;
+}
+function runAudit() {
+  if (!BROWS.length) { $("billOut").innerHTML = ""; LAST = null; return; }
+  const a = LAST = Bill.audit(BROWS, { admit: val("bAdmit"), discharge: val("bDischarge"), billTotal: num("bTotal"), roomLimit: num("bRoomLimit"), dischargeDelay: $("bDelay").checked, pharmacyForced: $("bForced").checked }, ITEMS);
+  const tiles = [[Bill.inr(a.sum + a.taxSum), "total of the lines read"], [Bill.inr(a.refund), "to ask back as a refund"], [Bill.inr(a.ask), "to question with the hospital"], [Bill.inr(a.insurer), "the insurer may not pay"]];
+  const cats = Object.entries(a.cats).sort((x, y) => y[1] - x[1]);
+  let h = `<div class="tiles">${tiles.map(([b, s]) => `<div class="tile"><b style="font-size:1.15rem">${b}</b><span>${s}</span></div>`).join("")}</div>
+    <section class="box" style="margin-top:14px"><h2>Findings</h2>
+    <p class="note">Each finding is a question to put to the hospital or the insurer, with the rule behind it. Rupee figures are what the finding puts at stake.</p>`;
+  h += a.findings.length ? a.findings.map(f => `<div class="find ${f.sev}">${f.amount ? `<span class="amt">${Bill.inr(f.amount)}</span>` : ""}<span class="pill ${f.sev}">${SEV[f.sev]}</span><b class="t">${esc(f.title)}</b>${esc(f.detail)}${ruleBlock(f.rules)}</div>`).join("")
+    : `<p>No finding on these lines.</p>`;
+  h += `</section><section class="box"><h2>Where the money went</h2><div class="scroll"><table><tr><th>Type</th><th>Amount</th><th>Share</th></tr>${cats.map(([k, v]) => `<tr><td>${esc(Bill.CAT_NAME[k])}</td><td>${Bill.inr(v)}</td><td>${a.sum ? Math.round(100 * v / a.sum) : 0}%</td></tr>`).join("")}</table></div></section>`;
+  $("billOut").innerHTML = h;
+}
+
+/* files: PDF text first, photo or scanned page through OCR, all in the browser */
+async function readFiles(files) {
+  const st = $("billStatus"); let text = "";
+  try {
+    for (const f of files) {
+      if (f.type === "application/pdf" || /\.pdf$/i.test(f.name)) text += await pdfText(f, st) + "\n";
+      else text += await ocr(f, st, f.name) + "\n";
+    }
+    $("billText").value = text.trim(); readBill(text);
+  } catch (err) { console.error(err); st.textContent = "The file could not be read here. Paste the bill text instead."; }
+}
+async function pdfText(file, st) {
+  if (!window.pdfjsLib) { st.textContent = "Loading the PDF reader…"; await loadScript("https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js"); pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js"; }
+  const pdf = await pdfjsLib.getDocument({ data: await file.arrayBuffer() }).promise; let out = "";
+  for (let n = 1; n <= pdf.numPages; n++) {
+    st.textContent = `Reading page ${n} of ${pdf.numPages}…`;
+    const page = await pdf.getPage(n), items = (await page.getTextContent()).items.filter(i => i.str.trim());
+    if (items.length < 8) { const vp = page.getViewport({ scale: 2 }), c = document.createElement("canvas"); c.width = vp.width; c.height = vp.height; await page.render({ canvasContext: c.getContext("2d"), viewport: vp }).promise; out += await ocr(c, st, `page ${n}`) + "\n"; continue; }
+    const rows = {}; items.forEach(i => { const y = Math.round(i.transform[5] / 3); (rows[y] = rows[y] || []).push(i); });
+    out += Object.keys(rows).sort((a, b) => b - a).map(y => rows[y].sort((a, b) => a.transform[4] - b.transform[4]).map(i => i.str).join("  ")).join("\n") + "\n";
+  }
+  return out;
+}
+async function ocr(src, st, name) {
+  if (!window.Tesseract) { st.textContent = "Loading the photo reader…"; await loadScript("https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"); }
+  const r = await Tesseract.recognize(src, "eng", { logger: m => { if (m.status === "recognizing text") st.textContent = `Reading ${name}: ${Math.round(m.progress * 100)}%`; } });
+  return r.data.text;
+}
+
+/* insurer's deductions */
+function paintDeds() {
+  $("dedLines").innerHTML = `<tr><th>Reason given by the insurer</th><th>Amount (Rs)</th><th></th></tr>` + DEDS.map((d, i) =>
+    `<tr data-i="${i}"><td><input class="d" data-k="reason" value="${esc(d.reason)}" placeholder="e.g. Non-medical expenses" aria-label="Reason"></td><td><input type="number" data-k="amount" value="${esc(d.amount)}" aria-label="Amount"></td><td><button type="button" data-del="1" aria-label="Remove deduction">×</button></td></tr>`).join("");
+}
+function onDedEdit(e) { const tr = e.target.closest("tr[data-i]"), k = e.target.dataset.k; if (!tr || !k) return; DEDS[+tr.dataset.i][k] = e.target.value; runDeds(); }
+function onDedClick(e) { if (!e.target.dataset.del) return; DEDS.splice(+e.target.closest("tr").dataset.i, 1); if (!DEDS.length) DEDS.push({ reason: "", amount: "" }); paintDeds(); runDeds(); }
+function runDeds() {
+  const d = LASTD = Bill.auditDeductions(DEDS.map(x => ({ reason: x.reason, amount: parseFloat(x.amount) || 0 })), { claimed: num("dClaimed"), paid: num("dPaid"), intimated: val("dIntimated"), submitted: val("dSubmitted"), paidOn: val("dPaidOn"), bankRate: num("dBank") });
+  let h = d.list.map(x => `<div class="find ${x.type === "unknown" ? "ask" : "insurer"}"><span class="amt">${Bill.inr(x.amount)}</span><b class="t">${esc(x.reason || x.label)} <span class="note">(${esc(x.label)})</span></b>${esc(x.advice)}${ruleBlock(x.rules)}</div>`).join("");
+  if (d.gap > 1) h += `<div class="find refund"><span class="amt">${Bill.inr(d.gap)}</span><b class="t">Shortfall with no reason given</b>Claimed ${Bill.inr(num("dClaimed"))}, paid ${Bill.inr(num("dPaid"))}, deductions explained ${Bill.inr(d.total)}. Ask the insurer for the reason and the policy term for the remaining ${Bill.inr(d.gap)}.${ruleBlock(["rejection_reasons_in_writing", "bill_no_other_deductions"])}</div>`;
+  if (d.interest) h += `<div class="find refund">${d.interest.amount ? `<span class="amt">${Bill.inr(d.interest.amount)}</span>` : ""}<b class="t">Interest is due for late payment</b>The claim was paid ${d.interest.late} days after the 15 days allowed from submission. Interest runs at bank rate plus 2 percent for the ${d.interest.days} days from intimation to payment${d.interest.amount ? `, about ${Bill.inr(d.interest.amount)} at ${d.interest.rate}% a year` : ". Enter the RBI Bank Rate to see the amount"}. The insurer must pay it without being asked.${ruleBlock(["reimbursement_15_days", "late_interest_bank_rate_plus_2", "bank_rate_definition"])}</div>`;
+  $("dedOut").innerHTML = h;
+}
+
+async function downloadBillPack() {
+  const { Document, Packer, Paragraph, TextRun, AlignmentType, PageBreak, Table, TableRow, TableCell, WidthType } = docx;
+  if (BROWS.length) runAudit(); runDeds();
+  const a = LAST, d = LASTD, v = {}; Object.keys(BF).forEach(k => { v[k] = val("b_" + k) || "______________"; });
+  const dmy = s => s ? s.split("-").reverse().join("-") : "______________";
+  v.admit = dmy(val("bAdmit")); v.discharge = dmy(val("bDischarge"));
+  const run = (text, o = {}) => new TextRun({ text, font: "Arial", size: 22, ...o });
+  const P = (text, o = {}) => new Paragraph({ spacing: { after: o.after ?? 180 }, alignment: o.align, children: [run(text, o)] });
+  const H = text => new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 280 }, children: [run(text, { bold: true, size: 28 })] });
+  const J = text => P(text, { align: AlignmentType.JUSTIFIED });
+  const brk = () => new Paragraph({ children: [new PageBreak()] });
+  const cell = (text, w, bold) => new TableCell({ width: { size: w, type: WidthType.PERCENTAGE }, margins: { top: 60, bottom: 60, left: 80, right: 80 }, children: [new Paragraph({ children: [run(text, { size: 19, bold })] })] });
+  const basis = ids => ids.map(id => RULES[id]).filter(r => r && r.status !== "superseded").map(r => r.location).join("; ");
+  const sign = ["", "", "", "Signature:", `Name: ${v.holder}`, `Address: ${v.address}`, "Date: ______________"].map(s => P(s, { after: 80 }));
+  const ref = `Patient: ${v.patient}. IP No. ${v.ip_no}. Bill No. ${v.bill_no} dated ${v.bill_date}. Admitted ${v.admit}, discharged ${v.discharge}.`;
+  const parts = [];
+
+  // 1. audit
+  const F = a ? a.findings : [];
+  const report = [H("HOSPITAL BILL AUDIT"), P(`${v.hospital}. ${ref}`), P(`Prepared with Claimology on ${new Date().toLocaleDateString("en-GB")}. Each finding is a question for the hospital or the insurer; it becomes a claim only when the records bear it out.`, { size: 19 })];
+  if (a) {
+    report.push(P(`Total of the lines read: ${Bill.inr(a.sum + a.taxSum)}. To ask back as a refund: ${Bill.inr(a.refund)}. To question with the hospital: ${Bill.inr(a.ask)}. The insurer may not pay: ${Bill.inr(a.insurer)}.`, { bold: true }));
+    report.push(new Table({ width: { size: 100, type: WidthType.PERCENTAGE }, rows: [new TableRow({ tableHeader: true, children: [cell("Finding", 20, true), cell("Details", 48, true), cell("Amount", 12, true), cell("Basis", 20, true)] }),
+      ...F.map(f => new TableRow({ children: [cell(`${SEV[f.sev]}: ${f.title}`, 20), cell(f.detail, 48), cell(f.amount ? Bill.inr(f.amount) : "-", 12), cell(basis(f.rules) || "-", 20)] }))] }));
+  } else report.push(P("No bill lines were entered."));
+  parts.push(report);
+
+  // 2. letter to the hospital
+  const hosp = F.filter(f => ["refund", "ask", "format"].includes(f.sev));
+  if (hosp.length || !a) parts.push([H("REQUEST FOR ITEMISED BILL AND CORRECTION OF BILL"),
+    P("To"), P("The Medical Superintendent / Head of Billing"), P(v.hospital),
+    P(`Subject: Request for detailed bill and correction. ${ref}`, { bold: true }),
+    J("I request a detailed, itemised bill showing the quantity, unit price and amount of every charge, with the pharmacy bill showing batch number and MRP of every medicine and consumable. The Charter of Patients' Rights approved by the National Council for Clinical Establishments gives every patient the right to an itemised bill and to copies of the case papers, records and reports."),
+    ...(hosp.length ? [J("On reading the bill given to me, I request your written clarification on the following points, and correction or refund where the charge is not supported by the records:"),
+      ...hosp.map((f, i) => J(`${i + 1}. ${f.title}. ${f.detail}${f.amount ? ` Amount: ${Bill.inr(f.amount)}.` : ""}${basis(f.rules) ? ` (${basis(f.rules)})` : ""}`))] : []),
+    J("Please also give me copies of the case sheet, the nursing and medication charts, the operation or procedure notes, the implant stickers and invoices if any, and the investigation reports, so that each charge can be matched with the record."),
+    J("Please reply in writing within 15 days. If the matter is not resolved I will approach the authority that registers clinical establishments in this State and the District Consumer Disputes Redressal Commission."),
+    ...sign]);
+
+  // 3. letter to the insurer
+  const dl = d ? d.list : [], ins = F.filter(f => f.sev === "insurer");
+  if (dl.length || (d && (d.gap > 1 || d.interest))) parts.push([H("GRIEVANCE AGAINST DEDUCTIONS FROM CLAIM"),
+    P("To"), P("The Grievance Redressal Officer"), P(v.insurer),
+    P(`Subject: Request to review deductions. Policy No. ${v.policy_no}, Claim No. ${v.claim_no}.`, { bold: true }),
+    J(`I am the policyholder. ${v.patient} was admitted to ${v.hospital} from ${v.admit} to ${v.discharge}.${num("dClaimed") ? ` The claim was for ${Bill.inr(num("dClaimed"))}.` : ""}${num("dPaid") ? ` You paid ${Bill.inr(num("dPaid"))}.` : ""} I request a review of the following deductions:`),
+    ...dl.map((x, i) => J(`${i + 1}. ${x.reason || x.label}: ${Bill.inr(x.amount)}. Please state the specific policy term relied on for this deduction and how the amount was worked out.`)),
+    ...(d.gap > 1 ? [J(`${dl.length + 1}. A further ${Bill.inr(d.gap)} was not paid and no reason was given. Please state the reason and the policy term.`)] : []),
+    J("I rely on the following:"),
+    J("(a) Where a claim is disallowed partially, the details must be conveyed with reference to the specific terms and conditions of the policy document (IRDAI Master Circular on Health Insurance Business dated 29 May 2024, Chapter I, para 17(b))."),
+    J("(b) Every applicable exclusion must be in the policy document, and no further deduction can be made from the claim amount in the name of any other exclusion (IRDAI Master Circular on Protection of Policyholders' Interests 2024, para 16.3)."),
+    J("(c) Sub-limits, proportionate deductions and package rates must be stated in the policy with the policy section they come from (same circular, matters to be stated in a health insurance policy, para 3.1(ix))."),
+    ...(d.interest ? [J(`(d) The claim was paid ${d.interest.late} days after the fifteen days allowed from submission. Interest at bank rate plus 2 percent from the date of intimation to the date of payment is due, to be paid without my asking${d.interest.amount ? `; I work it out at about ${Bill.inr(d.interest.amount)}` : ""} (same circular).`)] : []),
+    J("Please resolve this grievance within 14 days. If I receive no reply within one month, or the reply is unsatisfactory, I will approach the Insurance Ombudsman under Rule 14 of the Insurance Ombudsman Rules, 2017."),
+    ...sign]);
+
+  // 4. next steps
+  parts.push([H("WHERE TO TAKE IT NEXT"),
+    P("The hospital", { bold: true }),
+    ...["Give the letter to the Medical Superintendent or billing head and keep a signed copy or the email as proof of the date.",
+        "If there is no written reply, complain to the authority that registers clinical establishments in your State or district (the District Registering Authority, or the District Medical and Health Officer).",
+        "For a coronary stent or knee implant billed above its ceiling price, write to the National Pharmaceutical Pricing Authority (nppa.gov.in) with the bill and the implant sticker.",
+        "For a medicine or consumable sold above its printed MRP, complain to the Legal Metrology department of your State with the bill and a photo of the pack.",
+        "Call the National Consumer Helpline on 1915 or use consumerhelpline.gov.in to register the complaint before going to the Commission.",
+        "File a consumer complaint online at e-jagriti.gov.in. The District Commission hears complaints where the amount paid is up to Rs 50 lakh, and there is no fee where it is up to Rs 5 lakh."].map((s, i) => J(`${i + 1}. ${s}`)),
+    P("The insurer", { bold: true }),
+    ...["Send the grievance to the insurer's Grievance Redressal Officer. The insurer should resolve it within 14 days.",
+        "A complaint can also be registered on IRDAI's Bima Bharosa portal: https://bimabharosa.irdai.gov.in/",
+        "If the insurer rejects it, gives no reply within one month, or the reply is unsatisfactory, complain to the Insurance Ombudsman within one year. It is free.",
+        ...(ins.length ? ["Before the claim is settled, tell the insurer about these points from the bill: " + ins.map(f => f.title).join("; ") + "."] : [])].map((s, i) => J(`${i + 1}. ${s}`)),
+    P("Papers to keep together", { bold: true }),
+    ...["Detailed bill and pharmacy bill", "Discharge summary", "Payment receipts", "Policy document and schedule", "Cashless approval or settlement letter", "Every letter sent, with proof of sending"].map(s => P("☐  " + s, { after: 80 }))]);
+
+  const children = []; parts.forEach((p, i) => { if (i) children.push(brk()); children.push(...p); });
+  const blob = await Packer.toBlob(new Document({ sections: [{ children }] }));
+  const el = document.createElement("a"); el.href = URL.createObjectURL(blob); el.download = "Claimology-bill-pack.docx"; el.click(); URL.revokeObjectURL(el.href);
+}
+
 $("nav").addEventListener("click", e => { const k = e.target.dataset.tab; if (k) go(k); });
 $("ground").addEventListener("change", paintCard); $("condition").addEventListener("change", paintCard);
 $("readBtn").addEventListener("click", readLetter); $("dl").addEventListener("click", downloadPack);
@@ -374,13 +656,14 @@ $("next").addEventListener("click", () => { page++; paintAwards(); });
 $("rText").addEventListener("input", paintRules);
 
 paintStatic();
-Promise.all(["cards", "awards", "rules", "conditions"].map(f => fetch(`data/${f}.json`).then(r => r.json()))).then(([c, a, r, k]) => {
+Promise.all(["cards", "awards", "rules", "conditions", "bill_rules", "bill_items"].map(f => fetch(`data/${f}.json`).then(r => r.json()))).then(([c, a, r0, k, br, bi]) => {
+  const r = r0.concat(br); ITEMS = Bill.prepare(bi);
   CARDS = c; AW = a; RULE_LIST = r; CONDS = k; r.forEach(x => RULES[x.id] = x);
   const won = a.rows.filter(x => WON.has(x[5])).length;
-  $("tiles").innerHTML = [[a.rows.length.toLocaleString("en-IN"), "Ombudsman awards"], [pct(won, a.rows.length) + "%", "won by policyholders"], [c.grounds.length * k.length, "ground and condition pairs"], [r.length, "rules in force"]]
+  $("tiles").innerHTML = [[a.rows.length.toLocaleString("en-IN"), "Ombudsman awards"], [pct(won, a.rows.length) + "%", "won by policyholders"], [c.grounds.length * k.length, "ground and condition pairs"], [r.filter(x => x.status === "in_force").length, "rules in force"]]
     .map(([b, s]) => `<div class="tile"><b>${b}</b><span>${s}</span></div>`).join("");
   $("aboutNote").textContent = a.note + " The awards pre-date the 2024 regulations, so treat win rates as indicative.";
-  $("loading").remove(); fillSelects(); go("reader");
+  $("loading").remove(); fillSelects(); initBill(); go(location.hash === "#bill" ? "bill" : "reader");
 }).catch(e => { $("loading").textContent = "Could not load the data files."; console.error(e); });
 </script>
 </body>
