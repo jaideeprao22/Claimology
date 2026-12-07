@@ -1,0 +1,40 @@
+SAMPLE HOSPITAL (a made-up bill for trying Claimology)
+IP No: IP/2026/004512    Bill No: FB/26/11873
+Admission Date: 12/11/2026   Discharge Date: 15/11/2026
+
+Sl  Particulars                          Qty   Rate      Amount
+ROOM CHARGES
+1   Room Rent - Single Room               5    6500.00   32500.00
+2   Nursing Charges                       5     800.00    4000.00
+3   CCU Charges                           1   12000.00   12000.00
+PROCEDURE
+4   Coronary Angiography                  1   18000.00   18000.00
+5   PTCA Angioplasty - Procedure Charge   1   95000.00   95000.00
+6   Drug Eluting Stent (Sirolimus)        1   58000.00   58000.00
+7   Cath Lab Charges                      1   25000.00   25000.00
+8   Angio Kit                             1    6500.00    6500.00
+DOCTOR VISITS
+9   Cardiologist Consultation             6    1500.00    9000.00
+INVESTIGATIONS
+10  14/11/2026 2D Echo                    1    3200.00    3200.00
+11  14/11/2026 2D Echo                    1    3200.00    3200.00
+12  Troponin I                            2    1400.00    2800.00
+13  CBC                                   2     450.00     900.00
+PHARMACY
+14  Inj Heparin 5000 IU                   6     210.00    1260.00
+15  Tab Clopidogrel 75 mg                10      12.50     125.00
+16  Tab Atorvastatin 40 mg               10      24.00     260.00
+17  Pharmacy - Medicines                                 18450.00
+CONSUMABLES
+18  Gloves                               40      18.00     720.00
+19  Surgical Blade                        2      45.00      90.00
+20  Cotton                                4      35.00     140.00
+21  Diaper                                6      60.00     360.00
+OTHER
+22  Admission Charges                     1    1500.00    1500.00
+23  Documentation Charges                 1    1200.00    1200.00
+24  Miscellaneous Charges                 1    2750.00    2750.00
+25  Biomedical Waste Charges              3     300.00     900.00
+GST on Room Rent                                          4875.00
+Grand Total                                             302730.00
+Advance Paid                                             50000.00
