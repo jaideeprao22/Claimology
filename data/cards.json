@@ -1,5 +1,5 @@
 {
-  "schema_version": "0.8.0",
+  "schema_version": "0.9.0",
   "licence": "MIT",
   "author": "Dr. Jaideep Rao M., MBBS, MD Community Medicine",
   "always_rules": [
@@ -228,7 +228,7 @@
       "url": "https://icmr.gov.in/icmrobject/uploads/STWs/1725952332_psychiatry_depression.pdf"
     },
     "IN-IPS-SUICIDE-2023": {
-      "title": "Indian Psychiatric Society clinical practice guidance on suicide risk assessment and management: risk stratification table",
+      "title": "Sarkhel S, Vijayakumar V, Vijayakumar L. Clinical Practice Guidelines for Management of Suicidal Behaviour (risk stratification table)",
       "ref": "Indian Journal of Psychiatry 2023;65(2):124-130. doi:10.4103/indianjpsychiatry.indianjpsychiatry_497_22",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10096207/"
     },
@@ -241,6 +241,31 @@
       "title": "ICMR Standard Treatment Workflow: Jaundice",
       "ref": "Indian Council of Medical Research and Department of Health Research, Government of India",
       "url": "https://icmr.gov.in/icmrobject/uploads/STWs/1726567564_jaundice.pdf"
+    },
+    "IN-ICMR-STW-HMB": {
+      "title": "ICMR Standard Treatment Workflow: Heavy Menstrual Bleeding (updated December 2025)",
+      "ref": "Indian Council of Medical Research and Department of Health Research, Government of India",
+      "url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1768382529_updatedheavymenstrualbleeding.pdf"
+    },
+    "IN-ICMR-STW-HYSTERECTOMY": {
+      "title": "ICMR Standard Treatment Workflow: Hysterectomy for Benign Gynaecological Conditions",
+      "ref": "Indian Council of Medical Research and Department of Health Research, Government of India",
+      "url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1768382528_updatedhysterectomyforbenigngynaecologicalconditions.pdf"
+    },
+    "IN-ICMR-STW-PPH": {
+      "title": "ICMR Standard Treatment Workflow: Postpartum Haemorrhage",
+      "ref": "Indian Council of Medical Research and Department of Health Research, Government of India",
+      "url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1768382528_updatedpostpartumhaemorrhage.pdf"
+    },
+    "IN-ICMR-STW-NECK-SPACE": {
+      "title": "ICMR Standard Treatment Workflow for the Management of Neck Space Infection",
+      "ref": "Indian Council of Medical Research and Department of Health Research, Government of India",
+      "url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1725952350_ent_neck_space_infection.pdf"
+    },
+    "IN-ICMR-STW-ENT": {
+      "title": "ICMR Standard Treatment Workflows: ENT (acute rhinosinusitis, epistaxis)",
+      "ref": "Indian Council of Medical Research and Department of Health Research, Government of India",
+      "url": "https://www.icmr.gov.in/icmrobject/uploads/STWs/1725952349_ent.pdf"
     }
   },
   "grounds": [
@@ -1229,7 +1254,7 @@
       "insurer_argument": "Mental illness is treated with counselling and tablets in the outpatient clinic, so admission was unnecessary.",
       "points": [
         {
-          "text": "Indian Psychiatric Society guidance on suicide risk states that admission is generally indicated at high risk, where there is persistent ideation with strong intent or a rehearsal.",
+          "text": "Clinical practice guidelines published in the Indian Journal of Psychiatry state that admission is generally indicated at high suicide risk, where there is persistent ideation with strong intent or a rehearsal.",
           "source": "IN-IPS-SUICIDE-2023",
           "india": true
         },
@@ -1336,6 +1361,77 @@
         },
         {
           "text": "A person cannot disclose a condition nobody had detected. Non-disclosure needs a report, prescription or record dated before the proposal form that shows the patient had been told of the condition.",
+          "source": null
+        }
+      ]
+    },
+    "not_necessary|gynaec": {
+      "status": "draft-awaiting-physician-review",
+      "insurer_argument": "Heavy bleeding or fibroids can be managed with tablets in the outpatient clinic, so admission or surgery was unnecessary.",
+      "points": [
+        {
+          "text": "ICMR's Standard Treatment Workflow for heavy menstrual bleeding sends a woman to a higher centre when haemoglobin is below 7 g/dL or there is acute ongoing blood loss. The certificate should state the haemoglobin at admission.",
+          "source": "IN-ICMR-STW-HMB",
+          "india": true
+        },
+        {
+          "text": "ICMR's workflow on hysterectomy for benign conditions lists failed medical treatment, and any fibroid causing severe anaemia, among its indications. The certificate should state the medical treatment tried first.",
+          "source": "IN-ICMR-STW-HYSTERECTOMY",
+          "india": true
+        }
+      ]
+    },
+    "not_necessary|maternity": {
+      "status": "draft-awaiting-physician-review",
+      "insurer_argument": "Bleeding after delivery is normal, so the extended stay and transfusion were unnecessary.",
+      "points": [
+        {
+          "text": "ICMR's Standard Treatment Workflow defines postpartum haemorrhage as blood loss above 500 ml, or any amount of bleeding that deranges the vital signs.",
+          "source": "IN-ICMR-STW-PPH",
+          "india": true
+        },
+        {
+          "text": "The same workflow calls for monitoring of vitals, measured input and output, blood transfusion as indicated, and balloon tamponade when bleeding is not controlled. None of these can be given at home.",
+          "source": "IN-ICMR-STW-PPH",
+          "india": true
+        },
+        {
+          "text": "The certificate should state the estimated blood loss, the vital signs and the units transfused.",
+          "source": null
+        }
+      ]
+    },
+    "not_necessary|ent_dental": {
+      "status": "draft-awaiting-physician-review",
+      "insurer_argument": "A throat, sinus or dental infection is treated with oral antibiotics, so admission was unnecessary.",
+      "points": [
+        {
+          "text": "ICMR's Standard Treatment Workflow for neck space infection covers Ludwig's angina and peritonsillar, parapharyngeal and retropharyngeal abscess, and notes that most of these infections arise from a dental infection.",
+          "source": "IN-ICMR-STW-NECK-SPACE",
+          "india": true
+        },
+        {
+          "text": "ICMR's workflow for acute rhinosinusitis lists orbital or intracranial complications as an indication for parenteral antibiotics. In epistaxis, its first step is to secure the airway.",
+          "source": "IN-ICMR-STW-ENT",
+          "india": true
+        },
+        {
+          "text": "The certificate should state trismus, difficulty swallowing or breathing, and any imaging finding at admission.",
+          "source": null
+        }
+      ]
+    },
+    "non_disclosure|mental": {
+      "status": "draft-awaiting-physician-review",
+      "insurer_argument": "The patient had a mental illness and did not declare it on the proposal form.",
+      "points": [
+        {
+          "text": "Most depression in India is never diagnosed or treated. The National Mental Health Survey 2015-16 found a treatment gap of 79.1% for depressive disorders.",
+          "source": "IN-NMHS-DEPRESSION",
+          "india": true
+        },
+        {
+          "text": "A person cannot disclose a condition nobody had diagnosed. Non-disclosure needs a prescription or record dated before the proposal form that shows the patient had been told of the condition.",
           "source": null
         }
       ]
