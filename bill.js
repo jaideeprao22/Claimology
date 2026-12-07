@@ -190,10 +190,14 @@ function audit(rows, ctx, ITEMS) {
   const proportion = roomProportion(items, +ctx.roomLimit || 0);
   if (proportion) add("insurer", "Your room costs more than the policy's room rent limit", `The room is billed at ${inr(proportion.rate)} a day against a policy limit of ${inr(proportion.limit)}. The room rent difference is ${inr(proportion.roomExcess)}. If the policy has a proportionate deduction clause, the insurer will also pay only ${Math.round(proportion.ratio * 100)}% of the charges that clause names. On this bill that is a further cut of about ${inr(proportion.narrow)} if the clause leaves out medicines, consumables, implants and tests, and about ${inr(proportion.wide)} if it covers every head. The policy schedule must state the clause. Read it before accepting the deduction.`, 0, ["bill_schedule_states_limits", "bill_no_other_deductions"]);
 
+  // 13. estimate given at admission
+  const est = ctx.estimate ? compareEstimate(items, sum + taxSum, ctx.estimate, +ctx.billTotal || 0) : null;
+  if (est && est.over > 1) add("ask", "Bill is above the estimate given at admission", `The estimate was ${inr(est.totalEst)} and the bill is ${inr(est.totalBilled)}, ${inr(est.over)} (${est.pct}%) more.${est.rows.filter(r => r.diff > 1).length ? " Heads above the estimate: " + est.rows.filter(r => r.diff > 1).map(r => `${r.name} ${inr(r.est)} estimated, ${inr(r.billed)} billed`).join("; ") + "." : ""} Ask the hospital to explain in writing what changed after the estimate, and whether you were told before the extra cost was incurred.`, est.over, ["bill_expected_costs", "bill_itemised_right"]);
+
   const order = { refund: 0, ask: 1, insurer: 2, format: 3, info: 4 };
   F.sort((a, b) => order[a.sev] - order[b.sev] || b.amount - a.amount);
   const cats = {}; items.forEach(r => cats[r.cat] = (cats[r.cat] || 0) + r.amount);
-  return { findings: F, sum, taxSum, cats, nights: n,
+  return { findings: F, sum, taxSum, cats, nights: n, estimate: est,
     refund: F.filter(f => f.sev === "refund").reduce((s, f) => s + f.amount, 0),
     ask: F.filter(f => f.sev === "ask").reduce((s, f) => s + f.amount, 0),
     insurer: F.filter(f => f.sev === "insurer").reduce((s, f) => s + f.amount, 0) };
@@ -237,7 +241,64 @@ function auditDeductions(list, m) {
   return { list: out, total, gap, interest };
 }
 
-const api = { parseBill, audit, auditDeductions, categorise, parseDate, toNum, nights, inr, CAT_NAME, STENT, roomProportion,
+/* Estimate given at admission, by head. est: {total, heads: {room: n, ...}} */
+const EST_HEADS = [["room", "Room and nursing", ["room", "nursing"]], ["icu", "ICU", ["icu"]], ["procedure", "Procedure or package", ["surgery", "package"]],
+  ["consult", "Doctor visits", ["consult"]], ["tests", "Tests", ["investigation"]], ["medicines", "Medicines and consumables", ["pharmacy", "consumable"]],
+  ["implant", "Implant or device", ["implant"]], ["other", "Other charges and tax", ["admin", "other", "tax"]]];
+function compareEstimate(items, linesTotal, est, billTotal) {
+  const heads = est.heads || {}, by = c => items.filter(r => c.includes(r.cat)).reduce((s, r) => s + r.amount, 0);
+  const tax = Math.max(0, linesTotal - items.reduce((s, r) => s + r.amount, 0));
+  const rows = EST_HEADS.filter(h => +heads[h[0]] > 0).map(([id, name, cats]) => {
+    const billed = by(cats) + (id === "other" ? tax : 0), e = +heads[id];
+    return { id, name, est: e, billed, diff: billed - e, pct: Math.round(100 * (billed - e) / e) };
+  });
+  const totalEst = +est.total || rows.reduce((s, r) => s + r.est, 0), totalBilled = Math.max(billTotal || 0, linesTotal);
+  if (!totalEst) return null;
+  return { rows, totalEst, totalBilled, over: totalBilled - totalEst, pct: Math.round(100 * (totalBilled - totalEst) / totalEst) };
+}
+
+/* Government scheme: money taken from a scheme patient, or treatment refused. s: {scheme, paid, paidFor, receipt, refused} */
+const SCHEMES = { pmjay: "Ayushman Bharat PM-JAY", vayvandana: "Ayushman Vay Vandana (PM-JAY for people aged 70 or above)", state: "a State government health scheme", cghs: "CGHS", none: "" };
+function schemeAdvice(s) {
+  const F = [], central = s.scheme === "pmjay" || s.scheme === "vayvandana", paid = +s.paid || 0;
+  if (!s.scheme || s.scheme === "none") return F;
+  const where = central ? "Register a grievance on cgrms.pmjay.gov.in or call the toll-free number 14555." : s.scheme === "state" ? "Complain to your State's scheme helpline or the State Health Agency. Where the State scheme runs together with PM-JAY, the number 14555 and cgrms.pmjay.gov.in also take the grievance." : "Write to the CGHS wellness centre and the Additional Director, CGHS, of your city.";
+  if (paid > 0) F.push({ sev: "refund", title: "Money taken from a scheme patient", amount: paid,
+    detail: `You were treated under ${SCHEMES[s.scheme]} and paid ${inr(paid)}${s.paidFor ? " for " + s.paidFor : ""}.${central ? " Treatment under PM-JAY at an empanelled hospital is free and cashless, and the cover includes tests and medicines for 3 days before and 15 days after the stay." : s.scheme === "cghs" ? " A CGHS-empanelled hospital must charge CGHS package rates." : ""} Ask the hospital for a written reason and a refund. ${where} If the treatment was outside the scheme's packages, or the year's cover was used up, the hospital may charge; ask it to say so in writing.${s.receipt ? "" : " Ask for a receipt for every payment, and keep UPI or card records as proof."}`,
+    rules: central ? ["pmjay_cashless_free", "pmjay_cover", "pmjay_grievance"] : s.scheme === "cghs" ? ["cghs_rates"] : ["bill_care_at_prescribed_rates"] });
+  if (s.refused) F.push({ sev: "refund", title: "Hospital refused treatment under the scheme", amount: 0,
+    detail: `An empanelled hospital cannot deny treatment to an eligible beneficiary. ${where} Note the date, time and the name of the person who refused.`, rules: central ? ["pmjay_no_denial", "pmjay_grievance"] : ["pmjay_no_denial"] });
+  return F;
+}
+
+/* Am I covered: a guide, not a decision. a: {age70, listed, cghs, esi, state, privatePolicy} */
+function coverageGuide(a) {
+  const out = [];
+  if (a.age70) out.push({ title: "Ayushman Vay Vandana card", detail: "Every Indian citizen aged 70 or above qualifies for PM-JAY cover up to Rs 5 lakh a year, whatever the income, on a separate card. Apply at beneficiary.nha.gov.in or in the Ayushman app; Aadhaar is needed.", link: "https://beneficiary.nha.gov.in/", rules: ["pmjay_70plus"] });
+  if (a.listed !== "no") out.push({ title: "Ayushman Bharat PM-JAY", detail: "Check whether your family is listed: open beneficiary.nha.gov.in, choose 'Am I eligible', and search by ration card or Aadhaar. Listed families get up to Rs 5 lakh a year of free, cashless treatment at empanelled hospitals, including tests and medicines for 3 days before and 15 days after the stay.", link: "https://beneficiary.nha.gov.in/", rules: ["pmjay_cover", "pmjay_cashless_free"] });
+  if (a.cghs) out.push({ title: "CGHS", detail: "Show the CGHS card at an empanelled hospital. Empanelled hospitals must charge CGHS package rates, so a higher rate on the bill is a question to raise.", link: "https://cghs.mohfw.gov.in/", rules: ["cghs_rates"] });
+  if (a.esi) out.push({ title: "ESI", detail: "If you are an insured employee under ESIC, ask your ESI dispensary or hospital for treatment or a referral before going to a private hospital.", link: "https://www.esic.gov.in/", rules: [] });
+  if (a.state) out.push({ title: "Your State's scheme", detail: "Many States run their own health scheme, often together with PM-JAY. Check your State Health Agency's website for the hospital list and packages, or call 14555.", link: "https://pmjay.gov.in/", rules: ["pmjay_grievance"] });
+  if (a.privatePolicy) out.push({ title: "Your own or employer's policy", detail: "Use 'Check the insurer's deductions' below, and the Evidence cards tab if the claim was rejected.", link: "", rules: [] });
+  out.push({ title: "What to carry to the hospital", detail: "The scheme or insurance card, Aadhaar, the ration card if your family was identified through it, and any referral letter. At an empanelled hospital, ask for the Ayushman (Arogya Mitra) desk before admission.", link: "", rules: [] });
+  return out;
+}
+
+/* Short plain-text summary for WhatsApp */
+function shareText(a, url, scheme) {
+  if (!a) return "";
+  const top = a.findings.filter(f => f.sev === "refund" || f.sev === "ask").slice(0, 5);
+  const L = ["Hospital bill check (Claimology)", `Bill: ${inr(a.sum + a.taxSum)}`, `To ask back as a refund: ${inr(a.refund)}`, `To question with the hospital: ${inr(a.ask)}`];
+  if (a.insurer) L.push(`Insurer may not pay: ${inr(a.insurer)}`);
+  if (a.estimate && a.estimate.over > 1) L.push(`Above the admission estimate by ${inr(a.estimate.over)} (${a.estimate.pct}%)`);
+  (scheme || []).forEach(f => L.push(`${f.title}${f.amount ? ": " + inr(f.amount) : ""}`));
+  if (top.length) { L.push("", "Main points:"); top.forEach((f, i) => L.push(`${i + 1}. ${f.title}${f.amount ? " - " + inr(f.amount) : ""}`)); }
+  L.push("", "These are questions for the hospital, to check against the records.");
+  if (url) L.push("Check a bill free: " + url);
+  return L.join("\n");
+}
+
+const api = { parseBill, compareEstimate, schemeAdvice, coverageGuide, shareText, EST_HEADS, SCHEMES, audit, auditDeductions, categorise, parseDate, toNum, nights, inr, CAT_NAME, STENT, roomProportion,
   prepare(ITEMS) { ITEMS.lists.forEach(l => l.items.forEach(it => { it._re = new RegExp(it.pattern, "i"); })); return ITEMS; } };
 if (typeof module !== "undefined" && module.exports) module.exports = api; else root.Bill = api;
 })(typeof window !== "undefined" ? window : globalThis);
