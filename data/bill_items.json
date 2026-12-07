@@ -1,0 +1,760 @@
+{
+ "note": "Lists I to IV of Annexure I, IRDAI Master Circular on Standardization of Health Insurance Products, Ref IRDAI/HLT/REG/CIR/193/07/2020 dated 22 July 2020. The 2024 Master Circular on Health Insurance Business repealed that circular, so the lists bind an insurer only where the policy document itself carries them. Many policies still print the same lists as an annexure. Match patterns are by Dr. Jaideep Rao M.",
+ "licence": "MIT",
+ "lists": [
+  {
+   "id": "I",
+   "title": "Optional items: the insurer need not cover these unless the policy says so",
+   "items": [
+    {
+     "no": 1,
+     "name": "BABY FOOD",
+     "pattern": "\\bbaby food\\b"
+    },
+    {
+     "no": 2,
+     "name": "BABY UTILITIES CHARGES",
+     "pattern": "\\bbaby (utilit|kit)"
+    },
+    {
+     "no": 3,
+     "name": "BEAUTY SERVICES",
+     "pattern": "\\b(beauty|salon|barber|hair ?cut)\\b"
+    },
+    {
+     "no": 4,
+     "name": "BELTS/ BRACES",
+     "pattern": "\\b(belt|brace)s?\\b"
+    },
+    {
+     "no": 5,
+     "name": "BUDS",
+     "pattern": "\\b(ear |cotton )?buds\\b"
+    },
+    {
+     "no": 6,
+     "name": "COLD PACK/HOT PACK",
+     "pattern": "\\b(cold|hot|ice) ?pack\\b"
+    },
+    {
+     "no": 7,
+     "name": "CARRY BAGS",
+     "pattern": "\\bcarry ?bag"
+    },
+    {
+     "no": 8,
+     "name": "EMAIL / INTERNET CHARGES",
+     "pattern": "\\b(e-?mail|internet|wi-?fi)\\b"
+    },
+    {
+     "no": 9,
+     "name": "FOOD CHARGES (OTHER THAN PATIENT's DIET PROVIDED BY HOSPITAL)",
+     "pattern": "\\b(attendant|visitor|guest|bystander)s? (food|meal|diet)|\\bfood charges?\\b|\\bcanteen\\b|\\bcafeteria\\b"
+    },
+    {
+     "no": 10,
+     "name": "LEGGINGS",
+     "pattern": "\\bleggings?\\b"
+    },
+    {
+     "no": 11,
+     "name": "LAUNDRY CHARGES",
+     "pattern": "\\blaundry\\b"
+    },
+    {
+     "no": 12,
+     "name": "MINERAL WATER",
+     "pattern": "\\b(mineral|drinking|packaged) water\\b|\\bwater bottle\\b"
+    },
+    {
+     "no": 13,
+     "name": "SANITARY PAD",
+     "pattern": "\\bsanitary (pad|napkin)"
+    },
+    {
+     "no": 14,
+     "name": "TELEPHONE CHARGES",
+     "pattern": "\\b(telephone|phone) ?(call|charge)"
+    },
+    {
+     "no": 15,
+     "name": "GUEST SERVICES",
+     "pattern": "\\bguest (service|charge)"
+    },
+    {
+     "no": 16,
+     "name": "CREPE BANDAGE",
+     "pattern": "\\bcrepe\\b"
+    },
+    {
+     "no": 17,
+     "name": "DIAPER OF ANY TYPE",
+     "pattern": "\\b(diaper|nappy|under ?pad)s?\\b"
+    },
+    {
+     "no": 18,
+     "name": "EYELET COLLAR",
+     "pattern": "\\beyelet\\b"
+    },
+    {
+     "no": 19,
+     "name": "SLINGS",
+     "pattern": "\\bslings?\\b"
+    },
+    {
+     "no": 20,
+     "name": "BLOOD GROUPING AND CROSS MATCHING OF DONORS SAMPLES",
+     "pattern": "\\bdonor.*(group|cross)|\\b(group|cross).*donor"
+    },
+    {
+     "no": 21,
+     "name": "SERVICE CHARGES WHERE NURSING CHARGE ALSO CHARGED",
+     "pattern": "\\bservice (charge|fee)s?\\b"
+    },
+    {
+     "no": 22,
+     "name": "Television Charges",
+     "pattern": "\\b(television|tv|cable)\\b"
+    },
+    {
+     "no": 23,
+     "name": "SURCHARGES",
+     "pattern": "\\bsurcharges?\\b"
+    },
+    {
+     "no": 24,
+     "name": "ATTENDANT CHARGES",
+     "pattern": "\\battend[ae]nt (charge|fee|bed|pass)|\\bbystander (charge|bed)"
+    },
+    {
+     "no": 25,
+     "name": "EXTRA DIET OF PATIENT (OTHER THAN THAT WHICH FORMS PART OF BED CHARGE)",
+     "pattern": "\\bextra diet\\b|\\bspecial diet\\b"
+    },
+    {
+     "no": 26,
+     "name": "BIRTH CERTIFICATE",
+     "pattern": "\\bbirth certificate\\b"
+    },
+    {
+     "no": 27,
+     "name": "CERTIFICATE CHARGES",
+     "pattern": "\\bcertificate (charge|fee)"
+    },
+    {
+     "no": 28,
+     "name": "COURIER CHARGES",
+     "pattern": "\\bcourier\\b"
+    },
+    {
+     "no": 29,
+     "name": "CONVEYANCE CHARGES",
+     "pattern": "\\bconveyance\\b"
+    },
+    {
+     "no": 30,
+     "name": "MEDICAL CERTIFICATE",
+     "pattern": "\\b(medical|fitness) certificate\\b"
+    },
+    {
+     "no": 31,
+     "name": "MEDICAL RECORDS",
+     "pattern": "\\bmedical records?\\b|\\bmrd\\b"
+    },
+    {
+     "no": 32,
+     "name": "PHOTOCOPIES CHARGES",
+     "pattern": "\\b(photo ?cop|xerox)"
+    },
+    {
+     "no": 33,
+     "name": "MORTUARY CHARGES",
+     "pattern": "\\bmortuary\\b"
+    },
+    {
+     "no": 34,
+     "name": "WALKING AIDS CHARGES",
+     "pattern": "\\b(walker|walking (aid|stick)|crutch)"
+    },
+    {
+     "no": 35,
+     "name": "OXYGEN CYLINDER (FOR USAGE OUTSIDE THE HOSPITAL)",
+     "pattern": "\\boxygen cylinder\\b"
+    },
+    {
+     "no": 36,
+     "name": "SPACER",
+     "pattern": "\\bspacer\\b"
+    },
+    {
+     "no": 37,
+     "name": "SPIROMETRE",
+     "pattern": "\\bspiromet(re|er)\\b(?! test)"
+    },
+    {
+     "no": 38,
+     "name": "NEBULIZER KIT",
+     "pattern": "\\bnebuli[sz]er (kit|mask|chamber)"
+    },
+    {
+     "no": 39,
+     "name": "STEAM INHALER",
+     "pattern": "\\b(steam inhaler|vapori[sz]er)\\b"
+    },
+    {
+     "no": 40,
+     "name": "ARMSLING",
+     "pattern": "\\barm ?(sling|pouch)"
+    },
+    {
+     "no": 41,
+     "name": "THERMOMETER",
+     "pattern": "\\bthermometer\\b"
+    },
+    {
+     "no": 42,
+     "name": "CERVICAL COLLAR",
+     "pattern": "\\bcervical collar\\b"
+    },
+    {
+     "no": 43,
+     "name": "SPLINT",
+     "pattern": "\\bsplints?\\b"
+    },
+    {
+     "no": 44,
+     "name": "DIABETIC FOOT WEAR",
+     "pattern": "\\bdiabetic (foot ?wear|shoe|sandal)"
+    },
+    {
+     "no": 45,
+     "name": "KNEE BRACES (LONG/ SHORT/ HINGED)",
+     "pattern": "\\bknee (brace|cap|support)"
+    },
+    {
+     "no": 46,
+     "name": "KNEE IMMOBILIZER/SHOULDER IMMOBILIZER",
+     "pattern": "\\bimmobili[sz]er\\b"
+    },
+    {
+     "no": 47,
+     "name": "LUMBO SACRAL BELT",
+     "pattern": "\\b(lumbo|l\\.?s\\.?) ?(sacral )?belt\\b"
+    },
+    {
+     "no": 48,
+     "name": "NIMBUS BED OR WATER OR AIR BED CHARGES",
+     "pattern": "\\b(nimbus|water|air|alpha) ?(bed|mattress)\\b"
+    },
+    {
+     "no": 49,
+     "name": "AMBULANCE COLLAR",
+     "pattern": "\\bambulance collar\\b"
+    },
+    {
+     "no": 50,
+     "name": "AMBULANCE EQUIPMENT",
+     "pattern": "\\bambulance equipment\\b"
+    },
+    {
+     "no": 51,
+     "name": "ABDOMINAL BINDER",
+     "pattern": "\\babdominal (binder|belt)"
+    },
+    {
+     "no": 52,
+     "name": "PRIVATE NURSES CHARGES- SPECIAL NURSING CHARGES",
+     "pattern": "\\b(private|special) nurs"
+    },
+    {
+     "no": 53,
+     "name": "SUGAR FREE Tablets",
+     "pattern": "\\bsugar ?free\\b"
+    },
+    {
+     "no": 54,
+     "name": "CREAMS POWDERS LOTIONS (Toiletries are not payable, only prescribed medical pharmaceuticals payable)",
+     "pattern": "\\b(toiletr|talc|body lotion|moisturi[sz]er|soap|shampoo|baby (oil|powder|lotion))"
+    },
+    {
+     "no": 55,
+     "name": "ECG ELECTRODES",
+     "pattern": "\\b(ecg )?electrodes?\\b"
+    },
+    {
+     "no": 56,
+     "name": "GLOVES",
+     "pattern": "\\bgloves?\\b"
+    },
+    {
+     "no": 57,
+     "name": "NEBULISATION KIT",
+     "pattern": "\\bnebuli[sz]ation (kit|mask)"
+    },
+    {
+     "no": 58,
+     "name": "ANY KIT WITH NO DETAILS MENTIONED [DELIVERY KIT, ORTHOKIT, RECOVERY KIT, ETC]",
+     "pattern": "\\b(delivery|ortho|recovery|surgical|ot|procedure|patient|general|welcome|hygiene|caesar\\w*|lscs|icu|cath|angio\\w*|dialysis|ppe|safety) ?kit\\b|^\\W*kit\\b"
+    },
+    {
+     "no": 59,
+     "name": "KIDNEY TRAY",
+     "pattern": "\\bkidney tray\\b"
+    },
+    {
+     "no": 60,
+     "name": "MASK",
+     "pattern": "\\b(surgical |n-?95 |3 ?ply )mask\\b|^\\W*masks?\\b"
+    },
+    {
+     "no": 61,
+     "name": "OUNCE GLASS",
+     "pattern": "\\bounce glass\\b"
+    },
+    {
+     "no": 62,
+     "name": "OXYGEN MASK",
+     "pattern": "\\b(oxygen|o2|nrbm|venturi) mask\\b"
+    },
+    {
+     "no": 63,
+     "name": "PELVIC TRACTION BELT",
+     "pattern": "\\b(pelvic )?traction belt\\b"
+    },
+    {
+     "no": 64,
+     "name": "PAN CAN",
+     "pattern": "\\bpan can\\b"
+    },
+    {
+     "no": 65,
+     "name": "TROLLY COVER",
+     "pattern": "\\btroll(y|ey) cover\\b"
+    },
+    {
+     "no": 66,
+     "name": "UROMETER, URINE JUG",
+     "pattern": "\\buro ?meter\\b|\\burine jug\\b"
+    },
+    {
+     "no": 67,
+     "name": "AMBULANCE",
+     "pattern": "\\bambulance\\b(?! (collar|equipment))"
+    },
+    {
+     "no": 68,
+     "name": "VASOFIX SAFETY",
+     "pattern": "\\bvasofix\\b"
+    }
+   ]
+  },
+  {
+   "id": "II",
+   "title": "Items to be subsumed into room charges",
+   "items": [
+    {
+     "no": 1,
+     "name": "BABY CHARGES (UNLESS SPECIFIED/INDICATED)",
+     "pattern": "\\bbaby charges?\\b"
+    },
+    {
+     "no": 2,
+     "name": "HAND WASH",
+     "pattern": "\\bhand ?(wash|rub|saniti[sz]er)\\b"
+    },
+    {
+     "no": 3,
+     "name": "SHOE COVER",
+     "pattern": "\\bshoe covers?\\b"
+    },
+    {
+     "no": 4,
+     "name": "CAPS",
+     "pattern": "\\b(surgeon|surgical|head|ot|bouffant|disposable) caps?\\b|^\\W*caps?\\W*$"
+    },
+    {
+     "no": 5,
+     "name": "CRADLE CHARGES",
+     "pattern": "\\bcradle\\b"
+    },
+    {
+     "no": 6,
+     "name": "COMB",
+     "pattern": "\\bcomb\\b"
+    },
+    {
+     "no": 7,
+     "name": "EAU-DE-COLOGNE / ROOM FRESHNERS",
+     "pattern": "\\b(cologne|room freshe?ner)\\b"
+    },
+    {
+     "no": 8,
+     "name": "FOOT COVER",
+     "pattern": "\\bfoot covers?\\b"
+    },
+    {
+     "no": 9,
+     "name": "GOWN",
+     "pattern": "\\bgowns?\\b"
+    },
+    {
+     "no": 10,
+     "name": "SLIPPERS",
+     "pattern": "\\bslippers?\\b"
+    },
+    {
+     "no": 11,
+     "name": "TISSUE PAPER",
+     "pattern": "\\btissue (paper|roll|box)|\\btissues\\b"
+    },
+    {
+     "no": 12,
+     "name": "TOOTH PASTE",
+     "pattern": "\\btooth ?paste\\b"
+    },
+    {
+     "no": 13,
+     "name": "TOOTH BRUSH",
+     "pattern": "\\btooth ?brush\\b"
+    },
+    {
+     "no": 14,
+     "name": "BED PAN",
+     "pattern": "\\bbed ?pan\\b"
+    },
+    {
+     "no": 15,
+     "name": "FACE MASK",
+     "pattern": "\\bface ?masks?\\b"
+    },
+    {
+     "no": 16,
+     "name": "FLEXI MASK",
+     "pattern": "\\bflexi ?mask\\b"
+    },
+    {
+     "no": 17,
+     "name": "HAND HOLDER",
+     "pattern": "\\bhand holder\\b"
+    },
+    {
+     "no": 18,
+     "name": "SPUTUM CUP",
+     "pattern": "\\bsputum (cup|mug|container)"
+    },
+    {
+     "no": 19,
+     "name": "DISINFECTANT LOTIONS",
+     "pattern": "\\bdisinfectant lotion"
+    },
+    {
+     "no": 20,
+     "name": "LUXURY TAX",
+     "pattern": "\\bluxury tax\\b"
+    },
+    {
+     "no": 21,
+     "name": "HVAC",
+     "pattern": "\\bhvac\\b"
+    },
+    {
+     "no": 22,
+     "name": "HOUSE KEEPING CHARGES",
+     "pattern": "\\bhouse ?keeping\\b"
+    },
+    {
+     "no": 23,
+     "name": "AIR CONDITIONER CHARGES",
+     "pattern": "\\b(air ?condition\\w*|a\\.?c\\.?) charges?\\b"
+    },
+    {
+     "no": 24,
+     "name": "IM IV INJECTION CHARGES",
+     "pattern": "\\b(i\\.?m\\.?|i\\.?v\\.?|im ?/ ?iv) (injection|inj\\.?|push) (charge|fee|administration)|\\binjection (charges?|administration)\\b"
+    },
+    {
+     "no": 25,
+     "name": "CLEAN SHEET",
+     "pattern": "\\b(clean|bed|draw) ?sheet\\b|\\blinen\\b"
+    },
+    {
+     "no": 26,
+     "name": "BLANKET/WARMER BLANKET",
+     "pattern": "\\bblanket\\b"
+    },
+    {
+     "no": 27,
+     "name": "ADMISSION KIT",
+     "pattern": "\\badmission kit\\b"
+    },
+    {
+     "no": 28,
+     "name": "DIABETIC CHART CHARGES",
+     "pattern": "\\bdiabetic chart\\b"
+    },
+    {
+     "no": 29,
+     "name": "DOCUMENTATION CHARGES / ADMINISTRATIVE EXPENSES",
+     "pattern": "\\bdocumentation\\b|\\badmin(istrat\\w+)? (charge|fee|expense)"
+    },
+    {
+     "no": 30,
+     "name": "DISCHARGE PROCEDURE CHARGES",
+     "pattern": "\\bdischarge (procedure|process|charge|fee)"
+    },
+    {
+     "no": 31,
+     "name": "DAILY CHART CHARGES",
+     "pattern": "\\bdaily chart\\b"
+    },
+    {
+     "no": 32,
+     "name": "ENTRANCE PASS / VISITORS PASS CHARGES",
+     "pattern": "\\b(entrance|visitor'?s?|gate) pass\\b"
+    },
+    {
+     "no": 33,
+     "name": "EXPENSES RELATED TO PRESCRIPTION ON DISCHARGE",
+     "pattern": "\\bdischarge (prescription|medicine|medication)"
+    },
+    {
+     "no": 34,
+     "name": "FILE OPENING CHARGES",
+     "pattern": "\\bfile (opening|charge)|\\bcase (sheet|file) charge"
+    },
+    {
+     "no": 35,
+     "name": "INCIDENTAL EXPENSES / MISC. CHARGES (NOT EXPLAINED)",
+     "pattern": "\\b(incidental|misc\\w*|sundry|other charges?|others)\\b"
+    },
+    {
+     "no": 36,
+     "name": "PATIENT IDENTIFICATION BAND / NAME TAG",
+     "pattern": "\\b(id(entification)?|wrist|name) ?(band|tag)\\b"
+    },
+    {
+     "no": 37,
+     "name": "PULSEOXYMETER CHARGES",
+     "pattern": "\\bpulse ?ox[iy]met"
+    }
+   ]
+  },
+  {
+   "id": "III",
+   "title": "Items to be subsumed into procedure charges",
+   "items": [
+    {
+     "no": 1,
+     "name": "HAIR REMOVAL CREAM",
+     "pattern": "\\bhair remov"
+    },
+    {
+     "no": 2,
+     "name": "DISPOSABLES RAZORS CHARGES (for site preparations)",
+     "pattern": "\\brazors?\\b|\\bsite prep"
+    },
+    {
+     "no": 3,
+     "name": "EYE PAD",
+     "pattern": "\\beye pads?\\b"
+    },
+    {
+     "no": 4,
+     "name": "EYE SHEILD",
+     "pattern": "\\beye sh(ei|ie)ld\\b"
+    },
+    {
+     "no": 5,
+     "name": "CAMERA COVER",
+     "pattern": "\\bcamera (cover|sleeve|drape)"
+    },
+    {
+     "no": 6,
+     "name": "DVD, CD CHARGES",
+     "pattern": "\\b(dvd|cd) (charge|recording|copy)|\\b(dvd|cd)s?$"
+    },
+    {
+     "no": 7,
+     "name": "GAUSE SOFT",
+     "pattern": "\\b(gau[sz]e|gamjee) soft\\b"
+    },
+    {
+     "no": 8,
+     "name": "GAUZE",
+     "pattern": "\\bgau[sz]e\\b"
+    },
+    {
+     "no": 9,
+     "name": "WARD AND THEATRE BOOKING CHARGES",
+     "pattern": "\\b(ward|theatre|ot) booking\\b"
+    },
+    {
+     "no": 10,
+     "name": "ARTHROSCOPY AND ENDOSCOPY INSTRUMENTS",
+     "pattern": "\\b(arthroscop\\w+|endoscop\\w+|laparoscop\\w+) (instrument|equipment)"
+    },
+    {
+     "no": 11,
+     "name": "MICROSCOPE COVER",
+     "pattern": "\\bmicroscope (cover|drape)"
+    },
+    {
+     "no": 12,
+     "name": "SURGICAL BLADES, HARMONICSCALPEL,SHAVER",
+     "pattern": "\\b(surgical|bp) blades?\\b|\\bharmonic\\b|\\bshaver\\b|\\bscalpel\\b"
+    },
+    {
+     "no": 13,
+     "name": "SURGICAL DRILL",
+     "pattern": "\\b(surgical )?drill (bit|charge)|\\bsurgical drill\\b"
+    },
+    {
+     "no": 14,
+     "name": "EYE KIT",
+     "pattern": "\\beye kit\\b"
+    },
+    {
+     "no": 15,
+     "name": "EYE DRAPE",
+     "pattern": "\\beye drape\\b"
+    },
+    {
+     "no": 16,
+     "name": "X-RAY FILM",
+     "pattern": "\\bx-?ray films?\\b"
+    },
+    {
+     "no": 17,
+     "name": "BOYLES APPARATUS CHARGES",
+     "pattern": "\\bboyle'?s?\\b"
+    },
+    {
+     "no": 18,
+     "name": "COTTON",
+     "pattern": "\\bcotton\\b(?! bandage)"
+    },
+    {
+     "no": 19,
+     "name": "COTTON BANDAGE",
+     "pattern": "\\bcotton bandage\\b|\\broller bandage\\b"
+    },
+    {
+     "no": 20,
+     "name": "SURGICAL TAPE",
+     "pattern": "\\b(surgical|micropore|adhesive) tape\\b|\\bmicropore\\b"
+    },
+    {
+     "no": 21,
+     "name": "APRON",
+     "pattern": "\\baprons?\\b"
+    },
+    {
+     "no": 22,
+     "name": "TORNIQUET",
+     "pattern": "\\btou?rniquet\\b"
+    },
+    {
+     "no": 23,
+     "name": "ORTHOBUNDLE, GYNAEC BUNDLE",
+     "pattern": "\\b(ortho|gyna?ec?) ?bundle\\b"
+    }
+   ]
+  },
+  {
+   "id": "IV",
+   "title": "Items to be subsumed into costs of treatment",
+   "items": [
+    {
+     "no": 1,
+     "name": "ADMISSION/REGISTRATION CHARGES",
+     "pattern": "\\b(admission|registration) (charge|fee)s?\\b|^\\W*(admission|registration)\\W*$"
+    },
+    {
+     "no": 2,
+     "name": "HOSPITALISATION FOR EVALUATION/ DIAGNOSTIC PURPOSE",
+     "pattern": "(?!)"
+    },
+    {
+     "no": 3,
+     "name": "URINE CONTAINER",
+     "pattern": "\\b(urine|sample|stool) container\\b"
+    },
+    {
+     "no": 4,
+     "name": "BLOOD RESERVATION CHARGES AND ANTE NATAL BOOKING CHARGES",
+     "pattern": "\\bblood reservation\\b|\\bante ?natal booking\\b"
+    },
+    {
+     "no": 5,
+     "name": "BIPAP MACHINE",
+     "pattern": "\\bbi-?pap\\b"
+    },
+    {
+     "no": 6,
+     "name": "CPAP/ CAPD EQUIPMENTS",
+     "pattern": "\\b(cpap|capd)\\b"
+    },
+    {
+     "no": 7,
+     "name": "INFUSION PUMP– COST",
+     "pattern": "\\b(infusion|syringe) pump\\b"
+    },
+    {
+     "no": 8,
+     "name": "HYDROGEN PEROXIDE\\SPIRIT\\ DISINFECTANTS ETC",
+     "pattern": "\\b(hydrogen peroxide|spirit|disinfectant|betadine|savlon|dettol)\\b"
+    },
+    {
+     "no": 9,
+     "name": "NUTRITION PLANNING CHARGES - DIETICIAN CHARGES- DIET CHARGES",
+     "pattern": "\\b(diet(ic|it)ian|nutrition(ist)?|diet) (charge|fee|counsel|consult|planning)|\\bdiet charges?\\b"
+    },
+    {
+     "no": 10,
+     "name": "HIV KIT",
+     "pattern": "\\b(hiv|universal precaution) kit\\b"
+    },
+    {
+     "no": 11,
+     "name": "ANTISEPTIC MOUTHWASH",
+     "pattern": "\\bmouth ?wash\\b"
+    },
+    {
+     "no": 12,
+     "name": "LOZENGES",
+     "pattern": "\\blozenges?\\b"
+    },
+    {
+     "no": 13,
+     "name": "MOUTH PAINT",
+     "pattern": "\\bmouth paint\\b"
+    },
+    {
+     "no": 14,
+     "name": "VACCINATION CHARGES",
+     "pattern": "\\bvaccin"
+    },
+    {
+     "no": 15,
+     "name": "ALCOHOL SWABES",
+     "pattern": "\\b(alcohol|spirit) swabs?\\b"
+    },
+    {
+     "no": 16,
+     "name": "SCRUB SOLUTION/STERILLIUM",
+     "pattern": "\\bscrub solution\\b|\\bsterill?ium\\b"
+    },
+    {
+     "no": 17,
+     "name": "Glucometer & Strips",
+     "pattern": "\\bglucometer\\b|\\b(gluco|sugar|grbs) strips?\\b"
+    },
+    {
+     "no": 18,
+     "name": "URINE BAG",
+     "pattern": "\\b(urine|uro) ?bags?\\b"
+    }
+   ]
+  }
+ ]
+}
