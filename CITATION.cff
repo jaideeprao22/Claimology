@@ -8,6 +8,9 @@ authors:
     orcid: "https://orcid.org/0009-0003-7421-8280"
     affiliation: "Clinoble Innovations Private Limited"
 license: MIT
+doi: "10.5281/zenodo.24946359"
+version: "1.0.0"
+date-released: "2026-12-07"
 repository-code: "https://github.com/jaideeprao22/Claimology"
 url: "https://claimology.jaideeprao.com"
 keywords:
