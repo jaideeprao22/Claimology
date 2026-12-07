@@ -127,6 +127,42 @@
       <label class="check"><input type="checkbox" id="bDelay"><span>Discharge was held up for more than three hours waiting for the insurer's approval</span></label>
       <label class="check"><input type="checkbox" id="bForced"><span>I was told to buy medicines or implants only from the hospital's pharmacy</span></label>
     </section>
+    <section class="box">
+      <h2>Estimate given at admission</h2>
+      <div class="howto">
+        <h3>How to use</h3>
+        Type the estimate the hospital gave at admission or before the procedure. Fill the total, or the heads it was split into, or both. Leave the rest blank.
+        <div style="margin-top:7px"><span class="tip">TIP</span>Take a photo of the written estimate at admission. A verbal estimate is hard to hold a hospital to.</div>
+      </div>
+      <div class="row3" id="estFields"></div>
+      <div id="estOut"></div>
+    </section>
+    <section class="box">
+      <h2>Government scheme</h2>
+      <div class="howto">
+        <h3>How to use</h3>
+        Answer the questions to see which schemes may cover you. If you were treated under a scheme and still paid the hospital, enter what you paid.
+        <div style="margin-top:7px"><span class="tip">TIP</span>Keep every receipt, and the UPI or card record, for money paid during a scheme admission.</div>
+      </div>
+      <h3>Which schemes may cover me</h3>
+      <label class="check"><input type="checkbox" id="cAge70"><span>The patient is 70 or older</span></label>
+      <label class="check"><input type="checkbox" id="cCghs"><span>The patient is a central government employee, pensioner or their dependant (CGHS)</span></label>
+      <label class="check"><input type="checkbox" id="cEsi"><span>The patient is an employee insured under ESIC</span></label>
+      <label class="check"><input type="checkbox" id="cState"><span>Our State runs its own health scheme</span></label>
+      <label class="check"><input type="checkbox" id="cPrivate"><span>We have a private or employer health policy</span></label>
+      <div style="margin-top:10px;max-width:420px"><label for="cListed">Is the family listed for Ayushman Bharat PM-JAY?</label>
+        <select id="cListed"><option value="unknown">I do not know</option><option value="yes">Yes</option><option value="no">No, checked</option></select></div>
+      <div id="covOut"></div>
+      <h3>Treated under a scheme and still charged?</h3>
+      <div class="row3">
+        <div><label for="sScheme">Scheme used</label><select id="sScheme"><option value="none">No scheme</option><option value="pmjay">Ayushman Bharat PM-JAY</option><option value="vayvandana">Ayushman Vay Vandana (70 or older)</option><option value="state">A State scheme</option><option value="cghs">CGHS</option></select></div>
+        <div><label for="sPaid">Amount the hospital took from you (Rs)</label><input type="number" id="sPaid" min="0"></div>
+        <div><label for="sFor">Paid for (medicines, tests, admission…)</label><input id="sFor"></div>
+      </div>
+      <label class="check"><input type="checkbox" id="sReceipt"><span>I have a receipt for this payment</span></label>
+      <label class="check"><input type="checkbox" id="sRefused"><span>The hospital refused admission or treatment under the scheme</span></label>
+      <div id="schOut"></div>
+    </section>
     <section class="box" id="billLinesBox" style="display:none">
       <h2>Lines read from the bill</h2>
       <p class="note">Correct any line that was read wrongly. The findings update as you edit.</p>
@@ -150,10 +186,22 @@
       <div id="dedOut"></div>
     </section>
     <section class="box">
+      <h2>Before you pay</h2>
+      <div class="howto">
+        <h3>How to use</h3>
+        Run this list at the billing counter on the day of discharge, before you pay the final amount. Tick each item as you check it.
+        <div style="margin-top:7px"><span class="tip">TIP</span>If you must pay before a question is settled, write "paid under protest" on your copy of the receipt and keep it.</div>
+      </div>
+      <div id="checklist"></div>
+      <p class="note" id="checkCount"></p>
+    </section>
+    <section class="box">
       <h2>Bill pack</h2>
-      <p class="note warn">One Word file: the audit, a letter to the hospital, a letter to the insurer if you entered deductions, and where to take it next. Read every line and delete what the records do not support before you send it.</p>
+      <p class="note warn">One Word file: the audit, the before-you-pay list, a letter to the hospital, a letter to the insurer if you entered deductions, a scheme grievance if you were charged under a scheme, a complaint to the health authority, a draft consumer complaint, and where to take it next. Read every line and delete what the records do not support before you send it.</p>
       <div class="row" id="bFields"></div>
-      <button class="primary" id="billDl" type="button">Download Word file</button>
+      <div class="btns"><button class="primary" id="billDl" type="button">Download Word file</button>
+        <button class="ghost" id="waShare" type="button">Share on WhatsApp</button><button class="ghost" id="copyShare" type="button">Copy summary</button></div>
+      <p class="note" id="shareNote"></p>
     </section>
   </div>
 
@@ -453,8 +501,23 @@ async function downloadPack() {
 /* ---------------- Bill check ---------------- */
 let ITEMS, BROWS = [], DEDS = [{ reason: "", amount: "" }], LAST = null, LASTD = null;
 const SEV = { refund: "Ask for a refund", ask: "Question the hospital", insurer: "Insurer may not pay", format: "Bill format", info: "Note" };
-const BF = { holder: "Your name", address: "Your address", patient: "Patient's name", hospital: "Hospital", ip_no: "IP number", bill_no: "Bill number", bill_date: "Bill date", insurer: "Insurer", policy_no: "Policy number", claim_no: "Claim number" };
+const BF = { holder: "Your name", address: "Your address", phone: "Your phone or email", patient: "Patient's name", hospital: "Hospital", hospital_address: "Hospital's address", district: "District", ip_no: "IP number", bill_no: "Bill number", bill_date: "Bill date", paid_amount: "Amount you paid the hospital (Rs)", letter_date: "Date you wrote to the hospital", card_no: "Scheme card number (optional)", insurer: "Insurer", policy_no: "Policy number", claim_no: "Claim number" };
+const CHECK = [
+  ["Ask for the detailed, itemised bill", "Every line with quantity, rate and amount, and the pharmacy bill with batch number and MRP."],
+  ["Check the patient's name, IP number and dates", "On every page. Admission and discharge dates decide how many bed days can be billed."],
+  ["Count bed days, ICU days and doctor visits", "Compare with the stay and with the doctor's notes."],
+  ["Return unused medicines and consumables", "Get a credit note, and check the credit appears on the final bill."],
+  ["Collect implant stickers and invoices", "For a stent, joint, lens or other implant. The sticker shows what was used."],
+  ["Check the advance and every deposit is subtracted", "Match the receipts you hold with the amounts shown as paid."],
+  ["Cashless or scheme: pay only your share", "Ask for the approval letter that shows what the insurer or scheme is paying and what is left for you."],
+  ["Compare with the estimate", "Ask for a written reason for any head above the estimate you were given."],
+  ["Get a receipt for every payment", "Keep UPI or card records too."],
+  ["Collect the discharge summary and reports", "You will need them for any claim, second opinion or complaint."],
+];
+let CHECKED = new Set();
+try { CHECKED = new Set(JSON.parse(localStorage.getItem("claimology-check") || "[]")); } catch (e) {}
 const SHARED = ["holder", "address", "patient", "hospital", "ip_no", "insurer", "policy_no", "claim_no"];
+let SCH = [];
 const val = id => $(id).value.trim(), num = id => parseFloat($(id).value) || 0;
 const loadScript = src => new Promise((ok, no) => { const e = document.createElement("script"); e.src = src; e.onload = ok; e.onerror = () => no(new Error("Could not load " + src)); document.head.appendChild(e); });
 
@@ -467,6 +530,13 @@ function syncFields() {
 function initBill() {
   $("bFields").innerHTML = Object.keys(BF).map(k => `<div><label for="b_${k}">${esc(BF[k])}</label><input id="b_${k}"></div>`).join("");
   paintDeds();
+  $("estFields").innerHTML = `<div><label for="e_total">Total estimate (Rs)</label><input type="number" id="e_total" min="0"></div>` + Bill.EST_HEADS.map(([id, name]) => `<div><label for="e_${id}">${esc(name)} (Rs)</label><input type="number" id="e_${id}" min="0"></div>`).join("");
+  $("estFields").addEventListener("change", runAudit);
+  ["cAge70", "cCghs", "cEsi", "cState", "cPrivate", "cListed"].forEach(id => $(id).addEventListener("change", runCoverage));
+  ["sScheme", "sPaid", "sFor", "sReceipt", "sRefused"].forEach(id => $(id).addEventListener("change", runScheme));
+  runCoverage(); paintChecklist();
+  $("checklist").addEventListener("change", e => { const i = e.target.dataset.c; if (i == null) return; e.target.checked ? CHECKED.add(+i) : CHECKED.delete(+i); try { localStorage.setItem("claimology-check", JSON.stringify([...CHECKED])); } catch (err) {} paintChecklist(); });
+  $("waShare").onclick = () => share("wa"); $("copyShare").onclick = () => share("copy");
   $("billRead").onclick = () => readBill($("billText").value);
   $("billSample").onclick = () => fetch("samples/sample-bill.txt").then(r => r.text()).then(t => { $("billText").value = t; $("bRoomLimit").value = 5000; readBill(t); });
   $("billFileBtn").onclick = () => $("billFile").click();
@@ -513,16 +583,53 @@ function ruleBlock(ids) {
 }
 function runAudit() {
   if (!BROWS.length) { $("billOut").innerHTML = ""; LAST = null; return; }
-  const a = LAST = Bill.audit(BROWS, { admit: val("bAdmit"), discharge: val("bDischarge"), billTotal: num("bTotal"), roomLimit: num("bRoomLimit"), dischargeDelay: $("bDelay").checked, pharmacyForced: $("bForced").checked }, ITEMS);
+  const a = LAST = Bill.audit(BROWS, { admit: val("bAdmit"), discharge: val("bDischarge"), billTotal: num("bTotal"), roomLimit: num("bRoomLimit"), dischargeDelay: $("bDelay").checked, pharmacyForced: $("bForced").checked, estimate: estimate() }, ITEMS);
+  paintEstimate(a.estimate);
   const tiles = [[Bill.inr(a.sum + a.taxSum), "total of the lines read"], [Bill.inr(a.refund), "to ask back as a refund"], [Bill.inr(a.ask), "to question with the hospital"], [Bill.inr(a.insurer), "the insurer may not pay"]];
   const cats = Object.entries(a.cats).sort((x, y) => y[1] - x[1]);
   let h = `<div class="tiles">${tiles.map(([b, s]) => `<div class="tile"><b style="font-size:1.15rem">${b}</b><span>${s}</span></div>`).join("")}</div>
     <section class="box" style="margin-top:14px"><h2>Findings</h2>
     <p class="note">Each finding is a question to put to the hospital or the insurer, with the rule behind it. Rupee figures are what the finding puts at stake.</p>`;
+  h += `<div class="btns" style="margin-bottom:6px"><button class="ghost" type="button" data-share="wa">Share on WhatsApp</button><button class="ghost" type="button" data-share="copy">Copy summary</button></div>`;
   h += a.findings.length ? a.findings.map(f => `<div class="find ${f.sev}">${f.amount ? `<span class="amt">${Bill.inr(f.amount)}</span>` : ""}<span class="pill ${f.sev}">${SEV[f.sev]}</span><b class="t">${esc(f.title)}</b>${esc(f.detail)}${ruleBlock(f.rules)}</div>`).join("")
     : `<p>No finding on these lines.</p>`;
   h += `</section><section class="box"><h2>Where the money went</h2><div class="scroll"><table><tr><th>Type</th><th>Amount</th><th>Share</th></tr>${cats.map(([k, v]) => `<tr><td>${esc(Bill.CAT_NAME[k])}</td><td>${Bill.inr(v)}</td><td>${a.sum ? Math.round(100 * v / a.sum) : 0}%</td></tr>`).join("")}</table></div></section>`;
   $("billOut").innerHTML = h;
+  $("billOut").querySelectorAll("[data-share]").forEach(b => b.onclick = () => share(b.dataset.share));
+}
+function estimate() {
+  const heads = {}; Bill.EST_HEADS.forEach(([id]) => { const v = num("e_" + id); if (v) heads[id] = v; });
+  const total = num("e_total"); return total || Object.keys(heads).length ? { total, heads } : null;
+}
+function paintEstimate(e) {
+  if (!e) { $("estOut").innerHTML = BROWS.length || !estimate() ? "" : `<p class="note">Check the bill above to compare it with the estimate.</p>`; return; }
+  const cls = d => d > 1 ? "lost" : "won";
+  $("estOut").innerHTML = `<div class="scroll" style="margin-top:10px"><table><tr><th>Head</th><th>Estimate</th><th>Billed</th><th>Difference</th></tr>` +
+    e.rows.map(r => `<tr><td>${esc(r.name)}</td><td>${Bill.inr(r.est)}</td><td>${Bill.inr(r.billed)}</td><td class="${cls(r.diff)}">${r.diff > 0 ? "+" : ""}${Bill.inr(r.diff)} (${r.pct > 0 ? "+" : ""}${r.pct}%)</td></tr>`).join("") +
+    `<tr><td><b>Total</b></td><td><b>${Bill.inr(e.totalEst)}</b></td><td><b>${Bill.inr(e.totalBilled)}</b></td><td class="${cls(e.over)}"><b>${e.over > 0 ? "+" : ""}${Bill.inr(e.over)} (${e.pct > 0 ? "+" : ""}${e.pct}%)</b></td></tr></table></div>
+    <p class="note">The bill is matched to heads by the type shown against each line. Correct a line's type in the table above if it sits under the wrong head.</p>`;
+}
+function runCoverage() {
+  const g = Bill.coverageGuide({ age70: $("cAge70").checked, listed: $("cListed").value, cghs: $("cCghs").checked, esi: $("cEsi").checked, state: $("cState").checked, privatePolicy: $("cPrivate").checked });
+  $("covOut").innerHTML = g.map(x => `<div class="find info"><b class="t">${esc(x.title)}</b>${esc(x.detail)}${x.link ? ` <a href="${esc(x.link)}" target="_blank" rel="noopener">Open</a>` : ""}${ruleBlock(x.rules)}</div>`).join("") +
+    `<p class="note">This is a guide. The official portal decides whether you are covered.</p>`;
+}
+function runScheme() {
+  SCH = Bill.schemeAdvice({ scheme: $("sScheme").value, paid: num("sPaid"), paidFor: val("sFor"), receipt: $("sReceipt").checked, refused: $("sRefused").checked });
+  $("schOut").innerHTML = SCH.map(f => `<div class="find ${f.sev}">${f.amount ? `<span class="amt">${Bill.inr(f.amount)}</span>` : ""}<span class="pill ${f.sev}">${SEV[f.sev]}</span><b class="t">${esc(f.title)}</b>${esc(f.detail)}${ruleBlock(f.rules)}</div>`).join("");
+}
+function paintChecklist() {
+  $("checklist").innerHTML = CHECK.map(([t, d], i) => `<label class="check"><input type="checkbox" data-c="${i}"${CHECKED.has(i) ? " checked" : ""}><span><b>${esc(t)}</b><br><span class="note">${esc(d)}</span></span></label>`).join("");
+  $("checkCount").textContent = `${CHECKED.size} of ${CHECK.length} checked.`;
+}
+async function share(how) {
+  if (BROWS.length) runAudit(); runScheme();
+  const url = location.origin + location.pathname + "#bill";
+  const text = LAST ? Bill.shareText(LAST, url, SCH) : SCH.length ? ["Hospital bill check (Claimology)", ...SCH.map(f => `${f.title}${f.amount ? ": " + Bill.inr(f.amount) : ""}`), "", "Check a bill free: " + url].join("\n") : "";
+  if (!text) { $("shareNote").textContent = "Check a bill first, then share the summary."; return; }
+  if (how === "wa") { window.open("https://wa.me/?text=" + encodeURIComponent(text), "_blank", "noopener"); return; }
+  try { await navigator.clipboard.writeText(text); $("shareNote").textContent = "Summary copied. Paste it into any chat."; }
+  catch (e) { $("shareNote").textContent = "Copy did not work in this browser. Use Share on WhatsApp instead."; }
 }
 
 /* files: PDF text first, photo or scanned page through OCR, all in the browser */
@@ -571,8 +678,9 @@ function runDeds() {
 
 async function downloadBillPack() {
   const { Document, Packer, Paragraph, TextRun, AlignmentType, PageBreak, Table, TableRow, TableCell, WidthType } = docx;
-  if (BROWS.length) runAudit(); runDeds();
+  if (BROWS.length) runAudit(); runDeds(); runScheme();
   const a = LAST, d = LASTD, v = {}; Object.keys(BF).forEach(k => { v[k] = val("b_" + k) || "______________"; });
+  const paidAmt = parseFloat(val("b_paid_amount")) || (a ? a.sum + a.taxSum : 0);
   const dmy = s => s ? s.split("-").reverse().join("-") : "______________";
   v.admit = dmy(val("bAdmit")); v.discharge = dmy(val("bDischarge"));
   const run = (text, o = {}) => new TextRun({ text, font: "Arial", size: 22, ...o });
@@ -593,8 +701,13 @@ async function downloadBillPack() {
     report.push(P(`Total of the lines read: ${Bill.inr(a.sum + a.taxSum)}. To ask back as a refund: ${Bill.inr(a.refund)}. To question with the hospital: ${Bill.inr(a.ask)}. The insurer may not pay: ${Bill.inr(a.insurer)}.`, { bold: true }));
     report.push(new Table({ width: { size: 100, type: WidthType.PERCENTAGE }, rows: [new TableRow({ tableHeader: true, children: [cell("Finding", 20, true), cell("Details", 48, true), cell("Amount", 12, true), cell("Basis", 20, true)] }),
       ...F.map(f => new TableRow({ children: [cell(`${SEV[f.sev]}: ${f.title}`, 20), cell(f.detail, 48), cell(f.amount ? Bill.inr(f.amount) : "-", 12), cell(basis(f.rules) || "-", 20)] }))] }));
+    if (a.estimate) report.push(P(""), P("Estimate given at admission", { bold: true }), new Table({ width: { size: 100, type: WidthType.PERCENTAGE }, rows: [new TableRow({ tableHeader: true, children: [cell("Head", 40, true), cell("Estimate", 20, true), cell("Billed", 20, true), cell("Difference", 20, true)] }),
+      ...a.estimate.rows.map(r => new TableRow({ children: [cell(r.name, 40), cell(Bill.inr(r.est), 20), cell(Bill.inr(r.billed), 20), cell(`${Bill.inr(r.diff)} (${r.pct}%)`, 20)] })),
+      new TableRow({ children: [cell("Total", 40, true), cell(Bill.inr(a.estimate.totalEst), 20, true), cell(Bill.inr(a.estimate.totalBilled), 20, true), cell(`${Bill.inr(a.estimate.over)} (${a.estimate.pct}%)`, 20, true)] })] }));
   } else report.push(P("No bill lines were entered."));
+  if (SCH.length) report.push(P(""), P("Government scheme", { bold: true }), ...SCH.map(f => J(`${f.title}${f.amount ? " (" + Bill.inr(f.amount) + ")" : ""}. ${f.detail}`)));
   parts.push(report);
+  parts.push([H("BEFORE YOU PAY"), P("Run this at the billing counter on the day of discharge.", { size: 19 }), ...CHECK.map(([t, x], i) => P(`${CHECKED.has(i) ? "☑" : "☐"}  ${t}. ${x}`, { after: 120 }))]);
 
   // 2. letter to the hospital
   const hosp = F.filter(f => ["refund", "ask", "format"].includes(f.sev));
@@ -624,9 +737,63 @@ async function downloadBillPack() {
     J("Please resolve this grievance within 14 days. If I receive no reply within one month, or the reply is unsatisfactory, I will approach the Insurance Ombudsman under Rule 14 of the Insurance Ombudsman Rules, 2017."),
     ...sign]);
 
+  // 3b. scheme grievance
+  const central = ["pmjay", "vayvandana"].includes($("sScheme").value);
+  if (SCH.length) parts.push([H("GRIEVANCE: MONEY TAKEN FROM A SCHEME BENEFICIARY"),
+    P("To"), P(central ? "The District Grievance Nodal Officer, Ayushman Bharat PM-JAY" : "The Officer in charge of grievances, State Health Agency / scheme office"), P(`District: ${v.district}`),
+    P(`Copy to: The Medical Superintendent, ${v.hospital}`),
+    P(`Subject: ${SCH.map(f => f.title).join("; ")}. ${ref}`, { bold: true }),
+    J(`${v.patient} was treated at ${v.hospital} from ${v.admit} to ${v.discharge} under ${Bill.SCHEMES[$("sScheme").value]}${val("b_card_no") ? ` (card number ${val("b_card_no")})` : ""}.`),
+    ...SCH.map((f, i) => J(`${i + 1}. ${f.title}${f.amount ? ": " + Bill.inr(f.amount) + (val("sFor") ? " for " + val("sFor") : "") : ""}.`)),
+    ...(central ? [J("Under the scheme, treatment at an empanelled hospital is free and cashless, and the cover includes tests and medicines for 3 days before and 15 days after the stay. An empanelled hospital cannot deny treatment to an eligible beneficiary.")] : []),
+    J(`I request a refund of ${Bill.inr(num("sPaid"))} from the hospital and action under the grievance guidelines. Copies of receipts and payment records are enclosed.`),
+    ...(central ? [J("I have also registered / will register this grievance on cgrms.pmjay.gov.in and the toll-free number 14555. Reference number: ______________.")] : []),
+    ...sign]);
+
+  // 3c. complaint to the health authority, and draft consumer complaint
+  const hospF = a ? a.findings.filter(f => ["refund", "ask"].includes(f.sev)) : [];
+  const atStake = hospF.reduce((s, f) => s + f.amount, 0) + (SCH.length ? num("sPaid") : 0);
+  if (hospF.length || SCH.length) {
+    parts.push([H("COMPLAINT AGAINST OVERCHARGING BY A CLINICAL ESTABLISHMENT"),
+      P("To"), P("The District Registering Authority for Clinical Establishments / District Medical and Health Officer"), P(`District: ${v.district}`),
+      P(`Subject: Complaint about the bill of ${v.hospital}, ${v.hospital_address}. ${ref}`, { bold: true }),
+      J(`${v.patient} was treated at ${v.hospital} from ${v.admit} to ${v.discharge}. I paid ${Bill.inr(paidAmt)}. On ${v.letter_date} I wrote to the hospital asking for an itemised bill and correction of the points below. ${"The hospital has not corrected them. (Change this sentence to match what happened.)"}`),
+      ...[...hospF, ...SCH].map((f, i) => J(`${i + 1}. ${f.title}${f.amount ? " (" + Bill.inr(f.amount) + ")" : ""}. ${f.detail}`)),
+      J("A clinical establishment must display its rates and charge within them, and a patient has the right to an itemised bill and to care at prescribed rates where they apply (Clinical Establishments (Central Government) Rules, 2012, rule 9, and the Charter of Patients' Rights, where adopted in this State; or the State's own clinical establishments law)."),
+      J("I request an inquiry, a direction to the hospital to refund the excess, and action under the law."),
+      J("Enclosed: bill, receipts, discharge summary, my letter to the hospital and its reply (if any), and the audit."),
+      ...sign]);
+    parts.push([H(`BEFORE THE DISTRICT CONSUMER DISPUTES REDRESSAL COMMISSION, ${String(v.district).toUpperCase()}`),
+      P("Consumer Complaint No. ______ of 20___", { align: AlignmentType.CENTER }),
+      J(`${v.holder}, ${v.address}. ${v.phone}.  …Complainant`), P("Versus", { align: AlignmentType.CENTER }),
+      J(`${v.hospital}, through its Medical Superintendent / Managing Director, ${v.hospital_address}.  …Opposite Party`),
+      P("COMPLAINT UNDER SECTION 35 OF THE CONSUMER PROTECTION ACT, 2019", { bold: true, align: AlignmentType.CENTER }),
+      J(`1. The complainant is a consumer. ${v.patient} was admitted to the opposite party's hospital from ${v.admit} to ${v.discharge} (IP No. ${v.ip_no}). The complainant paid ${Bill.inr(paidAmt)} for the services (Bill No. ${v.bill_no} dated ${v.bill_date}).`),
+      J("2. The bill shows the following charges that are excess, unexplained or contrary to the rules that apply to the opposite party:"),
+      ...[...hospF, ...SCH].map((f, i) => J(`   (${String.fromCharCode(97 + i)}) ${f.title}${f.amount ? ", " + Bill.inr(f.amount) : ""}. ${f.detail}`)),
+      J(`3. On ${v.letter_date} the complainant wrote to the opposite party asking for an itemised bill and correction. The opposite party did not correct the bill / replied as follows: ______________. (Keep what applies.)`),
+      J("4. Charging for what was not supplied, charging above the displayed or prescribed rate, and refusing an itemised bill amount to deficiency in service under section 2(11) and unfair trade practice under section 2(47) of the Consumer Protection Act, 2019."),
+      J(`5. Cause of action: the cause of action arose on ${v.discharge}, when the bill was raised and paid, and continues as the excess has not been refunded. This complaint is within two years, as section 69 requires.`),
+      J(`6. Jurisdiction: the opposite party carries on business, and the cause of action arose, within the limits of this Commission (section 34). The amount paid as consideration, ${Bill.inr(paidAmt)}, is within this Commission's pecuniary limit of Rs 50 lakh.`),
+      J(`7. Fee: ${paidAmt && paidAmt <= 500000 ? "no fee is payable, as the amount paid is up to Rs 5 lakh" : "the fee prescribed under rule 7 of the Consumer Protection (Consumer Disputes Redressal Commissions) Rules, 2020 is paid"}.`),
+      J("8. Relief sought: that the opposite party be directed to"),
+      J(`   (a) refund ${Bill.inr(atStake)}, or such amount as this Commission finds was charged in excess, with interest from the date of payment;`),
+      J("   (b) pay Rs ______________ as compensation for mental agony and harassment;"),
+      J("   (c) pay Rs ______________ as costs of this complaint;"),
+      J("   (d) give the complainant a complete itemised bill and copies of the medical records."),
+      J("9. The complainant has not filed any other complaint, suit or proceeding on the same facts before any court, commission or forum."),
+      P("List of documents: Annexure A, bill and receipts; Annexure B, discharge summary; Annexure C, letter to the opposite party and its reply; Annexure D, audit of the bill; Annexure E, rule extracts relied on.", { size: 20 }),
+      ...["", "", "Complainant", `${v.holder}`, "Place: ______________", "Date: ______________"].map(x => P(x, { after: 80 })),
+      P("VERIFICATION", { bold: true }),
+      J(`I, ${v.holder}, the complainant, verify that the contents of paragraphs 1 to 9 are true to my knowledge and belief and that nothing material has been concealed. Verified at ______________ on ______________.`),
+      P("Signature: ______________"),
+      P("Note: file this online at e-jagriti.gov.in with the documents. The Commission's own format (index, memo of parties, synopsis and affidavit) must be added; e-jagriti lists them.", { size: 19 })]);
+  }
+
   // 4. next steps
   parts.push([H("WHERE TO TAKE IT NEXT"),
-    P("The hospital", { bold: true }),
+    ...(SCH.length ? [] : [P("The hospital", { bold: true })]),
+    ...(SCH.length ? [P("The scheme", { bold: true }), ...["Register the grievance on cgrms.pmjay.gov.in or call 14555 (for PM-JAY and States that run their scheme with it), and note the reference number.", "Send the scheme grievance letter to the District Grievance Nodal Officer or the State Health Agency, with the receipts."].map((x, i) => J(`${i + 1}. ${x}`)), P("The hospital", { bold: true })] : []),
     ...["Give the letter to the Medical Superintendent or billing head and keep a signed copy or the email as proof of the date.",
         "If there is no written reply, complain to the authority that registers clinical establishments in your State or district (the District Registering Authority, or the District Medical and Health Officer).",
         "For a coronary stent or knee implant billed above its ceiling price, write to the National Pharmaceutical Pricing Authority (nppa.gov.in) with the bill and the implant sticker.",
