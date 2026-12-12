@@ -85,7 +85,8 @@ CODES = {"003": "Apollo Munich Health Insurance", "005": "Bajaj Allianz General 
          "023": "IFFCO Tokio General Insurance", "031": "Max Bupa Health Insurance", "038": "Royal Sundaram General Insurance",
          "044": "Star Health & Allied Insurance", "048": "National Insurance", "049": "New India Assurance",
          "050": "Oriental Insurance", "051": "United India Insurance", "052": "Universal Sompo General Insurance",
-         "053": "Cigna TTK Health Insurance"}  # insurer codes in complaint numbers, each matched to awards that name the insurer
+         "053": "Cigna TTK Health Insurance", "035": "Reliance General Insurance", "037": "Religare Health Insurance",
+         "040": "SBI General Insurance", "047": "Tata AIG General Insurance"}  # insurer codes in complaint numbers, each matched to awards that name the insurer
 
 def insurer_from_case(case):
     m = re.search(r"-G-(\d{2,3})-", case) or re.match(r"(\d{3})-1\d{3}-", case)
