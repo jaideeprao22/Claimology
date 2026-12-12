@@ -15,7 +15,7 @@ When an Indian health insurer rejects a claim, Claimology gives the policyholder
 | **Rejection-letter reader** | Paste the insurer's letter; the ground and the condition are found in the browser. Nothing is uploaded. |
 | **Evidence cards** | 11 rejection grounds across 20 condition groups: clinical points, rules in force, records to attach, when the card will not help, and how past disputes ended. |
 | **Appeal pack** | One Word file: grievance letter, Ombudsman complaint, treating doctor's certificate and records checklist. |
-| **Awards explorer** | 4,543 Insurance Ombudsman health awards, searchable by ground, condition, insurer, year and outcome. |
+| **Awards explorer** | 5,186 Insurance Ombudsman health awards (2004 to 2017), searchable by ground, condition, insurer, year and outcome. |
 | **Bill check** | Paste a hospital bill, or open the PDF or a photo; it is read in the browser. Each line is tested: arithmetic, repeated lines, bed days against the stay, items policies treat as part of the room or procedure charge, coronary stent ceiling prices, GST, lump sums. The insurer's deductions are checked against the rules, with late-payment interest. One Word file: audit, letter to the hospital, letter to the insurer, next steps. |
 | **Rulebook** | 54 rules in force on claims and hospital bills, each with its source and, where the official text was read, the exact words. |
 
@@ -42,7 +42,7 @@ The bill check (`bill.js`) works on rules and patterns and can misread a line. A
 
 ## Limits of the awards data
 
-The awards date from 2004 to 2014 and pre-date the 2024 regulations. Ground, outcome and summary labels were machine-written in the source dataset, and condition tags are keyword matches. Treat win rates as indicative.
+The awards date from 2004 to 2017 and pre-date the 2024 regulations. For the 4,543 awards of 2004 to 2014, ground, outcome and summary labels were machine-written in the source dataset. The 643 awards of April 2015 to 2017 were read from the Council for Insurance Ombudsmen's published award compilations with `scripts/extract_cio.py`: ground and outcome are keyword tags (on hand-checked samples, outcome was right in about 19 of 20 awards and ground in about 17 of 20), and the summary is built from those tags. Complainant names, addresses and award text are not kept. Condition tags are keyword matches. Treat win rates as indicative.
 
 ## Credit
 
