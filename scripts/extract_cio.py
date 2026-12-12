@@ -17,7 +17,7 @@ CENTRES = {"AHD": "Ahmedabad", "BNG": "Bengaluru", "BHP": "Bhopal", "BHU": "Bhub
            "PUN": "Pune", "PUNE": "Pune"}
 INSURERS = [  # (pattern, canonical name as used in the existing data)
     (r"new\s*india", "New India Assurance"), (r"united\s*india", "United India Insurance"),
-    (r"national\s*ins", "National Insurance"), (r"oriental", "Oriental Insurance"),
+    (r"national\s*(?:india\s*)?ins", "National Insurance"), (r"oriental", "Oriental Insurance"),
     (r"star\s*health", "Star Health & Allied Insurance"), (r"icici", "ICICI Lombard General Insurance"),
     (r"bajaj", "Bajaj Allianz General Insurance"), (r"hdfc", "HDFC ERGO General Insurance"),
     (r"apollo\s*munich", "Apollo Munich Health Insurance"), (r"max\s*bupa", "Max Bupa Health Insurance"),
@@ -80,6 +80,17 @@ def classify(text):
     else: outcome = "other"
     return ground, outcome
 
+CODES = {"003": "Apollo Munich Health Insurance", "005": "Bajaj Allianz General Insurance", "012": "Cholamandalam MS General Insurance",
+         "016": "Future Generali India Insurance", "018": "HDFC ERGO General Insurance", "020": "ICICI Lombard General Insurance",
+         "023": "IFFCO Tokio General Insurance", "031": "Max Bupa Health Insurance", "038": "Royal Sundaram General Insurance",
+         "044": "Star Health & Allied Insurance", "048": "National Insurance", "049": "New India Assurance",
+         "050": "Oriental Insurance", "051": "United India Insurance", "052": "Universal Sompo General Insurance",
+         "053": "Cigna TTK Health Insurance"}  # insurer codes in complaint numbers, each matched to awards that name the insurer
+
+def insurer_from_case(case):
+    m = re.search(r"-G-(\d{2,3})-", case) or re.match(r"(\d{3})-1\d{3}-", case)
+    return CODES.get(m.group(1).zfill(3)) if m else None  # preferred: the text often also names an earlier insurer
+
 def insurer(text):
     for m in RESP.finditer(text[:1500]):
         for p, name in INSURERS:
@@ -118,9 +129,10 @@ def extract(path, default_year):
         code = CODE.search(case) or CODE.search(block[:600])
         g, o = classify(block)
         y = max(year_of(block, case) or default_year, 2015)  # every source file starts in April 2015 or later
-        conds = [cid for cid, p in CONDS if p.search(block)]
+        facts = block[:max(600, int(len(block) * 0.5))]  # the facts part, before the reasoning and the policy wording
+        conds = [cid for cid, p in CONDS if p.search(facts)]
         summary = f"Claim rejected or cut on {LABEL[g]}; {VERDICT[o]}."
-        rows.append([None, y, CENTRES.get(code.group(1).upper(), "") if code else "", insurer(block), g, o, summary, conds, case])
+        rows.append([None, y, CENTRES.get(code.group(1).upper(), "") if code else "", insurer_from_case(case) or insurer(block), g, o, summary, conds, case])
     return rows
 
 if __name__ == "__main__":
