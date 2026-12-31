@@ -15,6 +15,7 @@ def insurer(s):
     if s == "Royal Sundaram Alliance": s += " Insurance"
     return s or "Unknown"
 
+NOTE = "5,186 Insurance Ombudsman health awards. 4,543 date from 2004 to 2014 and come from the open Bima Nyay dataset (MIT License, copyright Anish Kumar), where ground, outcome and summary were machine-written. 643 date from April 2015 to 2017 and were read from the award compilations published by the Council for Insurance Ombudsmen (cioins.co.in); their ground and outcome are keyword tags, checked by hand on samples, and their summary is a sentence built from those tags. Complainant names are left out. Condition tags are keyword matches."
 awards = {}
 for l in open(src / "data/processed/gic-awards.jsonl"):
     a = json.loads(l); awards[a["id"]] = a
@@ -27,7 +28,9 @@ for l in open(src / "data/processed/gic-labels.jsonl"):
     conds = [cid for cid, p in pats if p.search(text)]
     rows.append([x["id"], a.get("year"), (a.get("centre") or "").title(), insurer(x.get("insurer")),
                  x["reason"], x["outcome"], x.get("facts") or "", conds, a.get("case_no") or ""])
-json.dump({"note": "4,543 Insurance Ombudsman health awards, 2004 to 2014, from the open Bima Nyay dataset (MIT License, copyright Anish Kumar). Ground, outcome and summary were machine-written there; condition tags are keyword matches added here.",
+cio = out / "awards_cio_2015_2017.json"  # made by scripts/extract_cio.py
+if cio.exists(): rows += json.load(open(cio))
+json.dump({"note": NOTE,
            "fields": ["id", "year", "centre", "insurer", "ground", "outcome", "summary", "conditions", "case_no"],
            "rows": rows}, open(out / "awards.json", "w"), ensure_ascii=False, separators=(",", ":"))
 rules = [r for r in json.load(open(src / "sources/rules.json")) if r["status"] == "in_force"]
