@@ -39,3 +39,23 @@ assert.deepStrictEqual(d.list.map(x => x.type), ["nonmedical", "room", "unknown"
 assert.strictEqual(d.gap, 300000 - 260000 - 29500); assert.strictEqual(d.interest.late, 25); assert.strictEqual(d.interest.days, 44);
 d.list.forEach(x => x.rules.forEach(id => assert.ok(RULES.has(id), "unknown rule id " + id)));
 console.log("all bill tests pass;", a.findings.length, "findings on the sample; refund", B.inr(a.refund), "ask", B.inr(a.ask));
+// estimate, scheme, coverage, share
+{
+  const e = B.audit(p.rows, { admit: p.admit, discharge: p.discharge, billTotal: p.statedTotal, estimate: { total: 250000, heads: { procedure: 150000, medicines: 15000 } } }, ITEMS);
+  const f = e.findings.find(x => x.title.includes("above the estimate"));
+  assert.ok(f && Math.abs(f.amount - 52730) < 1, "estimate finding " + (f && f.amount));
+  assert.strictEqual(e.estimate.rows.length, 2);
+  assert.strictEqual(e.estimate.rows[0].billed, 18000 + 95000 + 25000 + 6500);
+  assert.ok(!B.audit(p.rows, { estimate: { total: 400000 } }, ITEMS).findings.some(x => x.title.includes("above the estimate")));
+  const s = B.schemeAdvice({ scheme: "pmjay", paid: 12000, paidFor: "medicines", receipt: false, refused: true });
+  assert.deepStrictEqual(s.map(x => x.title), ["Money taken from a scheme patient", "Hospital refused treatment under the scheme"]);
+  assert.strictEqual(B.schemeAdvice({ scheme: "none", paid: 100 }).length, 0);
+  [...s, ...B.schemeAdvice({ scheme: "cghs", paid: 5 }), ...B.schemeAdvice({ scheme: "state", paid: 5 })].forEach(x => x.rules.forEach(id => assert.ok(RULES.has(id), "unknown rule id " + id)));
+  const g = B.coverageGuide({ age70: true, listed: "unknown", cghs: true, esi: true, state: true, privatePolicy: true });
+  assert.strictEqual(g.length, 7); g.forEach(x => x.rules.forEach(id => assert.ok(RULES.has(id), "unknown rule id " + id)));
+  assert.strictEqual(B.coverageGuide({ listed: "no" }).length, 1);
+  const t = B.shareText(e, "https://example.org", s);
+  assert.ok(t.includes("Bill: Rs 3,02,730") && t.includes("Money taken from a scheme patient") && t.length < 1500, t);
+  [...e.findings].forEach(x => x.rules.forEach(id => assert.ok(RULES.has(id), "unknown rule id " + id)));
+  console.log("estimate, scheme, coverage and share tests pass");
+}

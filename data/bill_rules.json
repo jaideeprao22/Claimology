@@ -149,5 +149,77 @@
   "quote": "",
   "location": "Consumer Protection (Jurisdiction of the District Commission, the State Commission and the National Commission) Rules, 2021",
   "url": "https://pib.gov.in/PressReleasePage.aspx?PRID=1786342"
+ },
+ {
+  "id": "bill_expected_costs",
+  "status": "in_force",
+  "source_type": "official",
+  "summary": "A patient has the right to be told the expected costs of the proposed care.",
+  "quote": "To adequate relevant information about the nature, cause of illness, proposed investigations and care, expected results of treatment, possible complications and expected costs",
+  "location": "Charter of Patients' Rights and Responsibilities, as approved by the National Council for Clinical Establishments, right (i)",
+  "url": "https://clinicalestablishments.mohfw.gov.in/sites/default/files/2023-06/3181.pdf"
+ },
+ {
+  "id": "pmjay_cashless_free",
+  "status": "in_force",
+  "source_type": "official",
+  "summary": "Under Ayushman Bharat PM-JAY, treatment at an empanelled hospital is free, cashless and paperless, anywhere in India.",
+  "quote": "The benefits are available free of cost at an empanelled public or private hospital in cashless and paperless manner, portable across India.",
+  "location": "National Health Authority, Grievance Redressal Guidelines for AB PM-JAY, introduction, as published by the State Health Agency, Uttarakhand",
+  "url": "https://sha.uk.gov.in/ScannedDocs/WebSite/Uploads/GREIVANCE_RED/grievance-redressal-guidelines-6-5-19.pdf"
+ },
+ {
+  "id": "pmjay_cover",
+  "status": "in_force",
+  "source_type": "official",
+  "summary": "PM-JAY covers up to 3 days before and 15 days after the hospital stay, including tests and medicines, and nursing, food and general ward bed charges.",
+  "quote": "It covers up to 3 days of pre-hospitalization and up to15 days post-hospitalization expenses such as diagnostics and medicines.",
+  "location": "National Health Authority, Adhikar Patra (beneficiary rights letter)",
+  "url": "https://nha.gov.in/img/resources/Adhikar-Patra.pdf"
+ },
+ {
+  "id": "pmjay_no_denial",
+  "status": "in_force",
+  "source_type": "official",
+  "summary": "An empanelled hospital cannot deny treatment to an eligible PM-JAY beneficiary.",
+  "quote": "As per the empanelment guidelines under AB-PMJAY, the empanelled hospitals cannot deny treatment to eligible beneficiaries of the scheme.",
+  "location": "Reply of the Ministry of Health and Family Welfare in the Lok Sabha, Unstarred Question 1322",
+  "url": "https://eparlib.sansad.in/bitstream/123456789/3020886/1/AU1322_Vhdzcr.pdf"
+ },
+ {
+  "id": "pmjay_grievance",
+  "status": "in_force",
+  "source_type": "official",
+  "summary": "A PM-JAY grievance can be registered on the CGRMS portal (cgrms.pmjay.gov.in), on the toll-free number 14555, by email, or by letter to the State Health Agency.",
+  "quote": "Beneficiaries can also file their grievance using different mediums including web-based portal Centralized Grievance Redressal Management System (CGRMS), Central & State call centers (14555), email, letter to State Health Agencies (SHAs), etc.",
+  "location": "Press Information Bureau, Ministry of Health and Family Welfare, release ID 2116209",
+  "url": "https://pib.gov.in/PressReleasePage.aspx?PRID=2116209"
+ },
+ {
+  "id": "pmjay_70plus",
+  "status": "in_force",
+  "source_type": "official",
+  "summary": "Every Indian citizen aged 70 or above is eligible for PM-JAY treatment up to Rs 5 lakh, whatever the income, with a separate Ayushman card.",
+  "quote": "All senior citizens aged 70 or above, regardless of economic status, are eligible for free medical treatment up to ₹5 lakh under this scheme.",
+  "location": "National Health Authority, FAQs on benefits for senior citizens under AB-PMJAY, question 1",
+  "url": "https://www.nha.gov.in/img/resources/English_FAQs_related_to_the_benefits_for_senior_citizens.pdf"
+ },
+ {
+  "id": "cghs_rates",
+  "status": "in_force",
+  "source_type": "official",
+  "summary": "Hospitals and diagnostic centres empanelled under CGHS must charge CGHS package rates to CGHS beneficiaries.",
+  "quote": "",
+  "location": "Reply of the Minister of Health and Family Welfare in Parliament on CGHS rates",
+  "url": "https://eparlib.nic.in/bitstream/123456789/630079/1/130516.pdf"
+ },
+ {
+  "id": "cpa_complaint",
+  "status": "in_force",
+  "source_type": "official",
+  "summary": "A consumer complaint is filed under section 35 of the Consumer Protection Act, 2019, within two years of the cause of action (section 69), before the District Commission where the opposite party works or where the cause of action arose (section 34).",
+  "quote": "",
+  "location": "Consumer Protection Act, 2019, sections 34, 35 and 69",
+  "url": "https://www.indiacode.nic.in/bitstream/123456789/18964/1/cpa.pdf"
  }
 ]
