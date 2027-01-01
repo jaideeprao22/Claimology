@@ -47,6 +47,7 @@
   .pager { display:flex; gap:10px; align-items:center; margin-top:10px; font-size:.85rem; }
   .scroll { overflow-x:auto; }
   footer { text-align:center; font-size:.82rem; color:var(--mute); padding:0 16px 30px; }
+  footer summary { cursor:pointer; padding:8px; } footer details p { max-width:640px; margin:4px auto 0; line-height:1.5; }
   a { color:var(--navy); }
   .tab { display:none; } .tab.on { display:block; }
   .howto { background:#eef3fa; border:1px solid #b9c9e0; border-radius:10px; padding:12px 14px; font-size:.9rem; margin-bottom:12px; }
@@ -286,7 +287,9 @@
   </div>
 </main>
 
-<footer>Claimology · MIT License · © 2026 Dr. Jaideep Rao M. · <a href="https://github.com/jaideeprao22/Claimology">GitHub</a> · <a href="https://doi.org/10.5281/zenodo.24946359">DOI 10.5281/zenodo.24946359</a></footer>
+<footer>Claimology · MIT License · © 2026 Dr. Jaideep Rao M. · <a href="https://github.com/jaideeprao22/Claimology">GitHub</a> · <a href="https://doi.org/10.5281/zenodo.24946359">DOI 10.5281/zenodo.24946359</a>
+  <details><summary>Visit counts</summary><p>This website counts visits with Cloudflare Web Analytics. It records the page opened, the website you came from, your country, your browser and type of device, and how fast the page loaded. It uses no cookies and stores nothing on your device. Cloudflare receives your internet address when a page opens and then discards it. I see totals only.</p></details>
+</footer>
 
 <script src="https://cdn.jsdelivr.net/npm/docx@8.5.0/build/index.umd.js"></script>
 <script src="bill.js"></script>
@@ -835,5 +838,6 @@ Promise.all(["cards", "awards", "rules", "conditions", "bill_rules", "bill_items
   $("loading").remove(); fillSelects(); initBill(); go(location.hash === "#bill" ? "bill" : "reader");
 }).catch(e => { $("loading").textContent = "Could not load the data files."; console.error(e); });
 </script>
+<script src="visits.js" defer></script>
 </body>
 </html>
