@@ -68,23 +68,49 @@
  {
   "id": "bill_stent_cap",
   "status": "in_force",
-  "source_type": "news report of an official order",
+  "source_type": "official",
+  "valid_from": "2026-04-01",
   "valid_to": "2027-03-31",
   "summary": "Coronary stents have a ceiling price from 1 April 2026: Rs 10,762.15 for a bare metal stent and Rs 39,186.03 for a drug eluting stent (including bioresorbable scaffolds), exclusive of GST.",
   "quote": "",
-  "location": "National Pharmaceutical Pricing Authority order S.O. 1587(E), under the Drugs (Prices Control) Order, 2013. The ceiling is revised every April.",
-  "url": "https://medicaldialogues.in/amp/news/industry/medical-devices/nppa-revises-coronary-stent-prices-des-at-rs-39186-and-bms-at-rs-10762-from-april-2026-168192",
-  "note": "Check nppa.gov.in for the order in force on the date of the procedure."
+  "location": "National Pharmaceutical Pricing Authority order S.O. 1587(E) of 25 March 2026, under the Drugs (Prices Control) Order, 2013",
+  "url": "https://www.nppa.gov.in/storage/uploads/tender/7861f48beb2b1e5d2ec8ff7182385168.pdf",
+  "note": "For procedures from 1 April 2026. NPPA revises the ceiling every April; this entry is used only up to 31 March 2027."
+ },
+ {
+  "id": "bill_stent_cap_2025",
+  "status": "expired",
+  "source_type": "official",
+  "valid_from": "2025-04-01",
+  "valid_to": "2026-03-31",
+  "summary": "For procedures from 1 April 2025 to 31 March 2026, coronary stents had a ceiling price of Rs 10,692.69 for a bare metal stent and Rs 38,933.14 for a drug eluting stent (including bioresorbable scaffolds), exclusive of GST.",
+  "quote": "",
+  "location": "National Pharmaceutical Pricing Authority order S.O. 1473(E) of 27 March 2025, under the Drugs (Prices Control) Order, 2013",
+  "url": "https://www.nppa.gov.in/storage/uploads/tender/0d4ea4b4f1db77dbc2597e4717514c5b.pdf",
+  "note": "Replaced from 1 April 2026 by S.O. 1587(E). It still governs procedures done while it was in force."
  },
  {
   "id": "bill_knee_cap",
   "status": "in_force",
-  "source_type": "news report of an official order",
+  "source_type": "official",
+  "valid_from": "2026-11-16",
   "valid_to": "2027-01-15",
   "summary": "Each component of an orthopaedic knee implant has a ceiling price fixed by NPPA, in force until 15 January 2027 unless amended.",
   "quote": "",
   "location": "NPPA notification S.O. 2668(E) of 16 August 2017, last extended by S.O. 6222(E) of 13 November 2026",
-  "url": "https://medicaldialogues.in/news/industry/pharma/nppa-extends-knee-implant-price-caps-until-january-2027-183347",
+  "url": "https://www.nppa.gov.in/storage/uploads/tender/277903-14-11-2026.pdf",
+  "note": "Hospitals publish different rupee figures for the same component, so Claimology does not print one. Ask the hospital for the NPPA ceiling price of each component billed."
+ },
+ {
+  "id": "bill_knee_cap_2025",
+  "status": "expired",
+  "source_type": "official order, copy on a news site",
+  "valid_from": "2025-11-16",
+  "valid_to": "2026-11-15",
+  "summary": "For procedures from 16 November 2025 to 15 November 2026, each component of an orthopaedic knee implant had a ceiling price fixed by NPPA.",
+  "quote": "",
+  "location": "NPPA notification S.O. 2668(E) of 16 August 2017, as extended by S.O. 5190(E) of 14 November 2025",
+  "url": "https://medicaldialogues.in/pdf_upload/b52a0247b101a700e7263b2e7567ef1c-309127.pdf",
   "note": "Hospitals publish different rupee figures for the same component, so Claimology does not print one. Ask the hospital for the NPPA ceiling price of each component billed."
  },
  {

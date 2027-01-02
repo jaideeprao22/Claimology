@@ -7,7 +7,7 @@ const p = B.parseBill(fs.readFileSync(path.join(root, "samples/sample-bill.txt")
 assert.strictEqual(p.rows.length, 26, "rows read: " + p.rows.length);
 assert.strictEqual(p.admit, "2026-11-12"); assert.strictEqual(p.discharge, "2026-11-15");
 assert.strictEqual(p.statedTotal, 302730);
-const a = B.audit(p.rows, { admit: p.admit, discharge: p.discharge, billTotal: p.statedTotal, roomLimit: 5000, dischargeDelay: true, pharmacyForced: true }, ITEMS);
+const a = B.audit(p.rows, { procedureDate: "2026-11-13", implantGst: 5, admit: p.admit, discharge: p.discharge, billTotal: p.statedTotal, roomLimit: 5000, dischargeDelay: true, pharmacyForced: true }, ITEMS);
 const has = t => a.findings.find(f => f.title.includes(t));
 const must = (t, amt) => { const f = has(t); assert.ok(f, "missing finding: " + t); if (amt != null) assert.ok(Math.abs(f.amount - amt) < 1, `${t}: ${f.amount} != ${amt}`); return f; };
 must("More bed days billed", (32500 + 12000) / 6 * 2);          // 6 days billed, 3 nights -> 4 days at most
@@ -58,4 +58,32 @@ console.log("all bill tests pass;", a.findings.length, "findings on the sample; 
   assert.ok(t.includes("Bill: Rs 3,02,730") && t.includes("Money taken from a scheme patient") && t.length < 1500, t);
   [...e.findings].forEach(x => x.rules.forEach(id => assert.ok(RULES.has(id), "unknown rule id " + id)));
   console.log("estimate, scheme, coverage and share tests pass");
+}
+// NPPA ceilings by procedure date (fictional bills)
+{
+  const data = JSON.parse(fs.readFileSync(path.join(root, "data/bill_rules.json")));
+  B.STENT_ORDERS.forEach(o => { const r = data.find(x => x.id === o.rule); assert.deepStrictEqual([r.valid_from, r.valid_to], [o.from, o.to]); [o.bms, o.des].forEach(n => assert.ok(r.summary.includes(B.inr(n)), o.rule + " " + n)); });
+  B.KNEE_ORDERS.forEach(o => { const r = data.find(x => x.id === o.rule); assert.deepStrictEqual([r.valid_from, r.valid_to], [o.from, o.to]); });
+  const run = (desc, ctx, amount = 45000) => B.audit([{ desc, qty: 1, rate: amount, amount, cat: "implant" }], { implantGst: 5, ...ctx }, ITEMS);
+  const DES = "Drug Eluting Stent";
+  const refund = (a, amt, cap) => { const f = a.findings.find(x => x.title.includes("billed above")); assert.ok(f, JSON.stringify(a.findings)); assert.strictEqual(f.amount, amt); assert.strictEqual(a.refund, amt); assert.ok(f.detail.includes(B.inr(cap))); const s = B.shareText(a); assert.ok(s.includes("refund: " + B.inr(amt))); };
+  const manual = (a, why) => { const f = a.findings.find(x => /manual verification/.test(x.title)); assert.ok(f && f.detail.includes(why), why + ": " + JSON.stringify(a.findings)); assert.strictEqual(a.refund, 0); assert.ok(a.findings.every(x => x.amount === 0 && x.sev !== "refund")); const s = B.shareText(a); assert.ok(s.includes("refund: Rs 0") && s.includes("manual verification")); };
+  refund(run(DES, { procedureDate: "2026-03-31" }), 4120.20, 38933.14);
+  refund(run(DES, { procedureDate: "2026-04-01" }), 3854.67, 39186.03);
+  refund(run("Bare Metal Stent", { procedureDate: "2025-04-01" }, 20000), 8772.68, 10692.69);
+  refund(run("Coronary stent BMS", { procedureDate: "2027-03-31" }, 20000), 8699.74, 10762.15);
+  refund(run(DES, { procedureDate: "2026-04-01", implantGst: 0 }), 5813.97, 39186.03);
+  manual(run(DES, {}), "date of the procedure is not entered");
+  manual(run(DES, { admit: "2026-04-01", discharge: "2026-04-03" }), "date of the procedure is not entered");   // admission date is not borrowed
+  ["2025-03-31", "2027-04-01"].forEach(d => manual(run(DES, { procedureDate: d }), "covers a procedure on " + d));
+  manual(run(DES, { procedureDate: "2026-02-30" }), "not entered");
+  manual(run(DES, { procedureDate: "2026-04-01", admit: "2026-05-01" }), "outside the stay");
+  manual(run(DES, { procedureDate: "2026-04-01", implantGst: null }), "GST on the stent is not confirmed");
+  ["Coronary Stent", "Stent DES/BMS", "Non drug eluting stent", "PTCA with DES stent", "Peripheral drug eluting stent"].forEach(x => manual(run(x, { procedureDate: "2026-04-01" }), "does not settle"));
+  assert.ok(run(DES, { procedureDate: "2026-04-01" }, 41145.33).findings.some(x => x.title.includes("within the ceiling")));
+  assert.ok(!run("DJ Stent", { procedureDate: "2026-04-01" }).findings.some(x => /Coronary/.test(x.title)));
+  const KNEE = "Knee implant femoral component";
+  [["2025-11-16", "bill_knee_cap_2025"], ["2026-11-15", "bill_knee_cap_2025"], ["2026-11-16", "bill_knee_cap"], ["2027-01-15", "bill_knee_cap"]].forEach(([d, id]) => { const f = run(KNEE, { procedureDate: d }).findings.find(x => /Knee/.test(x.title)); assert.ok(f.title.includes("have ceiling prices") && f.rules.includes(id), d); });
+  ["2027-01-16", "2025-11-15", ""].forEach(d => { const a = run(KNEE, { procedureDate: d }); manual(a, d ? "covers a procedure on " + d : "not entered"); assert.ok(!a.findings.some(x => x.rules.some(r => /knee_cap/.test(r)))); });
+  console.log("stent and knee date tests pass");
 }

@@ -3,7 +3,16 @@
 (function (root) {
 "use strict";
 
-const STENT = { bms: 10762.15, des: 39186.03, gst: 0.05, from: "2026-04-01", to: "2027-03-31" };
+/* NPPA orders read at nppa.gov.in. Prices exclude GST. Each applies only to a procedure dated from..to (both included).
+   Add a row when NPPA issues a new order; never stretch "to" without one. Keep in step with data/bill_rules.json. */
+const STENT_ORDERS = [
+  { from: "2025-04-01", to: "2026-03-31", bms: 10692.69, des: 38933.14, order: "S.O. 1473(E) of 27 March 2025", rule: "bill_stent_cap_2025" },
+  { from: "2026-04-01", to: "2027-03-31", bms: 10762.15, des: 39186.03, order: "S.O. 1587(E) of 25 March 2026", rule: "bill_stent_cap" },
+];
+const KNEE_ORDERS = [
+  { from: "2025-11-16", to: "2026-11-15", order: "S.O. 5190(E) of 14 November 2025", rule: "bill_knee_cap_2025" },
+  { from: "2026-11-16", to: "2027-01-15", order: "S.O. 6222(E) of 13 November 2026", rule: "bill_knee_cap" },
+];
 const CATS = [
   ["tax", "Tax", /\b[csi]?gst\b|\b(service|luxury) tax\b|\bvat\b/i],
   ["package", "Package", /\bpackage\b/i],
@@ -95,7 +104,23 @@ function matchLists(desc, ITEMS) {
 }
 function nights(a, b) { if (!a || !b) return null; const n = Math.round((new Date(b) - new Date(a)) / 864e5); return n >= 0 ? n : null; }
 
-/* The audit. ctx: {admit, discharge, roomLimit, billTotal, dischargeDelay, pharmacyForced} */
+const isDate = d => /^\d{4}-\d{2}-\d{2}$/.test(d || "") && !isNaN(new Date(d)) && new Date(d).toISOString().slice(0, 10) === d;
+const orderOn = (orders, d) => isDate(d) ? orders.find(o => d >= o.from && d <= o.to) || null : null;
+/* Why the procedure date cannot be used, or "" when it can. The admission date is never used in its place. */
+function dateDoubt(ctx, orders, what) {
+  const d = ctx.procedureDate;
+  if (!isDate(d)) return "the date of the procedure is not entered";
+  if ((isDate(ctx.admit) && d < ctx.admit) || (isDate(ctx.discharge) && d > ctx.discharge)) return `the procedure date ${d} falls outside the stay`;
+  return orderOn(orders, d) ? "" : `no ${what} price order checked by Claimology covers a procedure on ${d}`;
+}
+/* "bms", "des", or null when the line does not settle it */
+function stentType(desc) {
+  if (/\b(ptca|angioplast\w*|package|procedure|surgery|implantation|deployment|balloon|graft|peripheral|carotid|renal|iliac|femoral|aortic|venous|intracranial)\b|\bnon[- ]?(drug|des)|\bdrug[- ]?coated|\bdcs\b/i.test(desc)) return null;
+  const bms = /\b(bms|bare[- ]?metal)\b/i.test(desc), des = /\bdes\b|\bdrug[- ]?elut|\b(siro|evero|zotaro|bio)limus|\bbvs\b|\bbio-?(resorb|degrad)/i.test(desc);
+  return bms === des ? null : bms ? "bms" : "des";
+}
+
+/* The audit. ctx: {procedureDate, implantGst (5, 0, or null when unconfirmed), admit, discharge, roomLimit, billTotal, dischargeDelay, pharmacyForced} */
 function audit(rows, ctx, ITEMS) {
   const F = [], add = (sev, title, detail, amount, rules, idx) => F.push({ sev, title, detail, amount: amount || 0, rules: rules || [], rows: idx || [] });
   const live = rows.map((r, i) => ({ ...r, i })).filter(r => r.desc && isFinite(r.amount));
@@ -156,12 +181,24 @@ function audit(rows, ctx, ITEMS) {
 
   // 7. stents and knee implants
   items.filter(r => /\bstents?\b/i.test(r.desc) && !/\b(ureter|biliar|oesophag|esophag|dj|double j|urethra|pancrea|colon|trache)/i.test(r.desc)).forEach(r => {
-    const bms = /\b(bms|bare[- ]?metal)\b/i.test(r.desc), cap = bms ? STENT.bms : STENT.des, unit = r.rate || r.amount / (r.qty || 1), max = cap * (1 + STENT.gst);
-    if (unit > max + 1) add("refund", "Coronary stent billed above the ceiling price", `"${r.desc}" is billed at ${inr(unit)} each. The ceiling for a ${bms ? "bare metal" : "drug eluting"} coronary stent is ${inr(cap)} plus GST (${inr(max)} with 5% GST) for procedures from 1 April 2026 to 31 March 2027. Ask for a refund of the excess${bms ? "" : ". If this is a bare metal stent the ceiling is lower, " + inr(STENT.bms)}. If the line is a stent of another kind, ignore this.`, (unit - max) * (r.qty || 1), ["bill_stent_cap", "bill_care_at_prescribed_rates"], [r.i]);
-    else add("info", "Coronary stent is within the ceiling price", `"${r.desc}" at ${inr(unit)} each is within the ceiling of ${inr(cap)} plus GST. Check that the number of stents billed matches the angioplasty report and that the stent sticker is in the file.`, 0, ["bill_stent_cap"], [r.i]);
+    const unit = r.rate || r.amount / (r.qty || 1), o = orderOn(STENT_ORDERS, ctx.procedureDate), type = stentType(r.desc);
+    const gst = ctx.implantGst === 5 || ctx.implantGst === 0 ? ctx.implantGst : null;
+    const doubt = [dateDoubt(ctx, STENT_ORDERS, "stent"), type ? "" : "the line does not settle whether it is one bare metal or drug eluting coronary stent", gst == null ? "the GST on the stent is not confirmed" : ""].filter(Boolean);
+    if (doubt.length) {
+      add("ask", "Coronary stent price: manual verification needed", `"${r.desc}" is billed at ${inr(unit)} each. No excess is worked out because ${doubt.join("; ")}. Ask the hospital for the procedure date, the stent type on the implant sticker, and the invoice showing the GST. Then compare the price with the NPPA ceiling in force on that date (nppa.gov.in). If the line is a stent of another kind, ignore this.`, 0, o ? [o.rule] : ["bill_itemised_right"], [r.i]);
+      return;
+    }
+    const cap = o[type], max = Math.round(cap * (100 + gst)) / 100, kind = type === "bms" ? "bare metal" : "drug eluting";
+    const basis = `The ceiling for a ${kind} coronary stent on the procedure date, ${ctx.procedureDate}, is ${inr(cap)} excluding GST (NPPA order ${o.order})${gst ? `, or ${inr(max)} with 5% GST` : ""}.`;
+    if (unit > max + 1) add("refund", "Coronary stent billed above the ceiling price", `"${r.desc}" is billed at ${inr(unit)} each. ${basis} Ask for a refund of the excess. If the line is a stent of another kind, ignore this.`, Math.round((unit - max) * (r.qty || 1) * 100) / 100, [o.rule, "bill_care_at_prescribed_rates"], [r.i]);
+    else add("info", "Coronary stent is within the ceiling price", `"${r.desc}" is billed at ${inr(unit)} each. ${basis} Check that the number of stents billed matches the angioplasty report and that the stent sticker is in the file.`, 0, [o.rule], [r.i]);
   });
   const knee = items.filter(r => /\b(knee|tkr|femoral component|tibial (tray|component|insert)|patella)\b/i.test(r.desc) && r.cat === "implant" || /\b(femoral component|tibial (tray|component|insert)|patellar? (component|button))\b/i.test(r.desc));
-  if (knee.length) add("ask", "Knee implant components have ceiling prices", `${names(knee)}. Every knee implant component has an NPPA ceiling price. Ask the hospital for the component-wise price list it must follow, the implant stickers and the invoice, and compare each component.`, 0, ["bill_knee_cap", "bill_care_at_prescribed_rates"], knee.map(r => r.i));
+  if (knee.length) {
+    const doubt = dateDoubt(ctx, KNEE_ORDERS, "knee implant"), o = orderOn(KNEE_ORDERS, ctx.procedureDate);
+    if (doubt) add("ask", "Knee implant price: manual verification needed", `${names(knee)}. Whether an NPPA ceiling applied is not settled because ${doubt}. Ask the hospital for the procedure date, the implant stickers and the invoice, and check nppa.gov.in for the knee implant order in force on that date.`, 0, ["bill_itemised_right"], knee.map(r => r.i));
+    else add("ask", "Knee implant components have ceiling prices", `${names(knee)}. On the procedure date, ${ctx.procedureDate}, every knee implant component had an NPPA ceiling price (order ${o.order}). Ask the hospital for the component-wise price list it must follow, the implant stickers and the invoice, and compare each component.`, 0, [o.rule, "bill_care_at_prescribed_rates"], knee.map(r => r.i));
+  }
 
   // 8. GST
   const roomRows = items.filter(r => r.cat === "room"), icuRows = items.filter(r => r.cat === "icu");
@@ -298,7 +335,7 @@ function shareText(a, url, scheme) {
   return L.join("\n");
 }
 
-const api = { parseBill, compareEstimate, schemeAdvice, coverageGuide, shareText, EST_HEADS, SCHEMES, audit, auditDeductions, categorise, parseDate, toNum, nights, inr, CAT_NAME, STENT, roomProportion,
+const api = { parseBill, compareEstimate, schemeAdvice, coverageGuide, shareText, EST_HEADS, SCHEMES, audit, auditDeductions, categorise, parseDate, toNum, nights, inr, CAT_NAME, STENT_ORDERS, KNEE_ORDERS, stentType, roomProportion,
   prepare(ITEMS) { ITEMS.lists.forEach(l => l.items.forEach(it => { it._re = new RegExp(it.pattern, "i"); })); return ITEMS; } };
 if (typeof module !== "undefined" && module.exports) module.exports = api; else root.Bill = api;
 })(typeof window !== "undefined" ? window : globalThis);

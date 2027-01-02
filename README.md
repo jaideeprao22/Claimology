@@ -38,7 +38,7 @@ Clinical points are written per ground and condition and are marked "Draft" unti
 
 ## Limits of the bill check
 
-The bill check (`bill.js`) works on rules and patterns and can misread a line. A finding is a question for the hospital or insurer, with the rule behind it. The item lists come from the IRDAI standardisation circular of 22 July 2020, repealed in 2024; they apply where the policy document carries them. Stent ceiling prices are those in force from 1 April 2026 to 31 March 2027 and must be updated each April. Knee implant ceilings are flagged without a rupee figure. Run the tests with `node tests/bill.test.js`. Rebuild the item lists with `python3 scripts/build_bill_data.py /path/to/bima-nyay`.
+The bill check (`bill.js`) works on rules and patterns and can misread a line. A finding is a question for the hospital or insurer, with the rule behind it. The item lists come from the IRDAI standardisation circular of 22 July 2020, repealed in 2024; they apply where the policy document carries them. Stent ceiling prices are chosen by the date of the procedure, from NPPA orders covering 1 April 2025 to 31 March 2027, and need a new entry each April. If the procedure date, stent type or GST is not confirmed, the check asks for manual verification and gives no refund figure. Knee implant ceilings are flagged without a rupee figure, for procedures from 16 November 2025 to 15 January 2027. Run the tests with `node tests/bill.test.js`. Rebuild the item lists with `python3 scripts/build_bill_data.py /path/to/bima-nyay`.
 
 ## Limits of the awards data
 
